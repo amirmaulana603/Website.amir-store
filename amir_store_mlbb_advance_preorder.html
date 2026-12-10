@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AMIR STORE | MLBB Advance Server</title>
+<style>
+:root{--bg:#080d18;--panel:#111b2d;--panel2:#172640;--line:#293d5d;--blue:#45c5ff;--violet:#8c68ff;--text:#f4f7ff;--muted:#9eacc5;--green:#65e0ae}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#263d70 0,transparent 38%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}
+header{height:76px;border-bottom:1px solid #263653;background:#09101de8;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.nav{max-width:1100px;height:100%;margin:auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:950;letter-spacing:1.5px;font-size:21px}.brand span{color:var(--blue)}.sub{font-size:9px;letter-spacing:3px;color:#aebed8;margin-top:3px}
+.server{border:1px solid #36577b;color:#9be0ff;border-radius:30px;padding:8px 12px;font-size:10px;font-weight:800;letter-spacing:1.2px}
+main{max-width:1100px;margin:auto;padding:34px 20px 70px}.hero{padding:25px 0 28px}.eyebrow{color:var(--blue);font-size:11px;letter-spacing:3px;font-weight:900}
+h1{font-size:clamp(36px,7vw,62px);line-height:1.02;margin:13px 0}.hero p{max-width:590px;color:var(--muted);line-height:1.7;margin:0}
+.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.75fr);gap:20px;align-items:start}
+.panel{background:linear-gradient(145deg,#14213a,#0e1728);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 50px #0003}
+h2{font-size:18px;margin:0 0 18px}.step{display:flex;align-items:center;gap:10px;font-weight:800;margin:22px 0 12px}
+.num{width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:#173c5c;color:#83d9ff;font-size:12px}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.product{border:1px solid #304563;background:#101c30;color:var(--text);border-radius:15px;padding:16px;text-align:left;cursor:pointer;min-height:112px;transition:.18s}
+.product:hover,.product.active{border-color:var(--blue);background:#15314d;box-shadow:0 0 0 1px #45c5ff30}
+.product .ico{font-size:27px}.product b{display:block;margin:8px 0 3px}.product small{color:var(--muted);font-size:11px}
+label{display:block;color:#c8d5e8;font-size:12px;margin:13px 0 7px}
+input,select,textarea{width:100%;padding:13px 14px;border-radius:11px;border:1px solid #344967;background:#091323;color:white;outline:none;font:inherit}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}textarea{resize:vertical;min-height:76px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.paychoices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pay{border:1px solid #304563;background:#101c30;border-radius:12px;padding:13px;color:var(--text);text-align:left;cursor:pointer}
+.pay.active{border-color:var(--blue);background:#15314d}.pay b{display:block;font-size:13px}.pay small{color:var(--muted);font-size:10px}
+.hint{font-size:11px;line-height:1.6;color:var(--muted);margin:9px 0 0}
+.summary{position:sticky;top:96px}.rowline{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #293b57;padding:12px 0;font-size:12px;color:var(--muted)}.rowline strong{color:var(--text);text-align:right;max-width:60%;overflow-wrap:anywhere}
+.total{display:flex;justify-content:space-between;font-weight:900;font-size:19px;padding:17px 0}.btn{width:100%;padding:15px;border:0;border-radius:12px;background:linear-gradient(90deg,var(--blue),var(--violet));color:#fff;font-weight:950;letter-spacing:.5px;cursor:pointer}.btn:disabled{opacity:.4;cursor:not-allowed}
+.notice{display:none;margin-top:14px;border:1px solid #37634f;background:#10271f;border-radius:12px;padding:13px;color:#b7f6d3;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.policy{margin-top:17px;padding:13px;border-radius:12px;background:#0b1526;border:1px solid #263b59;color:#b5c4db;font-size:11px;line-height:1.7}
+.admin{margin-top:20px}.admin summary{cursor:pointer;color:#9edfff;font-size:12px;font-weight:800}.adminarea{padding-top:12px}.order{border:1px solid #2d4262;border-radius:12px;padding:12px;margin-top:10px;font-size:12px}.order strong{color:#9edfff}.tag{display:inline-block;padding:4px 7px;border-radius:20px;background:#263754;color:#d5e6ff;font-size:10px;margin-top:6px}
+footer{text-align:center;color:#71829f;font-size:11px;padding:24px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.summary{position:static}.panel{padding:17px}.hero{padding-top:12px}header{height:68px}}
+@media(max-width:390px){.grid2{grid-template-columns:1fr}.products{gap:8px}.product{padding:12px}}
+</style></head>
+<body>
+<header><div class="nav"><div><div class="brand">AMIR <span>STORE</span></div><div class="sub">ADVANCE SERVER</div></div><div class="server">MLBB ADVANCE ONLY</div></div></header>
+<main>
+<section class="hero"><div class="eyebrow">PRE-ORDER SERVICE</div><h1>TOP UP YOUR<br><span style="color:var(--blue)">ADVANCE SERVER.</span></h1><p>Pesan Gift Card, Gift Skin, Gift Charisma, dan Gift BBC khusus Mobile Legends: Bang Bang Advance Server.</p></section>
+<div class="layout">
+<section class="panel">
+<h2>Buat Pesanan</h2>
+<div class="step"><span class="num">1</span> Pilih item</div>
+<div class="products" id="products">
+<button class="product active" data-item="Gift Card"><span class="ico">🎁</span><b>Gift Card</b><small>Pre-order gift card</small></button>
+<button class="product" data-item="Gift Skin"><span class="ico">🛡️</span><b>Gift Skin</b><small>Pre-order gift skin</small></button>
+<button class="product" data-item="Gift Charisma"><span class="ico">💎</span><b>Gift Charisma</b><small>Pre-order charisma</small></button>
+<button class="product" data-item="Gift BBC"><span class="ico">🌟</span><b>Gift BBC</b><small>Pre-order BBC</small></button>
+</div>
+<div class="step"><span class="num">2</span> Detail pesanan & akun</div>
+<label for="detail">Nama / nominal / detail item yang dipesan</label><textarea id="detail" placeholder="Contoh: nama skin, jumlah gift, atau detail item..."></textarea>
+<div class="grid2"><div><label for="uid">User ID</label><input id="uid" placeholder="Masukkan User ID"></div><div><label for="sid">Server ID</label><input id="sid" placeholder="Masukkan Server ID"></div></div>
+<label for="buyer">Nama pemesan</label><input id="buyer" placeholder="Nama kamu">
+<div class="step"><span class="num">3</span> Isi harga pesanan</div>
+<label for="price">Total harga (Rp)</label><input id="price" type="number" min="1" placeholder="Masukkan harga sesuai katalog admin">
+<p class="hint">Harga belum ditetapkan. Masukkan nominal yang diberikan admin atau tunggu konfirmasi harga sebelum membayar.</p>
+<div class="step"><span class="num">4</span> Pilih pembayaran</div>
+<div class="paychoices"><button class="pay active" data-pay="full"><b>Bayar penuh</b><small>Bayar 100% di awal</small></button><button class="pay" data-pay="dp"><b>DP terlebih dahulu</b><small>Pelunasan maksimal 3 hari</small></button></div>
+<div id="dpbox" style="display:none"><label for="dpamount">Nominal DP (Rp)</label><input id="dpamount" type="number" min="1" placeholder="Masukkan nominal DP"><p class="hint">Batas 3 hari dihitung setelah DP diterima dan dikonfirmasi admin. Pesanan baru diproses setelah pembayaran lunas 100%.</p></div>
+<div class="step"><span class="num">5</span> Konfirmasi</div>
+<label for="contact">Kontak WhatsApp (opsional)</label><input id="contact" placeholder="08xxxxxxxxxx">
+</section>
+<aside class="panel summary">
+<h2>Ringkasan Pesanan</h2>
+<div class="rowline"><span>Game</span><strong>MLBB Advance Server</strong></div>
+<div class="rowline"><span>Item</span><strong id="sitem">Gift Card</strong></div>
+<div class="rowline"><span>Detail</span><strong id="sdetail">—</strong></div>
+<div class="rowline"><span>User ID</span><strong id="suid">—</strong></div>
+<div class="rowline"><span>Server ID</span><strong id="ssid">—</strong></div>
+<div class="rowline"><span>Metode</span><strong id="spay">Bayar penuh</strong></div>
+<div class="rowline"><span>Bayar sekarang</span><strong id="sfirst">Rp0</strong></div>
+<div class="rowline"><span>Sisa pembayaran</span><strong id="sremain">Rp0</strong></div>
+<div class="total"><span>Total</span><span id="stotal">Rp0</span></div>
+<button class="btn" id="submit" disabled>BUAT PESANAN PO</button>
+<div class="notice" id="notice"></div>
+<div class="policy"><b>Ketentuan Pre-Order</b><br>1. Pilihan pembayaran: penuh atau DP.<br>2. Untuk pembayaran DP, pelunasan wajib dilakukan maksimal 3 hari sejak DP diterima dan dikonfirmasi admin.<br>3. Jika melewati batas waktu, pesanan kedaluwarsa dan DP tidak dapat dikembalikan sesuai persetujuan pelanggan sebelum pembayaran.<br>4. Pesanan hanya diproses setelah pembayaran lunas 100%.<br>5. Pastikan User ID dan Server ID benar.</div>
+<details class="admin"><summary>Panel demo admin / daftar pesanan</summary><div class="adminarea"><p class="hint">Daftar ini hanya tersimpan sementara di browser/perangkat ini. Untuk penggunaan nyata perlu backend dan login admin.</p><div id="orders"><p class="hint">Belum ada pesanan di sesi ini.</p></div></div></details>
+</aside></div></main>
+<footer>© 2026 AMIR STORE · ADVANCE SERVER</footer>
+<script>
+let item='Gift Card',method='full',orders=[];
+const $=id=>document.getElementById(id), money=n=>'Rp'+Math.max(0,Number(n)||0).toLocaleString('id-ID');
+const val=id=>$(id).value.trim();
+document.querySelectorAll('.product').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.product').forEach(x=>x.classList.remove('active'));b.classList.add('active');item=b.dataset.item;update()}));
+document.querySelectorAll('.pay').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.pay').forEach(x=>x.classList.remove('active'));b.classList.add('active');method=b.dataset.pay;$('dpbox').style.display=method==='dp'?'block':'none';update()}));
+['detail','uid','sid','buyer','price','dpamount','contact'].forEach(id=>$(id).addEventListener('input',update));
+function nums(id){return Math.max(0,Number($(id).value)||0)}
+function update(){
+ const total=nums('price'),dp=nums('dpamount'),first=method==='full'?total:dp,remain=Math.max(0,total-first);
+ $('sitem').textContent=item;$('sdetail').textContent=val('detail')||'—';$('suid').textContent=val('uid')||'—';$('ssid').textContent=val('sid')||'—';
+ $('spay').textContent=method==='full'?'Bayar penuh':'DP terlebih dahulu';$('sfirst').textContent=money(first);$('sremain').textContent=money(remain);$('stotal').textContent=money(total);
+ const valid=val('detail')&&val('uid')&&val('sid')&&val('buyer')&&total>0&&(method==='full'||(dp>0&&dp<total));
+ $('submit').disabled=!valid;
+}
+function renderOrders(){$('orders').innerHTML=orders.length?orders.map(o=>`<div class="order"><strong>${o.id}</strong><br>${o.item} · ${o.buyer}<br>Total ${money(o.total)} · Dibayar awal ${money(o.first)}<br><span class="tag">${o.method==='dp'?'Menunggu pelunasan':'Menunggu verifikasi pembayaran penuh'}</span><p class="hint">Status demo. Admin perlu memverifikasi pembayaran secara manual.</p></div>`).join(''):'<p class="hint">Belum ada pesanan di sesi ini.</p>'}
+$('submit').addEventListener('click',()=>{
+ const total=nums('price'),first=method==='full'?total:nums('dpamount');
+ const id='AMR-'+Date.now().toString().slice(-8);
+ const order={id,item,buyer:val('buyer'),total,first,method,detail:val('detail'),uid:val('uid'),sid:val('sid')};orders.unshift(order);renderOrders();
+ const msg=`Pesanan demo berhasil dibuat.<br><b>Nomor pesanan: ${id}</b><br>Item: ${item}<br>Total: ${money(total)}<br>Pembayaran awal: ${money(first)}<br>${method==='dp'?'Status: menunggu DP dikonfirmasi admin. Batas pelunasan 3 hari dimulai setelah DP dikonfirmasi.':'Status: menunggu verifikasi pembayaran penuh.'}<br><br><b>Belum ada pembayaran atau top up yang diproses otomatis.</b>`;
+ $('notice').style.display='block';$('notice').innerHTML=msg;
+});
+update();
+</script></body></html>
