@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AMIR STORE | MLBB</title>
+<style>
+:root{
+--bg:#07140f;--panel:#10251b;--panel2:#183629;
+--line:#315441;--green:#62e6a1;--gold:#d8c27a;
+--text:#f1fff5;--muted:#a2bca9;
+}
+*{box-sizing:border-box}
+body{
+margin:0;background:
+radial-gradient(ellipse at 80% 0%,#23553b 0,transparent 40%),
+var(--bg);color:var(--text);
+font-family:Inter,system-ui,Arial,sans-serif
+}
+header{
+position:sticky;top:0;z-index:5;
+background:#08170feF;border-bottom:1px solid var(--line);
+backdrop-filter:blur(12px)
+}
+.nav{
+max-width:1100px;margin:auto;padding:17px 20px;
+display:flex;justify-content:space-between;align-items:center
+}
+.brand{font-size:22px;font-weight:950;letter-spacing:2px}
+.brand span{color:var(--green)}
+.sub{font-size:9px;letter-spacing:3px;color:var(--muted)}
+.server{
+border:1px solid #548365;color:var(--green);
+border-radius:30px;padding:8px 12px;
+font-size:10px;font-weight:900
+}
+main{max-width:1100px;margin:auto;padding:30px 20px 60px}
+.hero{padding:22px 0 30px}
+.eyebrow{color:var(--green);font-size:11px;letter-spacing:3px;font-weight:900}
+h1{font-size:clamp(36px,7vw,62px);line-height:1.05;margin:13px 0}
+.hero p{color:var(--muted);max-width:600px;line-height:1.7}
+.layout{
+display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.75fr);
+gap:20px;align-items:start
+}
+.panel{
+background:linear-gradient(145deg,#163426,#0d1e15);
+border:1px solid var(--line);border-radius:20px;
+padding:22px;box-shadow:0 18px 50px #0005
+}
+h2{font-size:18px;margin:0 0 18px}
+.step{display:flex;align-items:center;gap:10px;font-weight:800;margin:23px 0 12px}
+.num{
+width:27px;height:27px;display:grid;place-items:center;
+border-radius:8px;background:#24583d;color:#9bffc0;font-size:12px
+}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.product{
+border:1px solid #355b43;background:#10251b;color:var(--text);
+border-radius:15px;padding:16px;text-align:left;cursor:pointer;
+min-height:110px;transition:.2s
+}
+.product:hover,.product.active{
+border-color:var(--green);background:#1b4430;
+box-shadow:0 0 0 1px #62e6a130
+}
+.product .ico{font-size:27px}
+.product b{display:block;margin:8px 0 3px}
+.product small{color:var(--muted);font-size:11px}
+label{display:block;color:#cce3d2;font-size:12px;margin:13px 0 7px}
+input,select{
+width:100%;padding:13px 14px;border-radius:11px;
+border:1px solid #3b5e48;background:#091a11;
+color:white;outline:none;font:inherit
+}
+input:focus,select:focus{border-color:var(--green)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{font-size:11px;line-height:1.7;color:var(--muted);margin:9px 0}
+.summary{position:sticky;top:90px}
+.rowline{
+display:flex;justify-content:space-between;gap:12px;
+border-bottom:1px solid #294b36;padding:12px 0;
+font-size:12px;color:var(--muted)
+}
+.rowline strong{color:var(--text);text-align:right;max-width:60%;overflow-wrap:anywhere}
+.total{
+display:flex;justify-content:space-between;
+font-weight:950;font-size:20px;padding:18px 0
+}
+.btn{
+width:100%;padding:15px;border:0;border-radius:12px;
+background:linear-gradient(90deg,#42ce88,#8acb65);
+color:#092015;font-weight:950;letter-spacing:.5px;cursor:pointer
+}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.payment{
+border:1px solid #41674d;background:#10291b;
+border-radius:13px;padding:15px;margin-top:12px
+}
+.payment strong{color:var(--green);font-size:19px}
+.notice{
+display:none;margin-top:14px;border:1px solid #548565;
+background:#102b1c;border-radius:12px;padding:13px;
+color:#bff5d0;font-size:12px;line-height:1.7
+}
+.policy{
+margin-top:17px;padding:13px;border-radius:12px;
+background:#0a1a11;border:1px solid #294b36;
+color:#b8cdbd;font-size:11px;line-height:1.8
+}
+footer{text-align:center;color:#829b88;font-size:11px;padding:24px}
+@media(max-width:760px){
+.layout{grid-template-columns:1fr}
+.summary{position:static}
+.panel{padding:17px}
+.hero{padding-top:12px}
+}
+@media(max-width:390px){
+.grid2{grid-template-columns:1fr}
+.products{gap:8px}
+.product{padding:12px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="nav">
+<div>
+<div class="brand">AMIR <span>STORE</span></div>
+<div class="sub">MOBILE LEGENDS TOP UP</div>
+</div>
+<div class="server">MLBB ONLY</div>
+</div>
+</header>
+
+<main>
+<section class="hero">
+<div class="eyebrow">🌿 MYSTIC FOREST PRE-ORDER</div>
+<h1>TOP UP YOUR<br>
+<span style="color:var(--green)">GAME EXPERIENCE.</span></h1>
+<p>
+Selamat datang di AMIR STORE. Pesan BBC, Gift Card,
+Gift Skin, dan Gift Item Charisma Mobile Legends
+dengan sistem pre-order.
+</p>
+</section>
+
+<div class="layout">
+<section class="panel">
+<h2>Buat Pesanan</h2>
+
+<div class="step"><span class="num">1</span>Pilih kategori</div>
+
+<div class="products">
+<button class="product active" data-item="BBC">
+<span class="ico">💎</span><b>BBC</b>
+<small>Paket BBC tersedia</small>
+</button>
+<button class="product" data-item="Gift Card">
+<span class="ico">🎁</span><b>Gift Card</b>
+<small>4 pilihan gift card</small>
+</button>
+<button class="product" data-item="Gift Skin">
+<span class="ico">⚔️</span><b>Gift Skin</b>
+<small>4 kategori skin</small>
+</button>
+<button class="product" data-item="Gift Item Charisma">
+<span class="ico">✨</span><b>Gift Charisma</b>
+<small>6 pilihan item</small>
+</button>
+</div>
+
+<div class="step"><span class="num">2</span>Pilih produk</div>
+
+<label for="product">Produk yang ingin dibeli</label>
+<select id="product"></select>
+
+<div class="step"><span class="num">3</span>Data akun game</div>
+
+<label for="uid">User ID MLBB</label>
+<input id="uid" inputmode="numeric" placeholder="Masukkan User ID">
+
+<label for="nickname">Nickname MLBB</label>
+<input id="nickname" placeholder="Masukkan nickname game">
+
+<label for="buyer">Nama pembeli</label>
+<input id="buyer" placeholder="Nama kamu">
+
+<div class="step"><span class="num">4</span>Metode pembayaran</div>
+
+<div class="payment">
+<div>💚 DANA</div>
+<strong>085882732334</strong>
+<p class="hint">Pembayaran lunas 100%. Tidak menerima DP.</p>
+</div>
+
+<div class="step"><span class="num">5</span>Konfirmasi pesanan</div>
+<p class="hint">
+Periksa kembali data akun dan produk sebelum
+mengirim pesanan ke WhatsApp admin.
+</p>
+</section>
+
+<aside class="panel summary">
+<h2>Ringkasan Pesanan</h2>
+
+<div class="rowline">
+<span>Game</span><strong>Mobile Legends</strong>
+</div>
+<div class="rowline">
+<span>Kategori</span><strong id="sitem">BBC</strong>
+</div>
+<div class="rowline">
+<span>Produk</span><strong id="sproduct">500 BBC</strong>
+</div>
+<div class="rowline">
+<span>User ID</span><strong id="suid">—</strong>
+</div>
+<div class="rowline">
+<span>Nickname</span><strong id="snick">—</strong>
+</div>
+<div class="rowline">
+<span>Pembeli</span><strong id="sbuyer">—</strong>
+</div>
+<div class="rowline">
+<span>Pembayaran</span><strong>DANA</strong>
+</div>
+
+<div class="total">
+<span>Total</span><span id="stotal">Rp1.250</span>
+</div>
+
+<button class="btn" id="submit" disabled>
+PESAN SEKARANG VIA WHATSAPP
+</button>
+
+<div class="notice" id="notice"></div>
+
+<div class="policy">
+<b>📋 Ketentuan Pre-Order AMIR STORE</b><br>
+1. Pembayaran wajib lunas 100%.<br>
+2. Tidak menerima pembayaran DP.<br>
+3. Gift Skin dan Gift Card memiliki estimasi
+maksimal 8 hari setelah pembayaran dikonfirmasi.<br>
+4. Pastikan User ID dan nickname benar.<br>
+5. Pesanan diproses setelah pembayaran diverifikasi admin.<br>
+6. BBC dan Gift Item Charisma menunggu konfirmasi
+estimasi dari admin.
+</div>
+</aside>
+</div>
+</main>
+
+<footer>© 2026 AMIR STORE · MOBILE LEGENDS</footer>
+
+<script>
+const catalog={
+"BBC":[
+["500 BBC",1250],
+["1.000 BBC",2500],
+["5.000 BBC",12500],
+["10.000 BBC",25000],
+["20.000 BBC",50000],
+["30.000 BBC",75000],
+["40.000 BBC",100000],
+["50.000 BBC",120000]
+],
+"Gift Card":[
+["Starlight Basic",2000],
+["Starlight Premium",4000],
+["Rename Card",2000],
+["Flag Card",2000]
+],
+"Gift Skin":[
+["Elite",2000],
+["Special / Summer / Valentine",2500],
+["Epic / Create",5000],
+["Lightborn / PACE",6000]
+],
+"Gift Item Charisma":[
+["20 DM Bebas Pilih",150],
+["Paradise",2500],
+["Angel Ark",2500],
+["Goldmoon",3500],
+["500K Charisma",15000],
+["1JT Charisma",29000]
+]
+};
+
+const $=id=>document.getElementById(id);
+let category="BBC";
+
+const money=n=>"Rp"+Number(n).toLocaleString("id-ID");
+
+function loadProducts(){
+const select=$("product");
+select.innerHTML="";
+catalog[category].forEach((p,i)=>{
+const option=document.createElement("option");
+option.value=i;
+option.textContent=p[0]+" — "+money(p[1]);
+select.appendChild(option);
+});
+update();
+}
+
+function getProduct(){
+return catalog[category][Number($("product").value)||0];
+}
+
+document.querySelectorAll(".product").forEach(button=>{
+button.addEventListener("click",()=>{
+document.querySelectorAll(".product").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+category=button.dataset.item;
+loadProducts();
+});
+});
+
+$("product").addEventListener("change",update);
+
+["uid","nickname","buyer"].forEach(id=>{
+$(id).addEventListener("input",update);
+});
+
+function update(){
+const product=getProduct();
+if(!product)return;
+
+$("sitem").textContent=category;
+$("sproduct").textContent=product[0];
+$("stotal").textContent=money(product[1]);
+$("suid").textContent=$("uid").value.trim()||"—";
+$("snick").textContent=$("nickname").value.trim()||"—";
+$("sbuyer").textContent=$("buyer").value.trim()||"—";
+
+const valid=$("uid").value.trim()&&
+$("nickname").value.trim()&&
+$("buyer").value.trim();
+
+$("submit").disabled=!valid;
+}
+
+$("submit").addEventListener("click",()=>{
+const product=getProduct();
+const uid=$("uid").value.trim();
+const nickname=$("nickname").value.trim();
+const buyer=$("buyer").value.trim();
+
+if(!product||!uid||!nickname||!buyer)return;
+
+const orderId="AMR-"+Date.now().toString().slice(-8);
+const delay=(category==="Gift Card"||category==="Gift Skin")
+?"Maksimal 8 hari":"Menunggu konfirmasi admin";
+
+const message=
+`HALO AMIR STORE, SAYA INGIN MEMESAN.
+
+Nomor Pesanan: ${orderId}
+Game: Mobile Legends
+Kategori: ${category}
+Produk: ${product[0]}
+Harga: ${money(product[1])}
+
+User ID: ${uid}
+Nickname: ${nickname}
+Nama Pembeli: ${buyer}
+
+Pembayaran: DANA
+Nomor DANA: 085882732334
+Total: ${money(product[1])}
+
+Sistem: PRE-ORDER
+Estimasi: ${delay}
+Pembayaran: LUNAS 100% TANPA DP
+
+Mohon konfirmasi pesanan saya.`;
+
+$("notice").style.display="block";
+$("notice").textContent="Membuka WhatsApp untuk mengirim pesanan...";
+
+const url="https://wa.me/6285882732334?text="+
+encodeURIComponent(message);
+
+window.open(url,"_blank");
+});
+
+loadProducts();
+</script>
+</body>
+</html>
