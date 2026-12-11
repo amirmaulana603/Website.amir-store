@@ -65,7 +65,35 @@ function goCheckout(){if(!cart.length)return alert("Keranjang masih kosong.");sh
 function paymentChanged(){let q=el("payment").value==="QRIS";el("qris").style.display=q?"block":"none";el("danaInfo").style.display=q?"none":"block"}
 function copyDana(){navigator.clipboard?.writeText(settings.dana).then(()=>alert("Nomor DANA disalin."),()=>alert("Salin nomor: "+settings.dana))}
 function submitOrder(){if(settings.status==="Tutup")return alert("Maaf, toko sedang tutup.");let user=el("userId").value.trim(),nick=el("nickname").value.trim(),buyer=el("buyer").value.trim(),phone=el("phone").value.trim();if(!user||!nick||!buyer||!phone)return alert("Lengkapi semua data.");if(!cart.length)return alert("Keranjang kosong.");let lines=cart.map(c=>{let p=products.find(x=>x.id===c.id);return p?`${p.name} x${c.qty} = ${money(priceOf(p)*c.qty)}`:""}).filter(Boolean),total=Math.max(0,subtotal()-discount),invoice="AMR-"+Date.now().toString().slice(-10),method=el("payment").value;let data={invoice,date:new Date().toLocaleString("id-ID"),buyer,phone,user,nick,items:lines,total,method};orders.unshift(data);save("amir_orders",orders);let msg=`PESANAN AMIR STORE\nInvoice: ${invoice}\nNama: ${buyer}\nWhatsApp: ${phone}\nUser ID: ${user}\nNickname: ${nick}\n\n${lines.join("\n")}\n\nTotal: ${money(total)}\nPembayaran: ${method}\n\nMohon konfirmasi pesanan saya.`;window.open("https://wa.me/"+ADMIN_WA+"?text="+encodeURIComponent(msg),"_blank");if(discount>0){voucherUsed=true;localStorage.setItem("amir_voucher_used","yes")}cart=[];discount=0;persist();renderCart();show("history")}
-function addReview(){let name=el("reviewName").value.trim(),text=el("reviewText").value.trim();if(!name||!text)return alert("Isi nama dan ulasan.");reviews.unshift({id:Date.now(),name,text,rating:+el("reviewRating").value,date:new Date().toLocaleDateString("id-ID")});persist();el("reviewName").value="";el("reviewText").value="";renderReviews();alert("Ulasan tersimpan di browser ini.")}
+
+async function addReview(){
+  let name=el("reviewName").value.trim();
+  let text=el("reviewText").value.trim();
+  let rating=+el("reviewRating").value;
+
+  if(!name||!text)return alert("Isi nama dan ulasan.");
+
+  try{
+    let r=await fetch(WORKER_URL+"/api/reviews",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({name,text,rating})
+    });
+
+    let d=await r.json();
+    if(!r.ok)throw Error(d.error||"Gagal mengirim ulasan.");
+
+    reviews.unshift(d.review);
+    persist();
+    el("reviewName").value="";
+    el("reviewText").value="";
+    renderReviews();
+    alert("Ulasan berhasil dikirim!");
+  }catch(e){
+    alert("Gagal mengirim ulasan: "+e.message);
+  }
+}
+
 function renderReviews(){el("reviewList").innerHTML=reviews.map(r=>`<div class="item"><b>${escapeHTML(r.name)}</b><div class="stars">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</div><p>${escapeHTML(r.text)}</p><span class="muted">${escapeHTML(r.date)}</span></div>`).join("")||"<p class='muted'>Belum ada ulasan.</p>"}
 function renderHistory(){el("historyList").innerHTML=orders.map(o=>`<div class="item"><b>${escapeHTML(o.invoice)}</b><p class="muted">${escapeHTML(o.date)}</p><p>${escapeHTML(o.buyer)} • ${money(o.total)}</p><button class="small btn2" onclick="printInvoice('${o.invoice}')">CETAK INVOICE</button></div>`).join("")||"<p class='muted'>Belum ada invoice lokal.</p>"}
 function printInvoice(id){let o=orders.find(x=>x.invoice===id);if(!o)return;let w=window.open("","_blank");if(!w)return alert("Izinkan pop-up.");w.document.write(`<h2>AMIR STORE</h2><h3>${escapeHTML(o.invoice)}</h3><p>${escapeHTML(o.date)}</p><p>${escapeHTML(o.buyer)}</p><p>User ID: ${escapeHTML(o.user)}</p><p>Nickname: ${escapeHTML(o.nick)}</p><p>${o.items.map(escapeHTML).join("<br>")}</p><h3>Total: ${money(o.total)}</h3><p>${escapeHTML(o.method)}</p>`);w.document.close();w.print()}
