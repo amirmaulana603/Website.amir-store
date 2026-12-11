@@ -205,7 +205,7 @@ const defaults=[
 ['Starlight Basic','Gift Card',2000],['Starlight Premium','Gift Card',4000],['Rename Card','Gift Card',2000],['Flag Card','Gift Card',2000],
 ['Elite','Gift Skin',2000],['Special / Summer / Valentine','Gift Skin',2500],['Epic / Create','Gift Skin',5000],['Lightborn / PACE','Gift Skin',6000],
 ['20 DM Bebas Pilih','Gift Item Charisma',150],['Paradise','Gift Item Charisma',2500],['Angel Ark','Gift Item Charisma',2500],['Goldmoon','Gift Item Charisma',3500],['500K Charisma','Gift Item Charisma',15000],['1JT Charisma','Gift Item Charisma',29000]
-].map((p,i)=>({id:i+1,name:p[0],category:p[1],price:p[2],stock:99,discountPercent:0,promoActive:false}));
+].map((p,i)=>({id:i+1,name:p[0],category:p[1],price:p[2],stock:99,discountPercent:5,promoActive:true}));
 
 function load(key,fallback){try{let x=JSON.parse(localStorage.getItem(key));return x??fallback}catch(e){return fallback}}
 let products=load('amir_products',defaults);
