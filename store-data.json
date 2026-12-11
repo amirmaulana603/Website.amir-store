@@ -165,5 +165,14 @@
   "voucher": {
     "code": "AMIR1",
     "percent": 1
-  }
+  },
+  "reviews": [
+    {
+      "id": 1797019802526,
+      "name": "agung",
+      "text": "Tq bg, amanah selalu 👍",
+      "rating": 5,
+      "date": "11/12/2026"
+    }
+  ]
 }
