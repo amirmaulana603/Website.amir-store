@@ -1,0 +1,168 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "category": "BBC",
+      "name": "500 BBC",
+      "price": 1250,
+      "stock": 100
+    },
+    {
+      "id": 2,
+      "category": "BBC",
+      "name": "1.000 BBC",
+      "price": 2500,
+      "stock": 100
+    },
+    {
+      "id": 3,
+      "category": "BBC",
+      "name": "5.000 BBC",
+      "price": 12500,
+      "stock": 100
+    },
+    {
+      "id": 4,
+      "category": "BBC",
+      "name": "10.000 BBC",
+      "price": 25000,
+      "stock": 100
+    },
+    {
+      "id": 5,
+      "category": "BBC",
+      "name": "20.000 BBC",
+      "price": 50000,
+      "stock": 100
+    },
+    {
+      "id": 6,
+      "category": "BBC",
+      "name": "30.000 BBC",
+      "price": 75000,
+      "stock": 100
+    },
+    {
+      "id": 7,
+      "category": "BBC",
+      "name": "40.000 BBC",
+      "price": 100000,
+      "stock": 100
+    },
+    {
+      "id": 8,
+      "category": "BBC",
+      "name": "50.000 BBC",
+      "price": 120000,
+      "stock": 100
+    },
+    {
+      "id": 9,
+      "category": "Gift Card",
+      "name": "Starlight Basic",
+      "price": 2000,
+      "stock": 100
+    },
+    {
+      "id": 10,
+      "category": "Gift Card",
+      "name": "Starlight Premium",
+      "price": 4000,
+      "stock": 100
+    },
+    {
+      "id": 11,
+      "category": "Gift Card",
+      "name": "Rename Card",
+      "price": 2000,
+      "stock": 100
+    },
+    {
+      "id": 12,
+      "category": "Gift Card",
+      "name": "Flag Card",
+      "price": 2000,
+      "stock": 100
+    },
+    {
+      "id": 13,
+      "category": "Gift Skin",
+      "name": "Elite",
+      "price": 2000,
+      "stock": 100
+    },
+    {
+      "id": 14,
+      "category": "Gift Skin",
+      "name": "Special / Summer / Valentine",
+      "price": 2500,
+      "stock": 100
+    },
+    {
+      "id": 15,
+      "category": "Gift Skin",
+      "name": "Epic / Create",
+      "price": 5000,
+      "stock": 100
+    },
+    {
+      "id": 16,
+      "category": "Gift Skin",
+      "name": "Lightborn / PACE",
+      "price": 6000,
+      "stock": 100
+    },
+    {
+      "id": 17,
+      "category": "Gift Item Charisma",
+      "name": "20 DM Bebas Pilih",
+      "price": 150,
+      "stock": 100
+    },
+    {
+      "id": 18,
+      "category": "Gift Item Charisma",
+      "name": "Paradise",
+      "price": 2500,
+      "stock": 100
+    },
+    {
+      "id": 19,
+      "category": "Gift Item Charisma",
+      "name": "Angel Ark",
+      "price": 2500,
+      "stock": 100
+    },
+    {
+      "id": 20,
+      "category": "Gift Item Charisma",
+      "name": "Goldmoon",
+      "price": 3500,
+      "stock": 100
+    },
+    {
+      "id": 21,
+      "category": "Gift Item Charisma",
+      "name": "500K Charisma",
+      "price": 15000,
+      "stock": 100
+    },
+    {
+      "id": 22,
+      "category": "Gift Item Charisma",
+      "name": "1JT Charisma",
+      "price": 29000,
+      "stock": 100
+    }
+  ],
+  "settings": {
+    "announcement": "",
+    "wa": "085882632334",
+    "dana": "085882732334",
+    "status": "Buka"
+  },
+  "voucher": {
+    "code": "AMIR10",
+    "percent": 10
+  }
+}
