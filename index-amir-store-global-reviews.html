@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMIR STORE</title>
+<style>
+:root{--bg:#eaf7ed;--panel:#ffffff;--panel2:#e1f3e5;--green:#16834b;--text:#173b27;--muted:#587765;--border:#b9dfc4;--red:#b83d3d}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#e8f8e9,#ccebd2 55%,#f4fbef);color:var(--text);font-family:Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}header{background:linear-gradient(135deg,#b9edc6,#e7f8e9);padding:24px 16px;text-align:center;border-bottom:1px solid var(--border)}
+.logo{font-size:28px;font-weight:bold;color:#126b3c}header p{font-size:12px;color:var(--muted)}
+.container{max-width:850px;margin:auto;padding:15px}.card{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:16px;margin-bottom:15px;box-shadow:0 5px 18px #1c6a3010}
+h2{font-size:18px;color:var(--green);margin-top:0}h3{font-size:15px}input,select,textarea{width:100%;padding:12px;margin:5px 0 12px;border-radius:9px;border:1px solid var(--border);background:#f5fcf6;color:#173b27}
+textarea{min-height:80px;resize:vertical}label{font-size:13px;color:var(--muted)}button{padding:12px;border:0;border-radius:9px;background:#69d991;color:#07391e;font-weight:bold}
+.btn2{background:#27774a;color:white}.danger{background:#a83e3e;color:white}.small{padding:7px 10px;font-size:12px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product{background:#f0faf2;border:1px solid var(--border);border-radius:12px;padding:13px}
+.product p{font-size:12px;color:var(--muted)}.price{color:#147a43;font-weight:bold}.muted{color:var(--muted);font-size:12px;line-height:1.6}
+.badge{display:inline-block;background:#d8f5df;color:#17683a;border-radius:20px;padding:4px 8px;font-size:10px}.hidden{display:none!important}
+hr{border:0;border-top:1px solid var(--border);margin:15px 0}#qris{display:none;width:100%;max-width:260px;margin:12px auto;border-radius:10px}
+.total{font-size:20px;color:var(--green);font-weight:bold}.item{padding:10px 0;border-bottom:1px solid var(--border)}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}nav{position:sticky;bottom:0;background:#e5f6e9;display:flex;justify-content:space-around;border-top:1px solid var(--border);padding:10px 2px;z-index:5}
+nav button{background:transparent;color:#28583a;font-size:11px;padding:7px}nav button span{display:block;font-size:18px;margin-bottom:3px}
+.stars{color:#d69a00;letter-spacing:2px}.notice{background:#e1f5e5;padding:12px;border-radius:9px;font-size:13px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="logo">🌿 AMIR STORE</div><p>MLBB ADVANCE SERVER • TOP UP & GIFT</p><span class="badge">FOREST EDITION</span></header>
+<main class="container">
+<section id="home"><div class="card"><h2>🌲 Selamat Datang</h2><h3>Top Up Your Game!</h3><p class="muted" id="announcement">Selamat berbelanja di AMIR STORE.</p><span class="badge" id="storeStatus">TOKO BUKA</span></div>
+<div class="card"><h2>🔎 Cari Produk</h2><input id="search" placeholder="Cari nama produk..."><select id="filter"><option value="Semua">Semua Kategori</option><option>BBC</option><option>Gift Card</option><option>Gift Skin</option><option>Gift Item Charisma</option></select><div id="products" class="grid"></div></div></section>
+<section id="cartSection"><div class="card"><h2>🛒 Keranjang Belanja</h2><div id="cart"></div><label>Kode voucher</label><input id="voucher" placeholder="Masukkan kode voucher"><button class="btn2" onclick="applyVoucher()">Gunakan Voucher</button><p class="muted" id="voucherMessage">Masukkan kode voucher dari admin.</p><hr><p>Total belanja</p><div class="total" id="cartTotal">Rp0</div><button style="width:100%" onclick="goCheckout()">LANJUT PEMESANAN</button></div></section>
+<section id="checkout" class="hidden"><div class="card"><h2>📝 Data Pemesan</h2><label>User ID MLBB</label><input id="userId" placeholder="Masukkan User ID"><label>Nickname MLBB</label><input id="nickname" placeholder="Masukkan nickname"><label>Nama pembeli</label><input id="buyer" placeholder="Nama kamu"><label>Nomor WhatsApp</label><input id="phone" placeholder="08xxxxxxxxxx" type="tel"><label>Metode pembayaran</label><select id="payment" onchange="paymentChanged()"><option value="DANA">DANA</option><option value="QRIS">QRIS</option></select><div id="danaInfo" class="notice">DANA: <b id="danaNumber">085882732334</b> <button class="small btn2" onclick="copyDana()">SALIN</button></div><img id="qris" src="IMG-20261210-WA4147.jpg" alt="QRIS"><p class="muted">Pembayaran diperiksa manual oleh admin. Pesanan diproses setelah pembayaran dikonfirmasi.</p><button style="width:100%" onclick="submitOrder()">KIRIM PESANAN VIA WHATSAPP</button><button class="btn2" style="width:100%" onclick="show('home')">KEMBALI</button></div></section>
+<section id="reviews"><div class="card"><h2>⭐ Ulasan Pelanggan</h2><p class="muted" id="reviewSyncInfo">Menghubungkan ke penyimpanan ulasan global...</p><label>Nama</label><input id="reviewName" placeholder="Nama kamu"><label>Rating</label><select id="reviewRating"><option value="5">★★★★★ - Sangat baik</option><option value="4">★★★★ - Baik</option><option value="3">★★★ - Cukup</option><option value="2">★★ - Kurang</option><option value="1">★ - Buruk</option></select><label>Ulasan</label><textarea id="reviewText" placeholder="Bagaimana pengalaman belanja kamu?"></textarea><button onclick="addReview()">KIRIM ULASAN</button><hr><div id="reviewList"></div></div></section>
+<section id="history"><div class="card"><h2>🧾 Riwayat Invoice</h2><div id="historyList"></div></div></section>
+<section id="help"><div class="card"><h2>❓ Bantuan</h2><h3>Bagaimana cara membeli?</h3><p class="muted">Pilih produk, masukkan data MLBB, pilih pembayaran, lalu kirim pesanan melalui WhatsApp.</p><h3>Berapa lama pesanan selesai?</h3><p class="muted">Gift Skin dan Gift Card maksimal 8 hari. BBC dan Charisma mengikuti konfirmasi admin.</p><h3>Apakah pembayaran otomatis?</h3><p class="muted">Tidak. Pembayaran diperiksa manual oleh admin.</p><button style="width:100%" onclick="contactAdmin()">HUBUNGI ADMIN</button></div></section>
+<section id="adminLogin" class="hidden"><div class="card"><h2>🔐 Login Admin</h2><label>Username</label><input id="adminUser" placeholder="Username"><label>Password</label><input id="adminPass" type="password" placeholder="Password"><button style="width:100%" onclick="loginAdmin()">MASUK ADMIN</button><p class="muted">Login ini hanya pengunci tampilan lokal, bukan keamanan server.</p></div></section>
+<section id="adminPanel" class="hidden">
+<div class="card"><div class="row"><h2>⚙️ Dashboard Admin</h2><button class="danger small" onclick="logoutAdmin()">LOGOUT</button></div><div class="grid"><div class="product"><p>Jumlah produk</p><h2 id="statProducts">0</h2></div><div class="product"><p>Ulasan global</p><h2 id="statReviews">0</h2></div><div class="product"><p>Invoice lokal</p><h2 id="statOrders">0</h2></div></div><p class="muted" id="syncStatus">Sinkronisasi global belum diperiksa.</p><button class="btn2" onclick="loadCloud(true)">AMBIL DATA GLOBAL</button></div>
+<div class="card"><h2>📦 Kelola Produk</h2><label>Nama produk</label><input id="newName" placeholder="Nama produk"><label>Kategori</label><select id="newCategory"><option>BBC</option><option>Gift Card</option><option>Gift Skin</option><option>Gift Item Charisma</option></select><label>Harga</label><input id="newPrice" type="number" placeholder="Harga rupiah"><label>Diskon produk (%)</label><input id="newDiscount" type="number" min="0" max="90" value="0"><label>Stok</label><input id="newStock" type="number" value="99"><button onclick="addProduct()">TAMBAH PRODUK</button><hr><div id="adminProducts"></div></div>
+<div class="card"><h2>🎟️ Pengaturan Voucher</h2><label>Kode voucher</label><input id="voucherCode" placeholder="Contoh AMIR10"><label>Diskon voucher (%)</label><input id="voucherPercent" type="number" min="0" max="90"><p class="muted">Voucher dibatasi sekali per browser/perangkat. Penghapusan data browser dapat mengatur ulang batas ini.</p><button onclick="saveVoucher()">SIMPAN VOUCHER</button></div>
+<div class="card"><h2>⭐ Moderasi Ulasan Global</h2><p class="muted">Ulasan yang dihapus akan ikut dihapus dari penyimpanan global setelah menekan SIMPAN PERUBAHAN GLOBAL.</p><div id="adminReviews"></div></div>
+<div class="card"><h2>🏪 Pengaturan Toko</h2><label>Pengumuman</label><textarea id="settingAnnouncement"></textarea><label>Nomor WhatsApp admin (format internasional)</label><input id="settingWA"><label>Nomor DANA</label><input id="settingDana"><label>Status toko</label><select id="settingStatus"><option value="Buka">Buka</option><option value="Tutup">Tutup</option></select><button onclick="saveSettings()">SIMPAN PENGATURAN</button></div>
+<div class="card"><h2>☁️ Sinkronisasi Global</h2><p class="muted">Produk, stok, harga, diskon, voucher, pengaturan toko, dan ulasan disimpan melalui Cloudflare Worker ke GitHub agar dapat dibaca perangkat lain.</p><button onclick="saveCloud()">SIMPAN PERUBAHAN GLOBAL</button><p class="muted">ADMIN_KEY hanya diminta saat admin menyimpan data global. Jangan bagikan kunci tersebut. Pesanan dan invoice tetap lokal.</p></div>
+<div class="card"><h2>💾 Backup dan Laporan</h2><button onclick="backupData()">DOWNLOAD BACKUP JSON</button><p class="muted">Simpan cadangan data toko pada perangkat ini.</p><label>Pulihkan backup JSON</label><input type="file" id="restoreFile" accept=".json"><button onclick="restoreData()">PULIHKAN BACKUP</button><hr><button class="btn2" onclick="exportCSV()">EKSPOR INVOICE CSV</button><button class="danger" onclick="clearLocalData()">HAPUS SEMUA DATA LOKAL</button></div>
+</section></main>
+<nav><button onclick="show('home')"><span>🏠</span>Beranda</button><button onclick="show('cartSection')"><span>🛒</span>Keranjang</button><button onclick="show('reviews')"><span>⭐</span>Ulasan</button><button onclick="show('history')"><span>🧾</span>Invoice</button><button onclick="show('help')"><span>❔</span>Bantuan</button><button onclick="openAdmin()"><span>⚙️</span>Admin</button></nav>
+<footer>© 2026 AMIR STORE • MLBB ADVANCE SERVER</footer>
+<script>
+const ADMIN_USER="amirstore",ADMIN_PASSWORD="amir123",DEFAULT_WA="6285882732334",ADMIN_WA="6285882732334";
+const WORKER_URL="https://amir-store-api.amirmaulana603.workers.dev";
+const defaultProducts=[["500 BBC","BBC",1250],["1.000 BBC","BBC",2500],["5.000 BBC","BBC",12500],["10.000 BBC","BBC",25000],["20.000 BBC","BBC",50000],["30.000 BBC","BBC",75000],["40.000 BBC","BBC",100000],["50.000 BBC","BBC",120000],["Starlight Basic","Gift Card",2000],["Starlight Premium","Gift Card",4000],["Rename Card","Gift Card",2000],["Flag Card","Gift Card",2000],["Elite","Gift Skin",2000],["Special / Summer / Valentine","Gift Skin",2500],["Epic / Create","Gift Skin",5000],["Lightborn / PACE","Gift Skin",6000],["20 DM Bebas Pilih","Gift Item Charisma",150],["Paradise","Gift Item Charisma",2500],["Angel Ark","Gift Item Charisma",2500],["Goldmoon","Gift Item Charisma",3500],["500K Charisma","Gift Item Charisma",15000],["1JT Charisma","Gift Item Charisma",29000]].map((p,i)=>({id:i+1,name:p[0],category:p[1],price:p[2],stock:99,discountPercent:0}));
+function load(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}}function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+let products=load("amir_products",defaultProducts),reviews=load("amir_reviews",[]),orders=load("amir_orders",[]),settings=load("amir_settings",{announcement:"Selamat berbelanja di AMIR STORE.",wa:DEFAULT_WA,dana:"085882732334",status:"Buka"}),cart=load("amir_cart",[]),voucherConfig=load("amir_voucher",{code:"AMIR10",percent:10}),discount=0,adminLogged=false,voucherUsed=false;
+const money=n=>"Rp"+Number(n||0).toLocaleString("id-ID"),el=id=>document.getElementById(id),escapeHTML=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function priceOf(p){return Math.round(Number(p.price)*(1-(Number(p.discountPercent)||0)/100))}
+function persist(){save("amir_products",products);save("amir_reviews",reviews);save("amir_orders",orders);save("amir_settings",settings);save("amir_cart",cart);save("amir_voucher",voucherConfig)}
+function show(id){document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));el(id).classList.remove("hidden");window.scrollTo(0,0);if(id==="adminPanel")renderAdmin();if(id==="history")renderHistory();if(id==="reviews")renderReviews()}
+function renderProducts(){let q=el("search").value.toLowerCase(),f=el("filter").value;let list=products.filter(p=>p.name.toLowerCase().includes(q)&&(f==="Semua"||p.category===f));el("products").innerHTML=list.map(p=>`<div class="product"><span class="badge">${escapeHTML(p.category)}</span><h3>${escapeHTML(p.name)}</h3><div class="price">${money(priceOf(p))}</div>${p.discountPercent?`<p><del>${money(p.price)}</del> • Diskon ${p.discountPercent}%</p>`:""}<p>Stok: ${Number(p.stock)||0}</p><button style="width:100%" onclick="addCart(${p.id})" ${p.stock<=0?"disabled":""}>TAMBAH</button></div>`).join("")||"<p class='muted'>Produk tidak ditemukan.</p>"}
+function addCart(id){let p=products.find(x=>x.id===id);if(!p||p.stock<=0)return alert("Stok tidak tersedia.");let c=cart.find(x=>x.id===id);if(c)c.qty++;else cart.push({id,qty:1});persist();renderCart();alert("Produk ditambahkan.")}
+function changeQty(id,d){let c=cart.find(x=>x.id===id);if(!c)return;c.qty+=d;if(c.qty<=0)cart=cart.filter(x=>x.id!==id);persist();renderCart()}
+function subtotal(){return cart.reduce((s,c)=>{let p=products.find(x=>x.id===c.id);return s+(p?priceOf(p)*c.qty:0)},0)}
+function renderCart(){el("cart").innerHTML=cart.map(c=>{let p=products.find(x=>x.id===c.id);if(!p)return"";return `<div class="item"><b>${escapeHTML(p.name)}</b><br><span class="price">${money(priceOf(p)*c.qty)}</span><div class="row"><button class="small btn2" onclick="changeQty(${c.id},-1)">−</button><span>${c.qty}</span><button class="small btn2" onclick="changeQty(${c.id},1)">+</button><button class="small danger" onclick="changeQty(${c.id},-${c.qty})">Hapus</button></div></div>`}).join("")||"<p class='muted'>Keranjang masih kosong.</p>";el("cartTotal").textContent=money(Math.max(0,subtotal()-discount))}
+function applyVoucher(){let code=el("voucher").value.trim().toUpperCase();if(voucherUsed)return alert("Voucher sudah digunakan pada browser ini.");if(!voucherConfig.code||code!==voucherConfig.code.toUpperCase()) {discount=0;el("voucherMessage").textContent="Kode voucher tidak valid.";renderCart();return}discount=Math.floor(subtotal()*Number(voucherConfig.percent||0)/100);el("voucherMessage").textContent=`Voucher berhasil: diskon ${voucherConfig.percent}%.`;renderCart()}
+function goCheckout(){if(!cart.length)return alert("Keranjang masih kosong.");show("checkout")}
+function paymentChanged(){let q=el("payment").value==="QRIS";el("qris").style.display=q?"block":"none";el("danaInfo").style.display=q?"none":"block"}
+function copyDana(){navigator.clipboard?.writeText(settings.dana).then(()=>alert("Nomor DANA disalin."),()=>alert("Salin nomor: "+settings.dana))}
+function submitOrder(){if(settings.status==="Tutup")return alert("Maaf, toko sedang tutup.");let user=el("userId").value.trim(),nick=el("nickname").value.trim(),buyer=el("buyer").value.trim(),phone=el("phone").value.trim();if(!user||!nick||!buyer||!phone)return alert("Lengkapi semua data.");if(!cart.length)return alert("Keranjang kosong.");let lines=cart.map(c=>{let p=products.find(x=>x.id===c.id);return p?`${p.name} x${c.qty} = ${money(priceOf(p)*c.qty)}`:""}).filter(Boolean),total=Math.max(0,subtotal()-discount),invoice="AMR-"+Date.now().toString().slice(-10),method=el("payment").value;let data={invoice,date:new Date().toLocaleString("id-ID"),buyer,phone,user,nick,items:lines,total,method};orders.unshift(data);save("amir_orders",orders);let msg=`PESANAN AMIR STORE\nInvoice: ${invoice}\nNama: ${buyer}\nWhatsApp: ${phone}\nUser ID: ${user}\nNickname: ${nick}\n\n${lines.join("\n")}\n\nTotal: ${money(total)}\nPembayaran: ${method}\n\nMohon konfirmasi pesanan saya.`;window.open("https://wa.me/"+ADMIN_WA+"?text="+encodeURIComponent(msg),"_blank");if(discount>0){voucherUsed=true;localStorage.setItem("amir_voucher_used","yes")}cart=[];discount=0;persist();renderCart();show("history")}
+
+async function addReview(){
+  const name=el("reviewName").value.trim();
+  const textReview=el("reviewText").value.trim();
+  const rating=Number(el("reviewRating").value);
+  if(!name||!textReview)return alert("Isi nama dan ulasan.");
+  if(name.length>40||textReview.length>500)return alert("Nama maksimal 40 karakter dan ulasan maksimal 500 karakter.");
+  const btn=document.querySelector('#reviews button[onclick="addReview()"]');
+  if(btn){btn.disabled=true;btn.textContent="MENGIRIM...";}
+  try{
+    const r=await fetch(WORKER_URL+"/api/reviews",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({name,text:textReview,rating})
+    });
+    const d=await r.json();
+    if(!r.ok)throw Error(d.error||d.detail||"Gagal mengirim ulasan.");
+    reviews.unshift(d.review);
+    persist();el("reviewName").value="";el("reviewText").value="";
+    renderReviews();el("reviewSyncInfo").textContent="Ulasan tersimpan di server global dan dapat dilihat perangkat lain.";
+    alert("Ulasan berhasil dikirim dan disimpan secara global!");
+  }catch(e){
+    alert("Gagal mengirim ulasan: "+e.message);
+  }finally{if(btn){btn.disabled=false;btn.textContent="KIRIM ULASAN";}}
+}
+function renderReviews(){el("reviewList").innerHTML=reviews.map(r=>`<div class="item"><b>${escapeHTML(r.name)}</b><div class="stars">${"★".repeat(Number(r.rating)||0)}${"☆".repeat(5-(Number(r.rating)||0))}</div><p>${escapeHTML(r.text)}</p><span class="muted">${escapeHTML(r.date||"")}</span></div>`).join("")||"<p class='muted'>Belum ada ulasan.</p>";}
+function renderHistory(){el("historyList").innerHTML=orders.map(o=>`<div class="item"><b>${escapeHTML(o.invoice)}</b><p class="muted">${escapeHTML(o.date)}</p><p>${escapeHTML(o.buyer)} • ${money(o.total)}</p><button class="small btn2" onclick="printInvoice('${o.invoice}')">CETAK INVOICE</button></div>`).join("")||"<p class='muted'>Belum ada invoice lokal.</p>"}
+function printInvoice(id){let o=orders.find(x=>x.invoice===id);if(!o)return;let w=window.open("","_blank");if(!w)return alert("Izinkan pop-up.");w.document.write(`<h2>AMIR STORE</h2><h3>${escapeHTML(o.invoice)}</h3><p>${escapeHTML(o.date)}</p><p>${escapeHTML(o.buyer)}</p><p>User ID: ${escapeHTML(o.user)}</p><p>Nickname: ${escapeHTML(o.nick)}</p><p>${o.items.map(escapeHTML).join("<br>")}</p><h3>Total: ${money(o.total)}</h3><p>${escapeHTML(o.method)}</p>`);w.document.close();w.print()}
+function contactAdmin(){window.open("https://wa.me/"+ADMIN_WA,"_blank")}function openAdmin(){show(adminLogged?"adminPanel":"adminLogin")}
+function loginAdmin(){if(el("adminUser").value===ADMIN_USER&&el("adminPass").value===ADMIN_PASSWORD){adminLogged=true;el("adminPass").value="";show("adminPanel")}else alert("Username atau password salah.")}
+function logoutAdmin(){adminLogged=false;show("home")}
+function renderAdmin(){if(!adminLogged)return;el("statProducts").textContent=products.length;el("statReviews").textContent=reviews.length;el("statOrders").textContent=orders.length;el("adminProducts").innerHTML=products.map(p=>`<div class="item"><b>${escapeHTML(p.name)}</b><p class="muted">${escapeHTML(p.category)} • ${money(p.price)} • Diskon ${p.discountPercent||0}% • Stok ${p.stock}</p><button class="small btn2" onclick="editProduct(${p.id})">EDIT</button> <button class="small danger" onclick="deleteProduct(${p.id})">HAPUS</button></div>`).join("");el("adminReviews").innerHTML=reviews.map(r=>`<div class="item"><b>${escapeHTML(r.name)}</b> • ${"★".repeat(Number(r.rating)||0)}<p>${escapeHTML(r.text)}</p><button class="small danger" onclick="deleteReview(${r.id})">HAPUS ULASAN</button></div>`).join("")||"<p class='muted'>Belum ada ulasan.</p>";el("settingAnnouncement").value=settings.announcement;el("settingWA").value=settings.wa;el("settingDana").value=settings.dana;el("settingStatus").value=settings.status;el("voucherCode").value=voucherConfig.code;el("voucherPercent").value=voucherConfig.percent}
+function addProduct(){let name=el("newName").value.trim(),price=+el("newPrice").value,stock=+el("newStock").value,discountPercent=+el("newDiscount").value;if(!name||price<=0||stock<0||discountPercent<0||discountPercent>90)return alert("Periksa data produk.");products.push({id:Date.now(),name,category:el("newCategory").value,price,stock,discountPercent});persist();renderProducts();renderAdmin();el("newName").value="";el("newPrice").value=""}
+function editProduct(id){let p=products.find(x=>x.id===id);if(!p)return;let name=prompt("Nama produk:",p.name);if(name===null)return;let price=prompt("Harga:",p.price);if(price===null)return;let stock=prompt("Stok:",p.stock);if(stock===null)return;let disc=prompt("Diskon persen (0-90):",p.discountPercent||0);if(disc===null)return;if(!name.trim()||+price<=0||+stock<0||+disc<0||+disc>90)return alert("Data tidak valid.");Object.assign(p,{name:name.trim(),price:+price,stock:+stock,discountPercent:+disc});persist();renderProducts();renderAdmin()}
+function deleteProduct(id){if(!confirm("Hapus produk ini?"))return;products=products.filter(p=>p.id!==id);cart=cart.filter(c=>c.id!==id);persist();renderProducts();renderCart();renderAdmin()}
+function deleteReview(id){if(!confirm("Hapus ulasan ini dari daftar global? Setelah itu tekan SIMPAN PERUBAHAN GLOBAL."))return;reviews=reviews.filter(r=>r.id!==id);persist();renderReviews();renderAdmin()}
+function saveVoucher(){let code=el("voucherCode").value.trim().toUpperCase(),percent=+el("voucherPercent").value;if(!code||percent<1||percent>90)return alert("Isi kode dan diskon 1–90%.");voucherConfig={code,percent};persist();alert("Voucher disimpan. Tekan SIMPAN PERUBAHAN GLOBAL agar berlaku di perangkat lain.");renderAdmin()}
+function saveSettings(){settings={announcement:el("settingAnnouncement").value,wa:el("settingWA").value.replace(/\D/g,""),dana:el("settingDana").value.trim(),status:el("settingStatus").value};if(!settings.wa||!settings.dana)return alert("Nomor tidak boleh kosong.");persist();updateStore();alert("Pengaturan lokal disimpan. Tekan SIMPAN PERUBAHAN GLOBAL agar berlaku di perangkat lain.")}
+function updateStore(){el("announcement").textContent=settings.announcement;el("danaNumber").textContent=settings.dana;el("storeStatus").textContent="TOKO "+settings.status.toUpperCase()}
+async function loadCloud(showMsg=false){
+ try{
+  const r=await fetch(WORKER_URL+"/api/data");
+  if(!r.ok)throw Error("HTTP "+r.status);
+  const d=await r.json();
+  if(Array.isArray(d.products))products=d.products;
+  if(Array.isArray(d.reviews))reviews=d.reviews;
+  if(d.settings)settings=d.settings;
+  if(d.voucher)voucherConfig=d.voucher;
+  persist();renderAll();if(adminLogged)renderAdmin();
+  el("syncStatus").textContent="Data global berhasil dimuat. Ulasan: "+reviews.length;
+  el("reviewSyncInfo").textContent="Menampilkan "+reviews.length+" ulasan dari penyimpanan global.";
+  if(showMsg)alert("Data global berhasil dimuat. Ulasan: "+reviews.length);
+ }catch(e){
+  el("syncStatus").textContent="Gagal memuat data global: "+e.message;
+  el("reviewSyncInfo").textContent="Belum dapat memuat ulasan global. Periksa koneksi Worker.";
+  if(showMsg)alert("Gagal mengambil data global: "+e.message);
+ }
+}
+async function saveCloud(){
+ if(!adminLogged)return alert("Login admin terlebih dahulu.");
+ const key=prompt("Masukkan ADMIN_KEY Cloudflare Worker. Jangan bagikan kunci ini.");
+ if(!key)return;
+ try{
+  const r=await fetch(WORKER_URL+"/api/data",{
+   method:"PUT",headers:{"Content-Type":"application/json","X-Admin-Key":key},
+   body:JSON.stringify({products,reviews,settings,voucher:voucherConfig})
+  });
+  const d=await r.json();
+  if(!r.ok)throw Error(d.error||d.detail||d.message||"HTTP "+r.status);
+  el("syncStatus").textContent="Produk, pengaturan, voucher, dan ulasan global berhasil disimpan.";
+  el("reviewSyncInfo").textContent="Ulasan tersinkron ke penyimpanan global ("+reviews.length+" ulasan).";
+  alert("Data global dan ulasan berhasil disimpan!");
+ }catch(e){alert("Gagal menyimpan data global: "+e.message+"\nPeriksa ADMIN_KEY, token GitHub, dan Worker.");}
+}
+function backupData(){download("amir-store-backup.json",JSON.stringify({products,reviews,orders,settings,cart,voucherConfig},null,2),"application/json")}
+function restoreData(){let file=el("restoreFile").files[0];if(!file)return alert("Pilih file backup JSON.");let reader=new FileReader();reader.onload=()=>{try{let d=JSON.parse(reader.result);if(!Array.isArray(d.products)||!Array.isArray(d.reviews))throw Error();if(!confirm("Pulihkan backup dan ganti data lokal?"))return;products=d.products;reviews=d.reviews;orders=d.orders||[];settings=d.settings||settings;cart=d.cart||[];voucherConfig=d.voucherConfig||voucherConfig;persist();renderAll();renderAdmin();alert("Backup berhasil dipulihkan.")}catch(e){alert("File backup tidak valid.")}};reader.readAsText(file)}
+function exportCSV(){let rows=[["Invoice","Tanggal","Nama","Total","Pembayaran"]];orders.forEach(o=>rows.push([o.invoice,o.date,o.buyer,o.total,o.method]));download("amir-store-invoice.csv","\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n"),"text/csv")}
+function download(name,data,type){let blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+function clearLocalData(){if(!confirm("Hapus semua data toko lokal di browser ini?"))return;if(!confirm("Tindakan ini tidak dapat dibatalkan tanpa backup. Lanjutkan?"))return;["amir_products","amir_reviews","amir_orders","amir_settings","amir_cart","amir_voucher"].forEach(k=>localStorage.removeItem(k));location.reload()}
+function renderAll(){renderProducts();renderCart();renderReviews();renderHistory();updateStore()}
+el("search").addEventListener("input",renderProducts);el("filter").addEventListener("change",renderProducts);voucherUsed=localStorage.getItem("amir_voucher_used")==="yes";renderAll();show("home");loadCloud(false);
+</script></body></html>
