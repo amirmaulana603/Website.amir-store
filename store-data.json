@@ -5,7 +5,7 @@
       "category": "BBC",
       "name": "500 BBC",
       "price": 1250,
-      "stock": 99,
+      "stock": 100,
       "discountPercent": 5
     },
     {
@@ -163,7 +163,7 @@
     "status": "Buka"
   },
   "voucher": {
-    "code": "AMIR10",
-    "percent": 10
+    "code": "AMIR1",
+    "percent": 1
   }
 }
