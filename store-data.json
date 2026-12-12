@@ -5,7 +5,7 @@
       "category": "BBC",
       "name": "500 BBC",
       "price": 1250,
-      "stock": 50,
+      "stock": 0,
       "discountPercent": 2
     },
     {
@@ -13,7 +13,7 @@
       "category": "BBC",
       "name": "1.000 BBC",
       "price": 2500,
-      "stock": 25,
+      "stock": 0,
       "discountPercent": 1
     },
     {
@@ -21,7 +21,7 @@
       "category": "BBC",
       "name": "5.000 BBC",
       "price": 12500,
-      "stock": 8,
+      "stock": 0,
       "discountPercent": 1
     },
     {
@@ -29,7 +29,7 @@
       "category": "BBC",
       "name": "10.000 BBC",
       "price": 25000,
-      "stock": 4,
+      "stock": 0,
       "discountPercent": 2
     },
     {
@@ -178,8 +178,8 @@
     }
   ],
   "settings": {
-    "announcement": "",
-    "wa": "085882632334",
+    "announcement": " > Halo kak! 👋 Selamat datang di AMIR STORE 🌿\n> Mau top up apa hari ini?\n> Ketik aja:\n> 1. BBC\n> 2. Gift Skin\n> 3. Gift Card\n> 4. Charisma\n> Admin siap bantu, fast respon ya kak 🙏",
+    "wa": "085882732334",
     "dana": "085882732334",
     "status": "Buka"
   },
@@ -194,13 +194,6 @@
       "text": "Znskksksksk",
       "rating": 5,
       "date": "12/12/2026"
-    },
-    {
-      "id": 1797019802526,
-      "name": "agung",
-      "text": "Tq bg, amanah selalu 👍",
-      "rating": 5,
-      "date": "11/12/2026"
     }
   ]
 }
