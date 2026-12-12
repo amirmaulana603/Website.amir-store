@@ -197,6 +197,13 @@
   },
   "reviews": [
     {
+      "id": "fc0b6718-8d59-4a06-8d6b-07046535e92c",
+      "name": "Al",
+      "text": "Amanah kurang ramah",
+      "rating": 5,
+      "date": "12/12/2026"
+    },
+    {
       "id": "b3d09854-60ae-4e5b-ac2b-cabbef00b5c4",
       "name": "Bg",
       "text": "Znskksksksk",
