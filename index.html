@@ -63,24 +63,24 @@ nav button span{display:block;font-size:18px;margin-bottom:3px}
   <span class="badge" id="storeStatus">TOKO BUKA</span>
  </div>
  <div class="card">
-  <h2>🔎 Cari Produk</h2>
-  <input id="search" placeholder="Cari nama produk...">
-  <select id="filter">
-   <option value="Semua">Semua Kategori</option>
-   <option>BBC</option><option>Gift Card</option>
-   <option>Gift Skin</option><option>Gift Item Charisma</option>
-  </select>
-  <div id="products" class="grid"></div>
- </div>
-</section>
+  < h2 > 🔎 Cari Produk </ h2 >
+  < input  id = "search"  placeholder = "Cari nama produk..." >
+  < select  id = "filter" >
+   < option  value = "Semua" > Semua Kategori </ option >
+   <option> BBC </option> <option> Kartu Hadiah </option>​​​​​​​
+   <option> Skin Hadiah </option> <option> Kharisma Item Hadiah </option>​​​​​
+  </pilih>​​
+  < div  id = " products "  class = "grid" > </div>
+ </ div >
+</section>​​
 
-<section id="cartSection">
- <div class="card">
-  <h2>🛒 Keranjang Belanja</h2>
-  <div id="cart"></div>
-  <hr>
-  <h3>🎟️ Voucher Diskon</h3>
-  <label>Kode voucher</label>
+< section  id = "cartSection" >
+ < div  class = "card" >
+  < h2 > 🛒 Keranjang Belanja </ h2 >
+  < div  id = " cart " > </div>
+  < hr >
+  < h3 > 🎟️ Voucher Diskon </ h3 >
+  < label > Kode voucher </ label >
   <input id="voucher" placeholder="Masukkan kode voucher">
   <label>Nomor WhatsApp untuk voucher</label>
   <input id="voucherPhone" type="tel" placeholder="08xxxxxxxxxx">
@@ -113,18 +113,15 @@ nav button span{display:block;font-size:18px;margin-bottom:3px}
   <select id="payment" onchange="paymentChanged()">
    <option value="QRIS">QRIS - Semua E-Wallet / M-Banking</option>
    <option value="DANA">DANA</option>
-   <option value="OVO">OVO</option>
-   <option value="GoPay">GoPay</option>
-   <option value="ShopeePay">ShopeePay</option>
   </select>
   <div id="danaInfo" class="notice" style="display:none">
    <span id="ewalletLabel">DANA:</span> <b id="danaNumber">085882732334</b>
    <button class="small btn2" onclick="copyDana()">SALIN</button>
    <p class="muted" style="margin:8px 0 0">Transfer sesuai total, lalu screenshot bukti bayar dan kirim via WhatsApp.</p>
   </div>
-  <div id="qrisWrap" style="text-align:center;color:black">
-   <b style="color:black">Scan QRIS Untuk Bayar</b><br>
-   <img id="qris" src="IMG-20261210-WA0147.jpg" alt="QRIS AMIR STORE">
+<div id="qrisWrap" style="text-align:center;color:black">
+<b style="color:black">Scan QRIS Untuk Bayar</b><br>
+   <img id="qris" src="IMG-20261212-WA8389.jpg" alt="QRIS AMIR STORE">
    <br><small style="color:black">1. Scan QRIS di atas<br>2. Screenshot bukti bayar<br>3. Klik KIRIM PESANAN & kirim bukti ke WA</small>
   </div>
   <p class="muted">Pembayaran diperiksa manual oleh admin. Pesanan diproses setelah pembayaran dikonfirmasi.</p>
