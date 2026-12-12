@@ -175,6 +175,14 @@
       "price": 29000,
       "stock": 10,
       "discountPercent": 0
+    },
+    {
+      "id": 1797066442238,
+      "name": "Akun 2s",
+      "category": "Gift Skin",
+      "price": 1500,
+      "stock": 999,
+      "discountPercent": 0
     }
   ],
   "settings": {
