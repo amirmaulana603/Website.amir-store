@@ -475,10 +475,16 @@ function loginAdmin(){
  }else alert("Username atau password salah.");
 }
 function logoutAdmin(){adminLogged=false;adminKey="";show("home")}
+
+/* ADMIN_KEY hanya diminta jika belum tersedia di halaman ini. */
 function getAdminKey(){
+ if(adminKey)return true;
  let k=prompt("Masukkan ADMIN_KEY Cloudflare Worker. Jangan bagikan kunci ini.");
- if(!k)return false;adminKey=k;return true;
+ if(!k)return false;
+ adminKey=k.trim();
+ return !!adminKey;
 }
+
 async function loadCloud(showMsg=false){
  try{
   let d=await api("/api/data");
@@ -504,31 +510,51 @@ async function saveCloud(){
   });
   el("syncStatus").textContent="Data global berhasil disimpan.";
   alert("Data toko berhasil disimpan ke server global.");
- }catch(e){alert("Gagal menyimpan data: "+e.message);}
-}
-async function loadGlobalOrders(){
- if(!adminLogged)return alert("Login admin terlebih dahulu.");
- if(!getAdminKey())return;
- el("globalOrders").innerHTML="<p class='muted'>Memuat pesanan...</p>";
- try{
-  let d=await api("/api/orders",{headers:authHeaders()});
-  renderGlobalOrders(d.orders||[]);
  }catch(e){
-  el("globalOrders").innerHTML="<p class='muted'>Gagal memuat: "+escapeHTML(e.message)+"</p>";
+  if(e.message.includes("401"))adminKey="";
+  alert("Gagal menyimpan data: "+e.message);
  }
 }
+
+/* Perbaikan: kunci disimpan selama halaman masih terbuka,
+   jumlah pesanan yang diterima ditampilkan, dan error dijelaskan. */
+async function loadGlobalOrders(){
+ if(!adminLogged){
+  alert("Login admin terlebih dahulu.");
+  return;
+ }
+ if(!getAdminKey())return;
+
+ el("globalOrders").innerHTML="<p class='muted'>Memuat pesanan global...</p>";
+
+ try{
+  const d=await api("/api/orders",{headers:authHeaders()});
+  const list=Array.isArray(d.orders)?d.orders:[];
+  renderGlobalOrders(list);
+  el("syncStatus").textContent="Pesanan global berhasil dimuat: "+list.length+" pesanan.";
+ }catch(e){
+  if(e.message.includes("401"))adminKey="";
+  el("globalOrders").innerHTML="<p class='muted'>Gagal memuat pesanan: "+escapeHTML(e.message)+"</p>";
+  alert("Gagal memuat pesanan global: "+e.message);
+ }
+}
+
 function renderGlobalOrders(list){
  const statuses=[
  "Menunggu konfirmasi pembayaran","Pembayaran dikonfirmasi",
  "Sedang diproses","Selesai","Dibatalkan"
  ];
- if(!list.length){el("globalOrders").innerHTML="<p class='muted'>Belum ada pesanan global.</p>";return;}
+ if(!list.length){
+  el("globalOrders").innerHTML="<p class='muted'>Belum ada pesanan global yang tersimpan di Worker.</p>";
+  return;
+ }
  el("globalOrders").innerHTML=list.map(o=>`
  <div class="item">
  <b>${escapeHTML(o.invoice)}</b>
  <p class="muted">${escapeHTML(o.date||"")}</p>
  <p>${(o.items||[]).map(escapeHTML).join("<br>")}</p>
  <p>Total: <b>${money(o.total)}</b> • ${escapeHTML(o.method)}</p>
+ <p>Status saat ini: <b>${escapeHTML(o.status||"Belum ada status")}</b></p>
  <label>Status pesanan</label>
  <select id="status_${escapeHTML(o.invoice)}">
  ${statuses.map(s=>`<option ${s===o.status?"selected":""}>${s}</option>`).join("")}
@@ -536,18 +562,31 @@ function renderGlobalOrders(list){
  <button class="small btn2" onclick="updateOrderStatus('${escapeHTML(o.invoice)}')">SIMPAN STATUS</button>
  </div>`).join("");
 }
+
+/* Perbaikan: setelah status disimpan, ambil ulang daftar dari Worker. */
 async function updateOrderStatus(invoice){
- let select=el("status_"+invoice);
- if(!select)return;
+ if(!adminLogged)return alert("Login admin terlebih dahulu.");
+ if(!getAdminKey())return;
+
+ const select=el("status_"+invoice);
+ if(!select)return alert("Pilihan status tidak ditemukan.");
+
+ const newStatus=select.value;
  try{
-  await api("/api/orders",{
-   method:"PUT",headers:authHeaders(),
-   body:JSON.stringify({invoice,status:select.value})
+  const result=await api("/api/orders",{
+   method:"PUT",
+   headers:authHeaders(),
+   body:JSON.stringify({invoice:invoice,status:newStatus})
   });
-  alert("Status pesanan berhasil diperbarui.");
+
+  alert(result.message||"Status pesanan berhasil diperbarui.");
   await loadGlobalOrders();
- }catch(e){alert("Gagal mengubah status: "+e.message);}
+ }catch(e){
+  if(e.message.includes("401"))adminKey="";
+  alert("Gagal mengubah status pesanan: "+e.message);
+ }
 }
+
 function renderAdmin(){
  if(!adminLogged)return;
  el("statProducts").textContent=products.length;
