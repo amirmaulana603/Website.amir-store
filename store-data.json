@@ -101,7 +101,7 @@
       "category": "Gift Skin",
       "name": "Elite",
       "price": 2000,
-      "stock": 10,
+      "stock": 9,
       "discountPercent": 0
     },
     {
@@ -204,5 +204,30 @@
       "date": "12/12/2026"
     }
   ],
-  "orders": []
+  "orders": [
+    {
+      "invoice": "AMR-7176148712",
+      "date": "13/12/2026, 22.35.48",
+      "buyer": "Hfieiehfhhfr",
+      "phone": "353353565",
+      "user": "Dhhdhdhdhf",
+      "server": "hfhhfudhrbbfbf",
+      "nick": "hfhhfjdudhf",
+      "items": [
+        {
+          "id": 13,
+          "name": "Elite",
+          "qty": 1,
+          "price": 2000,
+          "lineTotal": 2000
+        }
+      ],
+      "subtotal": 2000,
+      "voucherCode": "",
+      "voucherDiscount": 0,
+      "total": 2000,
+      "method": "QRIS",
+      "status": "Menunggu konfirmasi pembayaran"
+    }
+  ]
 }
