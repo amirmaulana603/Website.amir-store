@@ -6,28 +6,54 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AMIR STORE</title>
 <style>
-:root{--bg:#eaf7ed;--panel:#fff;--green:#16834b;--text:#173b27;--muted:#587765;--border:#b9dfc4;--red:#b83d3d}
+:root{
+ --bg:#e9f8ee;--panel:#fff;--green:#087d3d;--green2:#16c85c;
+ --text:#153b27;--muted:#587765;--border:#b9dfc4;
+ --dark:#082b19;--red:#b83d3d;--gold:#e5ad27
+}
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(160deg,#e8f8e9,#ccebd2 55%,#f4fbef);color:var(--text);font-family:Arial,sans-serif}
+body{
+ margin:0;background:linear-gradient(160deg,#eaffef,#c8f0d3 55%,#f5fff6);
+ color:var(--text);font-family:Arial,sans-serif
+}
 button,input,select,textarea{font:inherit}
-button{cursor:pointer;padding:11px;border:0;border-radius:9px;background:#69d991;color:#07391e;font-weight:bold}
+button{
+ cursor:pointer;padding:11px;border:0;border-radius:9px;
+ background:#62dc8c;color:#07391e;font-weight:bold
+}
 button:disabled{opacity:.5;cursor:not-allowed}
-input,select,textarea{width:100%;padding:12px;margin:5px 0 12px;border-radius:9px;border:1px solid var(--border);background:#f5fcf6;color:var(--text)}
+input,select,textarea{
+ width:100%;padding:12px;margin:5px 0 12px;border-radius:9px;
+ border:1px solid var(--border);background:#f5fcf6;color:var(--text)
+}
 textarea{min-height:75px}
-header{background:linear-gradient(135deg,#b9edc6,#e7f8e9);padding:24px 16px;text-align:center;border-bottom:1px solid var(--border)}
-.logo{font-size:28px;font-weight:bold;color:#126b3c}
+header{
+ background:linear-gradient(135deg,#b9edc6,#e7f8e9);
+ padding:20px 16px;text-align:center;border-bottom:1px solid var(--border)
+}
+.logo{font-size:29px;font-weight:bold;color:#08783b;text-shadow:0 2px 8px #fff}
 header p,.muted{color:var(--muted);font-size:12px;line-height:1.6}
-.container{max-width:850px;margin:auto;padding:15px}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:16px;margin-bottom:15px;box-shadow:0 5px 18px #1c6a3010}
+.container{max-width:900px;margin:auto;padding:15px}
+.card{
+ background:var(--panel);border:1px solid var(--border);border-radius:15px;
+ padding:16px;margin-bottom:15px;box-shadow:0 5px 18px #1c6a3010
+}
 h2{font-size:18px;color:var(--green);margin-top:0}
 h3{font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.product{background:#f0faf2;border:1px solid var(--border);border-radius:12px;padding:13px}
+.product{
+ background:#f0faf2;border:1px solid var(--border);
+ border-radius:12px;padding:13px;position:relative;overflow:hidden
+}
 .price,.total{color:var(--green);font-weight:bold}
 .total{font-size:20px}
-.badge{display:inline-block;background:#d8f5df;color:#17683a;border-radius:20px;padding:4px 8px;font-size:10px}
+.badge{
+ display:inline-block;background:#d8f5df;color:#17683a;
+ border-radius:20px;padding:4px 8px;font-size:10px;font-weight:bold
+}
+.best-badge{background:#fff0bf;color:#805500}
 .hidden{display:none!important}
-.btn2{background:#27774a;color:white}
+.btn2{background:#167d45;color:white}
 .danger{background:#a83e3e;color:white}
 .small{padding:7px 10px;font-size:12px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -36,31 +62,109 @@ h3{font-size:15px}
 .notice{background:#e1f5e5;padding:12px;border-radius:9px;font-size:13px}
 hr{border:0;border-top:1px solid var(--border);margin:15px 0}
 #qris{display:none;width:100%;max-width:260px;margin:12px auto;border-radius:10px}
-nav{position:sticky;bottom:0;background:#e5f6e9;display:flex;justify-content:space-around;border-top:1px solid var(--border);padding:8px 2px;z-index:5}
-nav button{background:transparent;color:#28583a;font-size:10px;padding:6px}
+
+/* MENU BAWAH */
+nav{
+ position:sticky;bottom:0;background:#e5f6e9;display:flex;
+ justify-content:flex-start;gap:4px;border-top:1px solid var(--border);
+ padding:8px 5px;z-index:5;overflow-x:auto;
+ scrollbar-width:thin;
+}
+nav button{
+ flex:0 0 auto;min-width:57px;background:transparent;
+ color:#28583a;font-size:10px;padding:6px 7px;
+}
 nav button span{display:block;font-size:18px;margin-bottom:3px}
+nav button:active{background:#c9efd3;border-radius:9px}
 .stars{color:#d69a00;letter-spacing:2px}
 footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
-.checkline{display:flex;align-items:center;gap:9px;padding:7px;background:#f0faf2;border-radius:8px;margin:5px 0}
+.checkline{
+ display:flex;align-items:center;gap:9px;padding:7px;
+ background:#f0faf2;border-radius:8px;margin:5px 0
+}
 .checkline input{width:auto;margin:0}
+.banner-wrap{
+ position:relative;overflow:hidden;border-radius:16px;
+ border:1px solid #159b50;box-shadow:0 8px 25px #087d3d25;
+ background:#092e1b;margin-bottom:15px
+}
+.banner-img{
+ display:block;width:100%;aspect-ratio:16/7;object-fit:cover;
+}
+.banner-overlay{
+ position:absolute;inset:auto 0 0;padding:12px 15px;
+ background:linear-gradient(transparent,#031b10dd);
+ color:white;display:flex;justify-content:space-between;align-items:end;gap:8px
+}
+.banner-overlay strong{font-size:16px;text-shadow:0 2px 5px #000}
+.banner-overlay span{font-size:11px}
+.banner-arrow{
+ position:absolute;top:50%;transform:translateY(-50%);
+ background:#052c19c9;color:white;border:1px solid #62dc8c;
+ border-radius:50%;width:35px;height:35px;padding:0
+}
+.banner-prev{left:9px}.banner-next{right:9px}
+.banner-dots{position:absolute;top:10px;left:0;right:0;text-align:center}
+.banner-dot{
+ display:inline-block;width:7px;height:7px;padding:0;margin:0 3px;
+ border-radius:50%;background:#ffffff88;border:1px solid #fff
+}
+.banner-dot.active{background:#28e875}
+.favorite-btn{
+ position:absolute;right:9px;top:9px;background:#fff;color:#b73552;
+ border:1px solid #f0c5d0;border-radius:50%;width:34px;height:34px;padding:0
+}
+.favorite-btn.active{background:#ffe4ec}
+.product-actions{display:flex;gap:6px;margin-top:9px}
+.product-actions button{flex:1}
+.stat-number{font-size:21px;color:var(--green);font-weight:bold}
+.faq details{
+ background:#f0faf2;border:1px solid var(--border);
+ border-radius:10px;padding:12px;margin:8px 0
+}
+.faq summary{font-weight:bold;cursor:pointer;color:#17683a}
+.faq p{font-size:13px;line-height:1.6;color:var(--muted);margin-bottom:0}
 @media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:420px){
+ .banner-img{aspect-ratio:4/3}
+ .banner-overlay strong{font-size:13px}
+ .banner-overlay span{font-size:9px}
+ nav button{font-size:9px}
+}
 </style>
 </head>
 <body>
+
 <header>
- <div class="logo">🌿 AMIR STORE</div>
+ <div class="logo">💎 AMIR STORE</div>
  <p>MLBB ADVANCE SERVER • TOP UP & GIFT</p>
- <span class="badge">FOREST EDITION</span>
+ <span class="badge">EMERALD EDITION</span>
 </header>
 
 <main class="container">
+
 <section id="home">
+ <div class="banner-wrap">
+  <img id="bannerImage" class="banner-img" src="banner-amir-store.png" alt="Banner AMIR STORE">
+  <div class="banner-dots" id="bannerDots"></div>
+  <button class="banner-arrow banner-prev" onclick="changeBanner(-1)">‹</button>
+  <button class="banner-arrow banner-next" onclick="changeBanner(1)">›</button>
+  <div class="banner-overlay">
+   <div>
+    <strong id="bannerTitle">AMIR STORE</strong><br>
+    <span id="bannerSubtitle">Top Up MLBB & Gift • Harga Bersahabat</span>
+   </div>
+   <span id="bannerCounter">1/1</span>
+  </div>
+ </div>
+
  <div class="card">
-  <h2>🌲 Selamat Datang</h2>
+  <h2>🌿 Selamat Datang</h2>
   <h3>Top Up Your Game!</h3>
   <p class="muted" id="announcement">Selamat berbelanja di AMIR STORE.</p>
   <span class="badge" id="storeStatus">TOKO BUKA</span>
  </div>
+
  <div class="card">
   <h2>🔎 Cari Produk</h2>
   <input id="search" placeholder="Cari nama produk...">
@@ -69,6 +173,10 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
    <option>BBC</option><option>Gift Card</option>
    <option>Gift Skin</option><option>Gift Item Charisma</option>
   </select>
+  <div class="row">
+   <button class="btn2 small" onclick="showFavorites=false;renderProducts()">SEMUA PRODUK</button>
+   <button class="small" onclick="showFavorites=true;renderProducts()">❤️ FAVORIT SAYA</button>
+  </div>
   <div id="products" class="grid"></div>
  </div>
 </section>
@@ -147,13 +255,30 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 
 <section id="help">
  <div class="card">
-  <h2>❓ Bantuan</h2>
-  <h3>Bagaimana cara membeli?</h3>
-  <p class="muted">Pilih produk, masukkan data MLBB, pilih pembayaran, lalu buat pesanan.</p>
-  <h3>Berapa lama pesanan selesai?</h3>
-  <p class="muted">Gift Skin dan Gift Card maksimal 8 hari. BBC dan Charisma mengikuti konfirmasi admin.</p>
-  <h3>Apakah pembayaran otomatis?</h3>
-  <p class="muted">Tidak. Pembayaran diperiksa manual oleh admin.</p>
+  <h2>❓ Bantuan & FAQ</h2>
+  <div class="faq">
+   <details><summary>Bagaimana cara membeli produk?</summary>
+    <p>Pilih produk, masukkan ke keranjang, lalu isi User ID, Server ID, nickname, nama pembeli, dan nomor WhatsApp. Setelah itu pilih metode pembayaran dan buat pesanan.</p>
+   </details>
+   <details><summary>Bagaimana cara melakukan pembayaran?</summary>
+    <p>Pilih DANA untuk melihat nomor pembayaran atau pilih QRIS untuk menampilkan kode QR. Pembayaran diperiksa manual oleh admin.</p>
+   </details>
+   <details><summary>Berapa lama pesanan selesai?</summary>
+    <p>Gift Skin dan Gift Card maksimal 8 hari. BBC dan Charisma mengikuti konfirmasi admin.</p>
+   </details>
+   <details><summary>Apakah stok diperbarui otomatis?</summary>
+    <p>Stok akan diperiksa dan dikurangi oleh server ketika pesanan berhasil diterima. Tampilan toko mengambil data terbaru secara berkala.</p>
+   </details>
+   <details><summary>Bagaimana cara menggunakan voucher?</summary>
+    <p>Masukkan kode voucher pada keranjang, lalu tekan tombol Gunakan Voucher. Voucher harus masih aktif dan memenuhi syarat yang ditentukan admin.</p>
+   </details>
+   <details><summary>Bagaimana cara melacak pesanan?</summary>
+    <p>Buka menu Lacak, masukkan nomor invoice, lalu tekan Cek Status Pesanan.</p>
+   </details>
+   <details><summary>Bagaimana jika pesanan bermasalah?</summary>
+    <p>Hubungi admin melalui tombol di bawah dan sertakan nomor invoice agar pesanan lebih mudah diperiksa.</p>
+   </details>
+  </div>
   <button style="width:100%" onclick="contactAdmin()">HUBUNGI ADMIN</button>
  </div>
 </section>
@@ -172,12 +297,25 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
  <div class="card">
   <div class="row"><h2>⚙️ Dashboard Admin</h2><button class="danger small" onclick="logoutAdmin()">LOGOUT</button></div>
   <div class="grid">
-   <div class="product"><p>Jumlah produk</p><h2 id="statProducts">0</h2></div>
-   <div class="product"><p>Ulasan</p><h2 id="statReviews">0</h2></div>
-   <div class="product"><p>Invoice lokal</p><h2 id="statOrders">0</h2></div>
+   <div class="product"><p>Jumlah produk</p><div class="stat-number" id="statProducts">0</div></div>
+   <div class="product"><p>Ulasan</p><div class="stat-number" id="statReviews">0</div></div>
+   <div class="product"><p>Invoice lokal</p><div class="stat-number" id="statOrders">0</div></div>
+   <div class="product"><p>Pesanan global</p><div class="stat-number" id="statGlobalOrders">0</div></div>
+   <div class="product"><p>Penjualan selesai</p><div class="stat-number" id="statCompleted">0</div></div>
+   <div class="product"><p>Total penjualan selesai</p><div class="stat-number" id="statRevenue">Rp0</div></div>
   </div>
   <p class="muted" id="syncStatus">Belum tersambung.</p>
   <button class="btn2" onclick="loadCloud(true)">AMBIL DATA GLOBAL</button>
+ </div>
+
+ <div class="card">
+  <h2>🖼️ Pengaturan Banner</h2>
+  <p class="muted">Masukkan alamat gambar banner. Setiap baris berisi satu alamat gambar. Gambar harus sudah diunggah ke GitHub atau layanan gambar publik.</p>
+  <label>Judul banner</label><input id="bannerSettingTitle">
+  <label>Teks banner</label><input id="bannerSettingSubtitle">
+  <label>Alamat gambar (satu URL setiap baris)</label>
+  <textarea id="bannerSettingImages" placeholder="https://alamat-gambar/banner1.png"></textarea>
+  <button onclick="saveBannerSettings()">SIMPAN BANNER</button>
  </div>
 
  <div class="card">
@@ -188,6 +326,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
   <label>Harga</label><input id="newPrice" type="number" placeholder="Harga rupiah">
   <label>Diskon produk (%)</label><input id="newDiscount" type="number" min="0" max="90" value="0">
   <label>Stok</label><input id="newStock" type="number" value="99">
+  <label class="checkline"><input id="newBestSeller" type="checkbox"><span>Tandai sebagai BEST SELLER</span></label>
   <button onclick="addProduct()">TAMBAH PRODUK</button>
   <hr><div id="adminProducts"></div>
  </div>
@@ -227,7 +366,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 
  <div class="card">
   <h2>📋 Pesanan Global</h2>
-  <p class="muted">Masukkan ADMIN_KEY Worker untuk memuat dan mengubah status pesanan.</p>
+  <p class="muted">Masukkan ADMIN_KEY Worker untuk memuat dan mengubah status pesanan. Daftar pesanan akan diperbarui otomatis saat admin sedang login.</p>
   <button class="btn2" onclick="loadGlobalOrders()">MUAT PESANAN GLOBAL</button>
   <div id="globalOrders"></div>
  </div>
@@ -254,14 +393,17 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 </section>
 </main>
 
+<!-- MENU NAVIGASI SUDAH DITAMBAH TOMBOL BANTUAN -->
 <nav>
  <button onclick="show('home')"><span>🏠</span>Beranda</button>
  <button onclick="show('cartSection')"><span>🛒</span>Keranjang</button>
  <button onclick="show('tracking')"><span>🔍</span>Lacak</button>
  <button onclick="show('reviews')"><span>⭐</span>Ulasan</button>
  <button onclick="show('history')"><span>🧾</span>Invoice</button>
+ <button onclick="show('help')"><span>❓</span>Bantuan</button>
  <button onclick="openAdmin()"><span>⚙️</span>Admin</button>
 </nav>
+
 <footer>© 2026 AMIR STORE • MLBB ADVANCE SERVER</footer>
 
 <script>
@@ -281,48 +423,52 @@ const defaultProducts=[
 ["20 DM Bebas Pilih","Gift Item Charisma",150],["Paradise","Gift Item Charisma",2500],
 ["Angel Ark","Gift Item Charisma",2500],["Goldmoon","Gift Item Charisma",3500],
 ["500K Charisma","Gift Item Charisma",15000],["1JT Charisma","Gift Item Charisma",29000]
-].map((p,i)=>({id:i+1,name:p[0],category:p[1],price:p[2],stock:99,discountPercent:0}));
+].map((p,i)=>({id:i+1,name:p[0],category:p[1],price:p[2],stock:99,discountPercent:0,bestSeller:false}));
 
 function load(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}}
 function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
 const money=n=>"Rp"+Number(n||0).toLocaleString("id-ID");
 const el=id=>document.getElementById(id);
 const escapeHTML=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-
 let products=load("amir_products",defaultProducts);
 let reviews=load("amir_reviews",[]);
 let orders=load("amir_orders",[]);
-let settings=load("amir_settings",{announcement:"Selamat berbelanja di AMIR STORE.",wa:DEFAULT_WA,dana:"085882732334",status:"Buka"});
+let settings=load("amir_settings",{
+ announcement:"Selamat berbelanja di AMIR STORE.",
+ wa:DEFAULT_WA,dana:"085882732334",status:"Buka",
+ bannerTitle:"AMIR STORE",
+ bannerSubtitle:"Top Up MLBB & Gift • Harga Bersahabat",
+ bannerSlides:["banner-amir-store.png"]
+});
 let cart=load("amir_cart",[]);
+let favorites=load("amir_favorites",[]);
 let voucherConfig=load("amir_voucher",{
- code:"",type:"percent",value:0,active:false,
- startDate:"",endDate:"",productIds:[],
- minPurchase:0,maxUses:0,usedCount:0
+ code:"",type:"percent",value:0,active:false,startDate:"",endDate:"",
+ productIds:[],minPurchase:0,maxUses:0,usedCount:0
 });
 let discount=0,appliedVoucherCode="",adminLogged=false,adminKey="";
+let globalOrdersCache=[],showFavorites=false,bannerIndex=0;
+let bannerTimer=null,cloudBusy=false,ordersBusy=false;
 
 function normalizeVoucher(v){
  v=v&&typeof v==="object"?v:{};
  return {
-  code:String(v.code||""),
-  type:v.type||"percent",
+  code:String(v.code||""),type:v.type||"percent",
   value:Number(v.value??v.percent??0),
   active:v.active===undefined?!!v.code:!!v.active,
-  startDate:v.startDate||"",
-  endDate:v.endDate||"",
+  startDate:v.startDate||"",endDate:v.endDate||"",
   productIds:Array.isArray(v.productIds)?v.productIds:[],
   minPurchase:Number(v.minPurchase||0),
-  maxUses:Number(v.maxUses||0),
-  usedCount:Number(v.usedCount||0)
+  maxUses:Number(v.maxUses||0),usedCount:Number(v.usedCount||0)
  };
 }
 voucherConfig=normalizeVoucher(voucherConfig);
-
 function priceOf(p){return Math.round(Number(p.price)*(1-(Number(p.discountPercent)||0)/100))}
 function persist(){
  save("amir_products",products);save("amir_reviews",reviews);
  save("amir_orders",orders);save("amir_settings",settings);
  save("amir_cart",cart);save("amir_voucher",voucherConfig);
+ save("amir_favorites",favorites);
 }
 function show(id){
  document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
@@ -333,26 +479,46 @@ function show(id){
 }
 function renderProducts(){
  let q=el("search").value.toLowerCase(),f=el("filter").value;
- let list=products.filter(p=>p.name.toLowerCase().includes(q)&&(f==="Semua"||p.category===f));
+ let list=products.filter(p=>
+  p.name.toLowerCase().includes(q)&&
+  (f==="Semua"||p.category===f)&&
+  (!showFavorites||favorites.some(id=>String(id)===String(p.id)))
+ );
  el("products").innerHTML=list.map(p=>`
  <div class="product">
- <span class="badge">${escapeHTML(p.category)}</span>
- <h3>${escapeHTML(p.name)}</h3>
- <div class="price">${money(priceOf(p))}</div>
- ${p.discountPercent?`<p><del>${money(p.price)}</del> • Diskon ${p.discountPercent}%</p>`:""}
- <p>Stok: ${Number(p.stock)||0}</p>
- <button style="width:100%" onclick="addCart(${p.id})" ${p.stock<=0?"disabled":""}>TAMBAH</button>
+  <button class="favorite-btn ${favorites.some(id=>String(id)===String(p.id))?"active":""}"
+   onclick="toggleFavorite(${JSON.stringify(p.id)})">
+   ${favorites.some(id=>String(id)===String(p.id))?"♥":"♡"}
+  </button>
+  <span class="badge">${escapeHTML(p.category)}</span>
+  ${p.bestSeller?'<span class="badge best-badge">🏆 BEST SELLER</span>':""}
+  <h3>${escapeHTML(p.name)}</h3>
+  <div class="price">${money(priceOf(p))}</div>
+  ${p.discountPercent?`<p><del>${money(p.price)}</del> • Diskon ${p.discountPercent}%</p>`:""}
+  <p>Stok: ${Number(p.stock)||0}</p>
+  <div class="product-actions">
+   <button onclick="addCart(${JSON.stringify(p.id)})" ${p.stock<=0?"disabled":""}>TAMBAH</button>
+  </div>
  </div>`).join("")||"<p class='muted'>Produk tidak ditemukan.</p>";
+}
+function toggleFavorite(id){
+ if(favorites.some(x=>String(x)===String(id)))favorites=favorites.filter(x=>String(x)!==String(id));
+ else favorites.push(id);
+ persist();renderProducts();
 }
 function addCart(id){
  let p=products.find(x=>String(x.id)===String(id));
  if(!p||p.stock<=0)return alert("Stok tidak tersedia.");
  let c=cart.find(x=>String(x.id)===String(id));
+ let qtyInCart=c?Number(c.qty):0;
+ if(qtyInCart>=Number(p.stock))return alert("Jumlah melebihi stok tersedia.");
  if(c)c.qty++;else cart.push({id:p.id,qty:1});
  persist();renderCart();alert("Produk ditambahkan.");
 }
 function changeQty(id,d){
  let c=cart.find(x=>String(x.id)===String(id));if(!c)return;
+ let p=products.find(x=>String(x.id)===String(id));
+ if(d>0&&p&&c.qty>=Number(p.stock))return alert("Stok tidak mencukupi.");
  c.qty+=d;if(c.qty<=0)cart=cart.filter(x=>String(x.id)!==String(id));
  persist();renderCart();
 }
@@ -371,9 +537,7 @@ function eligibleSubtotal(v){
   return sum+priceOf(p)*c.qty;
  },0);
 }
-function jakartaDate(){
- return new Date(Date.now()+7*60*60*1000).toISOString().slice(0,10);
-}
+function jakartaDate(){return new Date(Date.now()+7*60*60*1000).toISOString().slice(0,10)}
 function validateVoucher(code){
  let v=normalizeVoucher(voucherConfig);
  if(!v.code||code.toUpperCase()!==v.code.toUpperCase())throw Error("Kode voucher tidak valid.");
@@ -391,26 +555,20 @@ function validateVoucher(code){
 }
 function applyVoucher(){
  let code=el("voucher").value.trim().toUpperCase();
- if(!code){discount=0;appliedVoucherCode="";el("voucherMessage").textContent="Masukkan kode voucher.";renderCart();return;}
+ if(!code){discount=0;appliedVoucherCode="";el("voucherMessage").textContent="Masukkan kode voucher.";renderCart();return}
  try{
   let result=validateVoucher(code);
   discount=result.discount;appliedVoucherCode=result.code;
   el("voucherMessage").textContent="Voucher berhasil digunakan. Diskon "+money(discount)+".";
  }catch(e){
-  discount=0;appliedVoucherCode="";
-  el("voucherMessage").textContent=e.message;
+  discount=0;appliedVoucherCode="";el("voucherMessage").textContent=e.message;
  }
  renderCart();
 }
 function renderCart(){
  if(appliedVoucherCode){
-  try{
-   let result=validateVoucher(appliedVoucherCode);
-   discount=result.discount;
-  }catch(e){
-   discount=0;appliedVoucherCode="";
-   el("voucherMessage").textContent=e.message;
-  }
+  try{discount=validateVoucher(appliedVoucherCode).discount}
+  catch(e){discount=0;appliedVoucherCode="";el("voucherMessage").textContent=e.message}
  }
  el("cart").innerHTML=cart.map(c=>{
   let p=products.find(x=>String(x.id)===String(c.id));if(!p)return"";
@@ -427,10 +585,7 @@ function renderCart(){
  el("cartDiscount").textContent=money(discount);
  el("cartTotal").textContent=money(Math.max(0,subtotal()-discount));
 }
-function goCheckout(){
- if(!cart.length)return alert("Keranjang masih kosong.");
- show("checkout");
-}
+function goCheckout(){if(!cart.length)return alert("Keranjang masih kosong.");show("checkout")}
 function paymentChanged(){
  let q=el("payment").value==="QRIS";
  el("qris").style.display=q?"block":"none";
@@ -448,9 +603,7 @@ async function api(path,options={}){
  if(!r.ok)throw Error(d.error||d.message||"HTTP "+r.status);
  return d;
 }
-function authHeaders(){
- return {"Content-Type":"application/json","X-Admin-Key":adminKey};
-}
+function authHeaders(){return {"Content-Type":"application/json","X-Admin-Key":adminKey}}
 async function submitOrder(){
  if(settings.status==="Tutup")return alert("Maaf, toko sedang tutup.");
  let user=el("userId").value.trim(),server=el("serverId").value.trim();
@@ -458,39 +611,29 @@ async function submitOrder(){
  let phone=el("phone").value.trim();
  if(!user||!server||!nick||!buyer||!phone)return alert("Lengkapi semua data, termasuk Server ID.");
  if(!cart.length)return alert("Keranjang kosong.");
-
+ for(let c of cart){
+  let p=products.find(x=>String(x.id)===String(c.id));
+  if(!p||Number(c.qty)>Number(p.stock))return alert("Stok produk "+(p?p.name:"") +" tidak mencukupi. Muat ulang data toko.");
+ }
  let voucherCode=el("voucher").value.trim().toUpperCase();
  if(voucherCode){
   try{
-   let result=validateVoucher(voucherCode);
-   discount=result.discount;appliedVoucherCode=result.code;
-  }catch(e){return alert("Voucher tidak dapat digunakan: "+e.message);}
- }else{
-  discount=0;appliedVoucherCode="";
- }
+   let result=validateVoucher(voucherCode);discount=result.discount;appliedVoucherCode=result.code;
+  }catch(e){return alert("Voucher tidak dapat digunakan: "+e.message)}
+ }else{discount=0;appliedVoucherCode=""}
  let invoice="AMR-"+Date.now().toString().slice(-10);
- let method=el("payment").value;
- let date=new Date().toLocaleString("id-ID");
+ let method=el("payment").value,date=new Date().toLocaleString("id-ID");
  let items=cart.map(c=>({id:c.id,qty:Number(c.qty)}));
  let button=el("submitButton");
  button.disabled=true;button.textContent="MENGIRIM PESANAN...";
  try{
   const result=await api("/api/orders",{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({
-    invoice,date,buyer,phone,user,server,nick,
-    items,voucherCode,method
-   })
+   method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({invoice,date,buyer,phone,user,server,nick,items,voucherCode,method})
   });
   let o=result.order||result;
   let finalTotal=Number(o.total??Math.max(0,subtotal()-discount));
   let finalItems=Array.isArray(o.items)?o.items:items;
-  let lineNames=finalItems.map(item=>{
-   if(typeof item==="string")return item;
-   let p=products.find(x=>String(x.id)===String(item.id));
-   return (p?p.name:"Produk")+" x"+Number(item.qty||1);
-  });
   let data={
    invoice:o.invoice||invoice,date:o.date||date,buyer,phone,user,server,nick,
    items:finalItems,total:finalTotal,method,
@@ -499,6 +642,11 @@ async function submitOrder(){
    voucherDiscount:Number(o.voucherDiscount||discount)
   };
   orders.unshift(data);save("amir_orders",orders);
+  let lineNames=finalItems.map(item=>{
+   if(typeof item==="string")return item;
+   let p=products.find(x=>String(x.id)===String(item.id));
+   return (p?p.name:"Produk")+" x"+Number(item.qty||1);
+  });
   let msg=`PESANAN AMIR STORE
 Invoice: ${data.invoice}
 Nama: ${buyer}
@@ -520,45 +668,34 @@ Mohon konfirmasi pesanan saya.`;
   show("history");
   window.open("https://wa.me/"+(settings.wa||DEFAULT_WA)+"?text="+encodeURIComponent(msg),"_blank");
   alert("Pesanan berhasil dibuat. Nomor invoice: "+data.invoice);
+  await loadCloud(false);
  }catch(e){
   alert("Pesanan belum berhasil masuk ke server global.\n"+e.message+"\nJangan melakukan pembayaran sebelum pesanan berhasil.");
- }finally{
-  button.disabled=false;button.textContent="BUAT PESANAN";
- }
+ }finally{button.disabled=false;button.textContent="BUAT PESANAN"}
 }
 async function trackOrder(){
  let invoice=el("trackInvoice").value.trim();
  if(!invoice)return alert("Masukkan nomor invoice.");
  el("trackingResult").innerHTML="<p class='muted'>Memeriksa pesanan...</p>";
  try{
-  let d=await api("/api/orders?invoice="+encodeURIComponent(invoice));
-  let o=d.order;
+  let d=await api("/api/orders?invoice="+encodeURIComponent(invoice)),o=d.order;
   el("trackingResult").innerHTML=`
-  <div class="notice">
-  <b>${escapeHTML(o.invoice)}</b>
+  <div class="notice"><b>${escapeHTML(o.invoice)}</b>
   <p>Status: <b>${escapeHTML(o.status)}</b></p>
-  <p>Total: ${money(o.total)}</p>
-  <p>Metode: ${escapeHTML(o.method)}</p>
+  <p>Total: ${money(o.total)}</p><p>Metode: ${escapeHTML(o.method)}</p>
   ${o.voucherCode?`<p>Voucher: ${escapeHTML(o.voucherCode)}</p>`:""}
-  <p class="muted">${escapeHTML(o.date)}</p>
-  </div>`;
- }catch(e){
-  el("trackingResult").innerHTML="<p class='muted'>"+escapeHTML(e.message)+"</p>";
- }
+  <p class="muted">${escapeHTML(o.date)}</p></div>`;
+ }catch(e){el("trackingResult").innerHTML="<p class='muted'>"+escapeHTML(e.message)+"</p>"}
 }
 async function addReview(){
  let name=el("reviewName").value.trim(),text=el("reviewText").value.trim();
  let rating=+el("reviewRating").value;
  if(!name||!text)return alert("Isi nama dan ulasan.");
  try{
-  await api("/api/reviews",{
-   method:"POST",headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({name,text,rating})
-  });
+  await api("/api/reviews",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,text,rating})});
   el("reviewName").value="";el("reviewText").value="";
-  await loadCloud(false);
-  alert("Ulasan berhasil dikirim ke server global.");
- }catch(e){alert("Ulasan gagal dikirim: "+e.message);}
+  await loadCloud(false);alert("Ulasan berhasil dikirim ke server global.");
+ }catch(e){alert("Ulasan gagal dikirim: "+e.message)}
 }
 function renderReviews(){
  el("reviewList").innerHTML=reviews.map(r=>`
@@ -581,17 +718,18 @@ function openAdmin(){show(adminLogged?"adminPanel":"adminLogin")}
 function loginAdmin(){
  if(el("adminUser").value===ADMIN_USER&&el("adminPass").value===ADMIN_PASSWORD){
   adminLogged=true;el("adminPass").value="";show("adminPanel");
+  loadGlobalOrders(true);
  }else alert("Username atau password salah.");
 }
-function logoutAdmin(){adminLogged=false;adminKey="";show("home")}
+function logoutAdmin(){adminLogged=false;adminKey="";globalOrdersCache=[];show("home")}
 function getAdminKey(){
  if(adminKey)return true;
  let k=prompt("Masukkan ADMIN_KEY Cloudflare Worker. Jangan bagikan kunci ini.");
- if(!k)return false;
- adminKey=k.trim();
- return !!adminKey;
+ if(!k)return false;adminKey=k.trim();return !!adminKey;
 }
 async function loadCloud(showMsg=false){
+ if(cloudBusy)return;
+ cloudBusy=true;
  try{
   let d=await api("/api/data");
   if(Array.isArray(d.products)&&d.products.length)products=d.products;
@@ -604,16 +742,13 @@ async function loadCloud(showMsg=false){
  }catch(e){
   el("syncStatus").textContent="Gagal memuat data global: "+e.message;
   if(showMsg)alert("Gagal memuat data global: "+e.message);
- }
+ }finally{cloudBusy=false}
 }
 async function saveCloud(){
  if(!adminLogged)return alert("Login admin terlebih dahulu.");
  if(!getAdminKey())return;
  try{
-  await api("/api/data",{
-   method:"PUT",headers:authHeaders(),
-   body:JSON.stringify({products,settings,reviews,voucher:voucherConfig})
-  });
+  await api("/api/data",{method:"PUT",headers:authHeaders(),body:JSON.stringify({products,settings,reviews,voucher:voucherConfig})});
   el("syncStatus").textContent="Data global berhasil disimpan.";
   alert("Data toko berhasil disimpan ke server global.");
  }catch(e){
@@ -621,60 +756,61 @@ async function saveCloud(){
   alert("Gagal menyimpan data: "+e.message);
  }
 }
-async function loadGlobalOrders(){
- if(!adminLogged)return alert("Login admin terlebih dahulu.");
+async function loadGlobalOrders(silent=false){
+ if(!adminLogged)return;
  if(!getAdminKey())return;
- el("globalOrders").innerHTML="<p class='muted'>Memuat pesanan global...</p>";
+ if(ordersBusy)return;
+ ordersBusy=true;
+ if(!silent)el("globalOrders").innerHTML="<p class='muted'>Memuat pesanan global...</p>";
  try{
   const d=await api("/api/orders",{headers:authHeaders()});
-  const list=Array.isArray(d.orders)?d.orders:[];
-  renderGlobalOrders(list);
-  el("syncStatus").textContent="Pesanan global berhasil dimuat: "+list.length+" pesanan.";
+  globalOrdersCache=Array.isArray(d.orders)?d.orders:[];
+  renderGlobalOrders(globalOrdersCache);renderSalesStats();
+  el("syncStatus").textContent="Pesanan global diperbarui: "+globalOrdersCache.length+" pesanan.";
  }catch(e){
   if(e.message.includes("401"))adminKey="";
-  el("globalOrders").innerHTML="<p class='muted'>Gagal memuat pesanan: "+escapeHTML(e.message)+"</p>";
-  alert("Gagal memuat pesanan global: "+e.message);
- }
+  if(!silent)el("globalOrders").innerHTML="<p class='muted'>Gagal memuat pesanan: "+escapeHTML(e.message)+"</p>";
+ }finally{ordersBusy=false}
+}
+function renderSalesStats(){
+ let completed=globalOrdersCache.filter(o=>String(o.status||"").toLowerCase()==="selesai");
+ let revenue=completed.reduce((sum,o)=>sum+Number(o.total||0),0);
+ el("statGlobalOrders").textContent=globalOrdersCache.length;
+ el("statCompleted").textContent=completed.length;
+ el("statRevenue").textContent=money(revenue);
 }
 function renderGlobalOrders(list){
  const statuses=["Menunggu konfirmasi pembayaran","Pembayaran dikonfirmasi","Sedang diproses","Selesai","Dibatalkan"];
- if(!list.length){
-  el("globalOrders").innerHTML="<p class='muted'>Belum ada pesanan global yang tersimpan di Worker.</p>";
-  return;
- }
- el("globalOrders").innerHTML=list.map(o=>{
+ if(!list.length){el("globalOrders").innerHTML="<p class='muted'>Belum ada pesanan global yang tersimpan di Worker.</p>";return}
+ el("globalOrders").innerHTML=list.map((o,i)=>{
   let items=(o.items||[]).map(item=>{
    if(typeof item==="string")return escapeHTML(item);
    let p=products.find(x=>String(x.id)===String(item.id));
    return escapeHTML(p?p.name:"Produk")+" x"+Number(item.qty||1);
   }).join("<br>");
-  return `<div class="item">
-  <b>${escapeHTML(o.invoice)}</b>
+  return `<div class="item"><b>${escapeHTML(o.invoice)}</b>
   <p class="muted">${escapeHTML(o.date||"")}</p>
-  <p>${items}</p>
-  <p>Total: <b>${money(o.total)}</b> • ${escapeHTML(o.method)}</p>
+  <p>${items}</p><p>Total: <b>${money(o.total)}</b> • ${escapeHTML(o.method)}</p>
   ${o.voucherCode?`<p>Voucher: ${escapeHTML(o.voucherCode)}</p>`:""}
   <p>Status saat ini: <b>${escapeHTML(o.status||"Belum ada status")}</b></p>
   <label>Status pesanan</label>
-  <select id="status_${escapeHTML(o.invoice)}">
-  ${statuses.map(s=>`<option ${s===o.status?"selected":""}>${s}</option>`).join("")}
-  </select>
-  <button class="small btn2" onclick="updateOrderStatus('${escapeHTML(o.invoice)}')">SIMPAN STATUS</button>
+  <select id="status_${i}">${statuses.map(s=>`<option ${s===o.status?"selected":""}>${s}</option>`).join("")}</select>
+  <button class="small btn2" onclick="updateOrderStatus(${i})">SIMPAN STATUS</button>
   </div>`;
  }).join("");
 }
-async function updateOrderStatus(invoice){
+async function updateOrderStatus(index){
  if(!adminLogged)return alert("Login admin terlebih dahulu.");
  if(!getAdminKey())return;
- const select=el("status_"+invoice);
- if(!select)return alert("Pilihan status tidak ditemukan.");
+ const order=globalOrdersCache[index],select=el("status_"+index);
+ if(!order||!select)return alert("Pesanan tidak ditemukan.");
  try{
   const result=await api("/api/orders",{
    method:"PUT",headers:authHeaders(),
-   body:JSON.stringify({invoice,status:select.value})
+   body:JSON.stringify({invoice:order.invoice,status:select.value})
   });
   alert(result.message||"Status pesanan berhasil diperbarui.");
-  await loadGlobalOrders();
+  await loadGlobalOrders(true);
  }catch(e){
   if(e.message.includes("401"))adminKey="";
   alert("Gagal mengubah status pesanan: "+e.message);
@@ -683,29 +819,33 @@ async function updateOrderStatus(invoice){
 function renderVoucherProducts(){
  let selected=(voucherConfig.productIds||[]).map(String);
  el("voucherProductList").innerHTML=products.map(p=>`
- <label class="checkline">
- <input type="checkbox" class="voucherProduct" value="${escapeHTML(p.id)}" ${selected.includes(String(p.id))?"checked":""}>
- <span>${escapeHTML(p.name)} <small class="muted">(${escapeHTML(p.category)})</small></span>
- </label>`).join("")||"<p class='muted'>Belum ada produk.</p>";
+ <label class="checkline"><input type="checkbox" class="voucherProduct" value="${escapeHTML(p.id)}" ${selected.includes(String(p.id))?"checked":""}>
+ <span>${escapeHTML(p.name)} <small class="muted">(${escapeHTML(p.category)})</small></span></label>
+ `).join("")||"<p class='muted'>Belum ada produk.</p>";
 }
 function renderAdmin(){
  if(!adminLogged)return;
  el("statProducts").textContent=products.length;
  el("statReviews").textContent=reviews.length;
  el("statOrders").textContent=orders.length;
+ renderSalesStats();
  el("adminProducts").innerHTML=products.map(p=>`
  <div class="item"><b>${escapeHTML(p.name)}</b>
- <p class="muted">${escapeHTML(p.category)} • ${money(p.price)} • Diskon ${p.discountPercent||0}% • Stok ${p.stock}</p>
+ <p class="muted">${escapeHTML(p.category)} • ${money(p.price)} • Diskon ${p.discountPercent||0}% • Stok ${p.stock}
+ ${p.bestSeller?" • BEST SELLER":""}</p>
  <button class="small btn2" onclick="editProduct(${JSON.stringify(p.id)})">EDIT</button>
  <button class="small danger" onclick="deleteProduct(${JSON.stringify(p.id)})">HAPUS</button></div>`).join("");
  el("adminReviews").innerHTML=reviews.map(r=>`
- <div class="item"><b>${escapeHTML(r.name)}</b>
- <p>${escapeHTML(r.text)}</p>
- <button class="small danger" onclick="deleteReview('${escapeHTML(r.id)}')">HAPUS ULASAN</button></div>`).join("")||"<p class='muted'>Belum ada ulasan.</p>";
+ <div class="item"><b>${escapeHTML(r.name)}</b><p>${escapeHTML(r.text)}</p>
+ <button class="small danger" onclick="deleteReview('${escapeHTML(r.id)}')">HAPUS ULASAN</button></div>
+ `).join("")||"<p class='muted'>Belum ada ulasan.</p>";
  el("settingAnnouncement").value=settings.announcement||"";
  el("settingWA").value=settings.wa||DEFAULT_WA;
  el("settingDana").value=settings.dana||"";
  el("settingStatus").value=settings.status||"Buka";
+ el("bannerSettingTitle").value=settings.bannerTitle||"AMIR STORE";
+ el("bannerSettingSubtitle").value=settings.bannerSubtitle||"Top Up MLBB & Gift";
+ el("bannerSettingImages").value=(settings.bannerSlides||["banner-amir-store.png"]).join("\n");
  voucherConfig=normalizeVoucher(voucherConfig);
  el("voucherCode").value=voucherConfig.code;
  el("voucherType").value=voucherConfig.type;
@@ -722,8 +862,12 @@ function addProduct(){
  let name=el("newName").value.trim(),price=+el("newPrice").value;
  let stock=+el("newStock").value,discountPercent=+el("newDiscount").value;
  if(!name||price<=0||stock<0||discountPercent<0||discountPercent>90)return alert("Periksa data produk.");
- products.push({id:Date.now(),name,category:el("newCategory").value,price,stock,discountPercent});
- persist();renderProducts();renderAdmin();el("newName").value="";el("newPrice").value="";
+ products.push({
+  id:Date.now(),name,category:el("newCategory").value,price,stock,
+  discountPercent,bestSeller:el("newBestSeller").checked
+ });
+ persist();renderProducts();renderAdmin();
+ el("newName").value="";el("newPrice").value="";el("newBestSeller").checked=false;
 }
 function editProduct(id){
  let p=products.find(x=>String(x.id)===String(id));if(!p)return;
@@ -731,14 +875,16 @@ function editProduct(id){
  let price=prompt("Harga:",p.price);if(price===null)return;
  let stock=prompt("Stok:",p.stock);if(stock===null)return;
  let disc=prompt("Diskon persen (0-90):",p.discountPercent||0);if(disc===null)return;
+ let best=confirm("Jadikan produk ini BEST SELLER?\nOK = Ya, Batal = Tidak.");
  if(!name.trim()||+price<=0||+stock<0||+disc<0||+disc>90)return alert("Data tidak valid.");
- Object.assign(p,{name:name.trim(),price:+price,stock:+stock,discountPercent:+disc});
+ Object.assign(p,{name:name.trim(),price:+price,stock:+stock,discountPercent:+disc,bestSeller:best});
  persist();renderProducts();renderAdmin();
 }
 function deleteProduct(id){
  if(!confirm("Hapus produk ini?"))return;
  products=products.filter(p=>String(p.id)!==String(id));
  cart=cart.filter(c=>String(c.id)!==String(id));
+ favorites=favorites.filter(x=>String(x)!==String(id));
  persist();renderProducts();renderCart();renderAdmin();
 }
 function deleteReview(id){
@@ -757,37 +903,65 @@ function saveVoucher(){
  if(!code)return alert("Kode voucher harus diisi.");
  if(!Number.isFinite(value)||value<=0)return alert("Nilai diskon harus lebih dari 0.");
  if(type==="percent"&&value>90)return alert("Diskon persen maksimal 90%.");
- if(type==="fixed"&&value<1)return alert("Potongan Rupiah tidak valid.");
  if(startDate&&endDate&&endDate<startDate)return alert("Tanggal berakhir tidak boleh sebelum tanggal mulai.");
  if(minPurchase<0||maxUses<0)return alert("Minimal pembelian dan batas penggunaan tidak boleh negatif.");
- voucherConfig={
-  code,type,value,active,startDate,endDate,productIds,
-  minPurchase,maxUses,usedCount:Number(voucherConfig.usedCount||0)
- };
+ voucherConfig={code,type,value,active,startDate,endDate,productIds,minPurchase,maxUses,usedCount:Number(voucherConfig.usedCount||0)};
  persist();renderCart();renderAdmin();
  alert("Voucher disimpan. Tekan SIMPAN PERUBAHAN GLOBAL agar berlaku di semua perangkat.");
 }
 function saveSettings(){
  settings={
+  ...settings,
   announcement:el("settingAnnouncement").value,
   wa:el("settingWA").value.replace(/\D/g,""),
   dana:el("settingDana").value.trim(),
   status:el("settingStatus").value
  };
  if(!settings.wa||!settings.dana)return alert("Nomor tidak boleh kosong.");
- persist();updateStore();
- alert("Pengaturan lokal disimpan. Tekan SIMPAN PERUBAHAN GLOBAL.");
+ persist();updateStore();alert("Pengaturan lokal disimpan. Tekan SIMPAN PERUBAHAN GLOBAL.");
+}
+function saveBannerSettings(){
+ let slides=el("bannerSettingImages").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ if(!slides.length)return alert("Masukkan minimal satu alamat gambar banner.");
+ settings.bannerTitle=el("bannerSettingTitle").value.trim()||"AMIR STORE";
+ settings.bannerSubtitle=el("bannerSettingSubtitle").value.trim()||"Top Up MLBB & Gift";
+ settings.bannerSlides=slides;
+ bannerIndex=0;persist();renderBanner();
+ alert("Pengaturan banner disimpan. Tekan SIMPAN PERUBAHAN GLOBAL agar tampil di perangkat pelanggan.");
 }
 function updateStore(){
  el("announcement").textContent=settings.announcement||"";
  el("danaNumber").textContent=settings.dana||"";
  el("storeStatus").textContent="TOKO "+(settings.status||"Buka").toUpperCase();
+ el("storeStatus").style.background=settings.status==="Tutup"?"#ffdede":"#d8f5df";
+}
+function renderBanner(){
+ let slides=Array.isArray(settings.bannerSlides)&&settings.bannerSlides.length?settings.bannerSlides:["banner-amir-store.png"];
+ if(bannerIndex>=slides.length)bannerIndex=0;
+ el("bannerImage").src=slides[bannerIndex];
+ el("bannerImage").onerror=()=>{el("bannerImage").alt="Banner tidak ditemukan. Periksa nama file gambar di GitHub."};
+ el("bannerTitle").textContent=settings.bannerTitle||"AMIR STORE";
+ el("bannerSubtitle").textContent=settings.bannerSubtitle||"Top Up MLBB & Gift";
+ el("bannerCounter").textContent=(bannerIndex+1)+"/"+slides.length;
+ el("bannerDots").innerHTML=slides.map((s,i)=>`<button class="banner-dot ${i===bannerIndex?"active":""}" onclick="setBanner(${i})"></button>`).join("");
+}
+function setBanner(i){bannerIndex=i;renderBanner()}
+function changeBanner(d){
+ let slides=settings.bannerSlides||["banner-amir-store.png"];
+ bannerIndex=(bannerIndex+d+slides.length)%slides.length;renderBanner();
+}
+function startBannerTimer(){
+ if(bannerTimer)clearInterval(bannerTimer);
+ bannerTimer=setInterval(()=>{
+  let slides=settings.bannerSlides||["banner-amir-store.png"];
+  if(slides.length>1)changeBanner(1);
+ },5000);
 }
 function renderAll(){
- renderProducts();renderCart();renderReviews();renderHistory();updateStore();
+ renderProducts();renderCart();renderReviews();renderHistory();updateStore();renderBanner();
 }
 function backupData(){
- download("amir-store-backup.json",JSON.stringify({products,reviews,orders,settings,cart,voucherConfig},null,2),"application/json");
+ download("amir-store-backup.json",JSON.stringify({products,reviews,orders,settings,cart,voucherConfig,favorites},null,2),"application/json");
 }
 function restoreData(){
  let file=el("restoreFile").files[0];if(!file)return alert("Pilih file backup JSON.");
@@ -799,16 +973,20 @@ function restoreData(){
    if(!confirm("Pulihkan backup dan ganti data lokal?"))return;
    products=d.products;reviews=d.reviews;orders=d.orders||[];
    settings=d.settings||settings;cart=d.cart||[];
+   favorites=d.favorites||[];
    voucherConfig=normalizeVoucher(d.voucherConfig||voucherConfig);
    persist();renderAll();renderAdmin();alert("Backup berhasil dipulihkan.");
-  }catch(e){alert("File backup tidak valid.");}
+  }catch(e){alert("File backup tidak valid.")}
  };
  reader.readAsText(file);
 }
 function exportCSV(){
  let rows=[["Invoice","Tanggal","Nama","Total","Pembayaran"]];
  orders.forEach(o=>rows.push([o.invoice,o.date,o.buyer,o.total,o.method]));
- download("amir-store-invoice.csv","\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n"),"text/csv");
+ globalOrdersCache.forEach(o=>{
+  if(!orders.some(x=>x.invoice===o.invoice))rows.push([o.invoice,o.date,o.buyer,o.total,o.method]);
+ });
+ download("amir-store-invoice.csv","\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n"),"text/csv");
 }
 function download(name,data,type){
  let blob=new Blob([data],{type}),url=URL.createObjectURL(blob);
@@ -817,7 +995,19 @@ function download(name,data,type){
 }
 el("search").addEventListener("input",renderProducts);
 el("filter").addEventListener("change",renderProducts);
-renderAll();show("home");loadCloud(false);
+
+renderAll();
+show("home");
+paymentChanged();
+startBannerTimer();
+loadCloud(false);
+
+/* Perbarui data toko setiap 20 detik.
+   Pesanan global diperbarui setiap 15 detik saat admin login. */
+setInterval(()=>{loadCloud(false)},20000);
+setInterval(()=>{
+ if(adminLogged&&adminKey)loadGlobalOrders(true);
+},15000);
 </script>
 </body>
 </html>
