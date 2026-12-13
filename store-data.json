@@ -240,7 +240,7 @@
       "voucherDiscount": 0,
       "total": 29000,
       "method": "QRIS",
-      "status": "Menunggu konfirmasi pembayaran"
+      "status": "Dibatalkan"
     },
     {
       "invoice": "AMR-7176148712",
