@@ -189,11 +189,24 @@
     "announcement": " > Halo kak! 👋 Selamat datang di AMIR STORE 🌿\n> Mau top up apa hari ini?\n> Ketik aja:\n> 1. BBC\n> 2. Gift Skin\n> 3. Gift Card\n> 4. Charisma\n> Admin siap bantu, fast respon ya kak 🙏",
     "wa": "085882732334",
     "dana": "085882732334",
-    "status": "Buka"
+    "status": "Buka",
+    "bannerTitle": "AMIR STORE",
+    "bannerSubtitle": "Top Up MLBB & Gift",
+    "bannerSlides": [
+      "file_0000000068ec8211a5289c6687af8dc9.png"
+    ]
   },
   "voucher": {
     "code": "AMIR1",
-    "percent": 1
+    "type": "percent",
+    "value": 1,
+    "active": true,
+    "startDate": "",
+    "endDate": "",
+    "productIds": [],
+    "minPurchase": 0,
+    "maxUses": 0,
+    "usedCount": 0
   },
   "reviews": [
     {
