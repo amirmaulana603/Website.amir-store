@@ -3,423 +3,290 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AMIR STORE</title>
 <style>
-:root{
- --bg:#e9f8ee;--panel:#fff;--green:#087d3d;--green2:#16c85c;
- --text:#153b27;--muted:#587765;--border:#b9dfc4;
- --dark:#082b19;--red:#b83d3d;--gold:#e5ad27
-}
+:root{--bg:#eaf7ed;--panel:#fff;--panel2:#e1f3e5;--green:#16834b;--text:#173b27;--muted:#587765;--border:#b9dfc4;--red:#b83d3d}
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(160deg,#eaffef,#c8f0d3 55%,#f5fff6);color:var(--text);font-family:Arial,sans-serif}
+body{margin:0;background:linear-gradient(160deg,#e8f8e9,#ccebd2 55%,#f4fbef);color:var(--text);font-family:Arial,sans-serif}
 button,input,select,textarea{font:inherit}
-button{cursor:pointer;padding:11px;border:0;border-radius:9px;background:#62dc8c;color:#07391e;font-weight:bold}
+button{cursor:pointer}
 button:disabled{opacity:.5;cursor:not-allowed}
-input,select,textarea{width:100%;padding:12px;margin:5px 0 12px;border-radius:9px;border:1px solid var(--border);background:#f5fcf6;color:var(--text)}
-textarea{min-height:75px}
-header{background:linear-gradient(135deg,#b9edc6,#e7f8e9);padding:20px 16px;text-align:center;border-bottom:1px solid var(--border)}
-.logo{font-size:29px;font-weight:bold;color:#08783b;text-shadow:0 2px 8px #fff}
-header p,.muted{color:var(--muted);font-size:12px;line-height:1.6}
-.container{max-width:900px;margin:auto;padding:15px}
+header{background:linear-gradient(135deg,#b9edc6,#e7f8e9);padding:24px 16px;text-align:center;border-bottom:1px solid var(--border)}
+.logo{font-size:28px;font-weight:bold;color:#126b3c}
+header p{font-size:12px;color:var(--muted)}
+.container{max-width:850px;margin:auto;padding:15px}
 .card{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:16px;margin-bottom:15px;box-shadow:0 5px 18px #1c6a3010}
 h2{font-size:18px;color:var(--green);margin-top:0}
 h3{font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.product{background:#f0faf2;border:1px solid var(--border);border-radius:12px;padding:13px;position:relative;overflow:hidden}
-.price,.total{color:var(--green);font-weight:bold}
-.total{font-size:20px}
-.badge{display:inline-block;background:#d8f5df;color:#17683a;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:bold}
-.best-badge{background:#fff0bf;color:#805500}
-.hidden{display:none!important}
-.btn2{background:#167d45;color:white}
+input,select,textarea{width:100%;padding:12px;margin:5px 0 12px;border-radius:9px;border:1px solid var(--border);background:#f5fcf6;color:#173b27}
+textarea{min-height:80px;resize:vertical}
+label{font-size:13px;color:var(--muted)}
+button{padding:12px;border:0;border-radius:9px;background:#69d991;color:#07391e;font-weight:bold}
+.btn2{background:#27774a;color:white}
 .danger{background:#a83e3e;color:white}
 .small{padding:7px 10px;font-size:12px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .row>*{flex:1}
-.item{padding:10px 0;border-bottom:1px solid var(--border)}
-.notice{background:#e1f5e5;padding:12px;border-radius:9px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.product{background:#f0faf2;border:1px solid var(--border);border-radius:12px;padding:13px}
+.product p{font-size:12px;color:var(--muted)}
+.price{color:#147a43;font-weight:bold}
+.muted{color:var(--muted);font-size:12px;line-height:1.6}
+.badge{display:inline-block;background:#d8f5df;color:#17683a;border-radius:20px;padding:4px 8px;font-size:10px}
+.hidden{display:none!important}
 hr{border:0;border-top:1px solid var(--border);margin:15px 0}
 #qris{display:none;width:100%;max-width:260px;margin:12px auto;border-radius:10px}
-nav{position:sticky;bottom:0;background:#e5f6e9;display:flex;justify-content:flex-start;gap:4px;border-top:1px solid var(--border);padding:8px 5px;z-index:5;overflow-x:auto;scrollbar-width:thin}
-nav button{flex:0 0 auto;min-width:57px;background:transparent;color:#28583a;font-size:10px;padding:6px 7px}
-nav button span{display:block;font-size:18px;margin-bottom:3px}
-nav button:active{background:#c9efd3;border-radius:9px}
-.stars{color:#d69a00;letter-spacing:2px}
+.total{font-size:20px;color:var(--green);font-weight:bold}
+.item{padding:10px 0;border-bottom:1px solid var(--border)}
 footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
-.checkline{display:flex;align-items:center;gap:9px;padding:7px;background:#f0faf2;border-radius:8px;margin:5px 0}
-.checkline input{width:auto;margin:0}
-.banner-wrap{position:relative;overflow:hidden;border-radius:16px;border:1px solid #159b50;box-shadow:0 8px 25px #087d3d25;background:#092e1b;margin-bottom:15px}
-.banner-img{display:block;width:100%;aspect-ratio:16/7;object-fit:cover}
-.banner-overlay{position:absolute;inset:auto 0 0;padding:12px 15px;background:linear-gradient(transparent,#031b10dd);color:white;display:flex;justify-content:space-between;align-items:end;gap:8px}
-.banner-overlay strong{font-size:16px;text-shadow:0 2px 5px #000}
-.banner-overlay span{font-size:11px}
-.banner-arrow{position:absolute;top:50%;transform:translateY(-50%);background:#052c19c9;color:white;border:1px solid #62dc8c;border-radius:50%;width:35px;height:35px;padding:0}
-.banner-prev{left:9px}.banner-next{right:9px}
-.banner-dots{position:absolute;top:10px;left:0;right:0;text-align:center}
-.banner-dot{display:inline-block;width:7px;height:7px;padding:0;margin:0 3px;border-radius:50%;background:#ffffff88;border:1px solid #fff}
-.banner-dot.active{background:#28e875}
-.favorite-btn{position:absolute;right:9px;top:9px;background:#fff;color:#b73552;border:1px solid #f0c5d0;border-radius:50%;width:34px;height:34px;padding:0}
-.favorite-btn.active{background:#ffe4ec}
-.product-actions{display:flex;gap:6px;margin-top:9px}
-.product-actions button{flex:1}
-.stat-number{font-size:21px;color:var(--green);font-weight:bold}
-.faq details{background:#f0faf2;border:1px solid var(--border);border-radius:10px;padding:12px;margin:8px 0}
-.faq summary{font-weight:bold;cursor:pointer;color:#17683a}
-.faq p{font-size:13px;line-height:1.6;color:var(--muted);margin-bottom:0}
-.music-card{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.music-info{flex:1;min-width:130px}
-.music-volume{width:120px;max-width:100%;margin:0}
-.admin-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.admin-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:15px}
-.admin-tabs button{min-height:65px;background:#e8f7ec;color:#17683a;border:1px solid var(--border);font-size:12px;padding:9px 5px}
-.admin-tabs button span{display:block;font-size:20px;margin-bottom:4px}
-.admin-tabs button.active{background:#087d3d;color:white;border-color:#087d3d}
-.admin-page{display:none}
-.admin-page.active{display:block}
-.admin-page .card{margin-bottom:13px}
-.admin-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.admin-summary .product{padding:12px}
-.admin-summary .product p{font-size:12px;margin:0 0 7px}
-.admin-section-title{font-size:13px;color:var(--muted);font-weight:bold;margin:15px 0 8px}
-.admin-action{display:flex;gap:8px;flex-wrap:wrap}
-.admin-action button{flex:1;min-width:120px}
-.admin-back{background:#e4f5e8;color:#17683a;border:1px solid var(--border)}
-.admin-page-title{display:flex;align-items:center;gap:8px;margin-bottom:14px}
-.admin-page-title h2{margin:0}
-@media(min-width:650px){
- .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- .admin-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
- .admin-summary{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-@media(max-width:420px){
- .banner-img{aspect-ratio:4/3}
- .banner-overlay strong{font-size:13px}
- .banner-overlay span{font-size:9px}
- nav button{font-size:9px}
-}
+nav{position:sticky;bottom:0;background:#e5f6e9;display:flex;justify-content:space-around;border-top:1px solid var(--border);padding:10px 2px;z-index:5}
+nav button{background:transparent;color:#28583a;font-size:11px;padding:7px}
+nav button span{display:block;font-size:18px;margin-bottom:3px}
+.stars{color:#d69a00;letter-spacing:2px}
+.notice{background:#e1f5e5;padding:12px;border-radius:9px;font-size:13px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 
 <header>
- <div class="logo">💎 AMIR STORE</div>
- <p>MLBB ADVANCE SERVER • TOP UP & GIFT</p>
- <span class="badge">EMERALD EDITION</span>
+<div class="logo">🌿 AMIR STORE</div>
+<p>MLBB ADVANCE SERVER • TOP UP & GIFT</p>
+<span class="badge">FOREST EDITION</span>
 </header>
-
-<div class="container">
- <div class="card music-card" id="musicPlayerCard">
-  <div class="music-info">
-   <b id="musicTitleDisplay">🎵 Musik AMIR STORE</b>
-   <div class="muted" id="musicStatus">Tekan putar untuk mendengarkan.</div>
-  </div>
-  <button class="btn2 small" id="musicButton" onclick="toggleMusic()">▶ PUTAR</button>
-  <div style="min-width:100px">
-   <label class="muted" for="musicVolume">Volume</label>
-   <input class="music-volume" id="musicVolume" type="range" min="0" max="1" step="0.05" value="0.5">
-  </div>
- </div>
-</div>
-<audio id="storeMusic" src="nevada.mp3" preload="auto"></audio>
 
 <main class="container">
 
 <section id="home">
- <div class="banner-wrap">
-  <img id="bannerImage" class="banner-img" src="banner-amir-store.png" alt="Banner AMIR STORE">
-  <div class="banner-dots" id="bannerDots"></div>
-  <button class="banner-arrow banner-prev" onclick="changeBanner(-1)">‹</button>
-  <button class="banner-arrow banner-next" onclick="changeBanner(1)">›</button>
-  <div class="banner-overlay">
-   <div><strong id="bannerTitle">AMIR STORE</strong><br><span id="bannerSubtitle">Top Up MLBB & Gift • Harga Bersahabat</span></div>
-   <span id="bannerCounter">1/1</span>
-  </div>
- </div>
+<div class="card">
+<h2>🌲 Selamat Datang</h2>
+<h3>Top Up Your Game!</h3>
+<p class="muted" id="announcement">Selamat berbelanja di AMIR STORE.</p>
+<span class="badge" id="storeStatus">TOKO BUKA</span>
+</div>
 
- <div class="card">
-  <h2>🌿 Selamat Datang</h2>
-  <h3>Top Up Your Game!</h3>
-  <p class="muted" id="announcement">Selamat berbelanja di AMIR STORE.</p>
-  <span class="badge" id="storeStatus">TOKO BUKA</span>
- </div>
-
- <div class="card">
-  <h2>🔎 Cari Produk</h2>
-  <input id="search" placeholder="Cari nama produk...">
-  <select id="filter">
-   <option value="Semua">Semua Kategori</option>
-   <option>BBC</option><option>Gift Card</option><option>Gift Skin</option><option>Gift Item Charisma</option>
-  </select>
-  <div class="row">
-   <button class="btn2 small" onclick="showFavorites=false;renderProducts()">SEMUA PRODUK</button>
-   <button class="small" onclick="showFavorites=true;renderProducts()">❤️ FAVORIT SAYA</button>
-  </div>
-  <div id="products" class="grid"></div>
- </div>
+<div class="card">
+<h2>🔎 Cari Produk</h2>
+<input id="search" placeholder="Cari nama produk...">
+<select id="filter">
+<option value="Semua">Semua Kategori</option>
+<option>BBC</option>
+<option>Gift Card</option>
+<option>Gift Skin</option>
+<option>Gift Item Charisma</option>
+</select>
+<div id="products" class="grid"></div>
+</div>
 </section>
 
 <section id="cartSection">
- <div class="card">
-  <h2>🛒 Keranjang Belanja</h2>
-  <div id="cart"></div>
-  <label>Kode voucher</label>
-  <input id="voucher" placeholder="Masukkan kode voucher">
-  <button class="btn2" onclick="applyVoucher()">GUNAKAN VOUCHER</button>
-  <p class="muted" id="voucherMessage">Masukkan kode voucher dari admin.</p>
-  <hr>
-  <p>Subtotal: <b id="cartSubtotal">Rp0</b></p>
-  <p>Diskon voucher: <b id="cartDiscount">Rp0</b></p>
-  <p>Total belanja</p>
-  <div class="total" id="cartTotal">Rp0</div>
-  <button style="width:100%" onclick="goCheckout()">LANJUT PEMESANAN</button>
- </div>
+<div class="card">
+<h2>🛒 Keranjang Belanja</h2>
+<div id="cart"></div>
+<label>Kode voucher</label>
+<input id="voucher" placeholder="Masukkan kode voucher">
+<button class="btn2" onclick="applyVoucher()">Gunakan Voucher</button>
+<p class="muted" id="voucherMessage">Masukkan kode voucher dari admin.</p>
+<hr>
+<p>Total belanja</p>
+<div class="total" id="cartTotal">Rp0</div>
+<button style="width:100%" onclick="goCheckout()">LANJUT PEMESANAN</button>
+</div>
 </section>
 
 <section id="checkout" class="hidden">
- <div class="card">
-  <h2>📝 Data Pemesan</h2>
-  <label>User ID MLBB</label><input id="userId" placeholder="Masukkan User ID">
-  <label>Server ID</label><input id="serverId" placeholder="Masukkan Server ID">
-  <label>Nickname MLBB</label><input id="nickname" placeholder="Masukkan nickname">
-  <label>Nama pembeli</label><input id="buyer" placeholder="Nama kamu">
-  <label>Nomor WhatsApp</label><input id="phone" type="tel" placeholder="08xxxxxxxxxx">
-  <label>Metode pembayaran</label>
-  <select id="payment" onchange="paymentChanged()"><option value="DANA">DANA</option><option value="QRIS">QRIS</option></select>
-  <div id="danaInfo" class="notice">DANA: <b id="danaNumber">085882732334</b> <button class="small btn2" onclick="copyDana()">SALIN</button></div>
-  <img id="qris" src="IMG-20261210-WA4147.jpg" alt="QRIS">
-  <p class="muted">Pembayaran diperiksa manual oleh admin. Pesanan diproses setelah pembayaran dikonfirmasi.</p>
-  <button style="width:100%" id="submitButton" onclick="submitOrder()">BUAT PESANAN</button>
-  <button class="btn2" style="width:100%;margin-top:8px" onclick="show('cartSection')">KEMBALI</button>
- </div>
-</section>
-
-<section id="tracking">
- <div class="card">
-  <h2>🔍 Lacak Pesanan</h2>
-  <p class="muted">Masukkan nomor invoice untuk melihat status pesanan.</p>
-  <input id="trackInvoice" placeholder="Contoh: AMR-1234567890">
-  <button onclick="trackOrder()">CEK STATUS PESANAN</button>
-  <div id="trackingResult"></div>
- </div>
+<div class="card">
+<h2>📝 Data Pemesan</h2>
+<label>User ID MLBB</label>
+<input id="userId" placeholder="Masukkan User ID">
+<label>Server ID MLBB</label>
+<input id="serverId" placeholder="Masukkan Server ID">
+<label>Nickname MLBB</label>
+<input id="nickname" placeholder="Masukkan nickname">
+<label>Nama pembeli</label>
+<input id="buyer" placeholder="Nama kamu">
+<label>Nomor WhatsApp</label>
+<input id="phone" placeholder="08xxxxxxxxxx" type="tel">
+<label>Metode pembayaran</label>
+<select id="payment" onchange="paymentChanged()">
+<option value="DANA">DANA</option>
+<option value="QRIS">QRIS</option>
+</select>
+<div id="danaInfo" class="notice">
+DANA: <b id="danaNumber">085882732334</b>
+<button class="small btn2" onclick="copyDana()">SALIN</button>
+</div>
+<img id="qris" src="IMG-20261210-WA4147.jpg" alt="QRIS">
+<p class="muted">Pembayaran diperiksa manual oleh admin. Pesanan diproses setelah pembayaran dikonfirmasi.</p>
+<button style="width:100%" onclick="submitOrder()">KIRIM PESANAN VIA WHATSAPP</button>
+<button class="btn2" style="width:100%;margin-top:8px" onclick="show('home')">KEMBALI</button>
+</div>
 </section>
 
 <section id="reviews">
- <div class="card">
-  <h2>⭐ Ulasan Pelanggan</h2>
-  <label>Nama</label><input id="reviewName" placeholder="Nama kamu">
-  <label>Rating</label>
-  <select id="reviewRating">
-   <option value="5">★★★★★ - Sangat baik</option><option value="4">★★★★ - Baik</option><option value="3">★★★ - Cukup</option><option value="2">★★ - Kurang</option><option value="1">★ - Buruk</option>
-  </select>
-  <label>Ulasan</label><textarea id="reviewText" placeholder="Bagaimana pengalaman belanja kamu?"></textarea>
-  <button onclick="addReview()">KIRIM ULASAN</button>
-  <hr><div id="reviewList"></div>
- </div>
+<div class="card">
+<h2>⭐ Ulasan Pelanggan</h2>
+<p class="muted">Ulasan dikirim ke server toko jika Worker mendukung endpoint ulasan.</p>
+<label>Nama</label>
+<input id="reviewName" placeholder="Nama kamu">
+<label>Rating</label>
+<select id="reviewRating">
+<option value="5">★★★★★ - Sangat baik</option>
+<option value="4">★★★★ - Baik</option>
+<option value="3">★★★ - Cukup</option>
+<option value="2">★★ - Kurang</option>
+<option value="1">★ - Buruk</option>
+</select>
+<label>Ulasan</label>
+<textarea id="reviewText" placeholder="Bagaimana pengalaman belanja kamu?"></textarea>
+<button onclick="addReview()">KIRIM ULASAN</button>
+<hr>
+<div id="reviewList"></div>
+</div>
 </section>
 
 <section id="history">
- <div class="card"><h2>🧾 Riwayat Invoice</h2><div id="historyList"></div></div>
+<div class="card">
+<h2>🧾 Riwayat Invoice</h2>
+<div id="historyList"></div>
+</div>
 </section>
 
 <section id="help">
- <div class="card">
-  <h2>❓ Bantuan & FAQ</h2>
-  <div class="faq">
-   <details><summary>Bagaimana cara membeli produk?</summary><p>Pilih produk, masukkan ke keranjang, lalu isi User ID, Server ID, nickname, nama pembeli, dan nomor WhatsApp. Setelah itu pilih metode pembayaran dan buat pesanan.</p></details>
-   <details><summary>Bagaimana cara melakukan pembayaran?</summary><p>Pilih DANA untuk melihat nomor pembayaran atau pilih QRIS untuk menampilkan kode QR. Pembayaran diperiksa manual oleh admin.</p></details>
-   <details><summary>Berapa lama pesanan selesai?</summary><p>Gift Skin dan Gift Card maksimal 8 hari. BBC dan Charisma mengikuti konfirmasi admin.</p></details>
-   <details><summary>Apakah stok diperbarui otomatis?</summary><p>Stok akan diperiksa dan dikurangi oleh server ketika pesanan berhasil diterima. Tampilan toko mengambil data terbaru secara berkala.</p></details>
-   <details><summary>Bagaimana cara menggunakan voucher?</summary><p>Masukkan kode voucher pada keranjang, lalu tekan tombol Gunakan Voucher. Voucher harus masih aktif dan memenuhi syarat yang ditentukan admin.</p></details>
-   <details><summary>Bagaimana cara melacak pesanan?</summary><p>Buka menu Lacak, masukkan nomor invoice, lalu tekan Cek Status Pesanan.</p></details>
-   <details><summary>Bagaimana jika pesanan bermasalah?</summary><p>Hubungi admin melalui tombol di bawah dan sertakan nomor invoice agar pesanan lebih mudah diperiksa.</p></details>
-  </div>
-  <button style="width:100%" onclick="contactAdmin()">HUBUNGI ADMIN</button>
- </div>
+<div class="card">
+<h2>❓ Bantuan</h2>
+<h3>Bagaimana cara membeli?</h3>
+<p class="muted">Pilih produk, masukkan data MLBB, pilih pembayaran, lalu kirim pesanan melalui WhatsApp.</p>
+<h3>Berapa lama pesanan selesai?</h3>
+<p class="muted">Gift Skin dan Gift Card maksimal 8 hari. BBC dan Charisma mengikuti konfirmasi admin.</p>
+<h3>Apakah pembayaran otomatis?</h3>
+<p class="muted">Tidak. Pembayaran diperiksa manual oleh admin.</p>
+<button style="width:100%" onclick="contactAdmin()">HUBUNGI ADMIN</button>
+</div>
 </section>
 
 <section id="adminLogin" class="hidden">
- <div class="card">
-  <h2>🔐 Login Admin</h2>
-  <label>Username</label><input id="adminUser" placeholder="Username">
-  <label>Password</label><input id="adminPass" type="password" placeholder="Password">
-  <button style="width:100%" onclick="loginAdmin()">MASUK ADMIN</button>
-  <p class="muted">Login ini hanya pengunci tampilan lokal. Aksi global tetap memerlukan ADMIN_KEY Worker.</p>
- </div>
+<div class="card">
+<h2>🔐 Login Admin</h2>
+<p class="muted">Masukkan ADMIN_KEY Cloudflare Worker. Kunci diverifikasi langsung ke server dan tidak disimpan di browser secara permanen.</p>
+<button style="width:100%" onclick="loginAdmin()">LOGIN ADMIN</button>
+</div>
 </section>
 
 <section id="adminPanel" class="hidden">
- <div class="card">
-  <div class="admin-heading">
-   <h2>⚙️ AMIR STORE ADMIN</h2>
-   <button class="danger small" onclick="logoutAdmin()">LOGOUT</button>
-  </div>
-  <p class="muted">Panel pengelolaan toko AMIR STORE.</p>
-  <div class="admin-tabs">
-   <button class="active" data-admin-tab="overview" onclick="showAdminTab('overview')"><span>📊</span>Dashboard</button>
-   <button data-admin-tab="orders" onclick="showAdminTab('orders')"><span>🧾</span>Pesanan</button>
-   <button data-admin-tab="products" onclick="showAdminTab('products')"><span>📦</span>Produk & Stok</button>
-   <button data-admin-tab="voucher" onclick="showAdminTab('voucher')"><span>🎟️</span>Voucher</button>
-   <button data-admin-tab="store" onclick="showAdminTab('store')"><span>🏪</span>Tampilan Toko</button>
-   <button data-admin-tab="music" onclick="showAdminTab('music')"><span>🎵</span>Musik</button>
-   <button data-admin-tab="reviews" onclick="showAdminTab('reviews')"><span>⭐</span>Ulasan</button>
-   <button data-admin-tab="settings" onclick="showAdminTab('settings')"><span>⚙️</span>Pengaturan</button>
-  </div>
- </div>
+<div class="card">
+<div class="row">
+<h2>⚙️ Dashboard Admin</h2>
+<button class="danger small" onclick="logoutAdmin()">LOGOUT</button>
+</div>
+<div class="grid">
+<div class="product"><p>Jumlah produk</p><h2 id="statProducts">0</h2></div>
+<div class="product"><p>Ulasan</p><h2 id="statReviews">0</h2></div>
+<div class="product"><p>Invoice lokal</p><h2 id="statOrders">0</h2></div>
+</div>
+<p class="muted" id="syncStatus">Sinkronisasi global belum diperiksa.</p>
+<button class="btn2" onclick="loadCloud(true)">AMBIL DATA GLOBAL</button>
+</div>
 
- <div class="admin-page active" id="adminOverview">
-  <div class="card">
-   <div class="admin-page-title"><h2>📊 Dashboard</h2></div>
-   <div class="admin-summary">
-    <div class="product"><p>Jumlah produk</p><div class="stat-number" id="statProducts">0</div></div>
-    <div class="product"><p>Ulasan</p><div class="stat-number" id="statReviews">0</div></div>
-    <div class="product"><p>Invoice lokal</p><div class="stat-number" id="statOrders">0</div></div>
-    <div class="product"><p>Pesanan global</p><div class="stat-number" id="statGlobalOrders">0</div></div>
-    <div class="product"><p>Penjualan selesai</p><div class="stat-number" id="statCompleted">0</div></div>
-    <div class="product"><p>Total penjualan selesai</p><div class="stat-number" id="statRevenue">Rp0</div></div>
-   </div>
-   <hr>
-   <p class="muted" id="syncStatus">Belum tersambung.</p>
-   <button class="btn2" style="width:100%" onclick="loadCloud(true)">AMBIL DATA GLOBAL</button>
-  </div>
-  <div class="card">
-   <h3>🚀 Akses cepat</h3>
-   <div class="admin-action">
-    <button onclick="showAdminTab('orders')">Lihat Pesanan</button>
-    <button onclick="showAdminTab('products')">Kelola Produk</button>
-    <button onclick="showAdminTab('settings')">Simpan Global</button>
-   </div>
-  </div>
- </div>
+<div class="card">
+<h2>📦 Kelola Produk</h2>
+<label>Nama produk</label>
+<input id="newName" placeholder="Nama produk">
+<label>Kategori</label>
+<select id="newCategory">
+<option>BBC</option>
+<option>Gift Card</option>
+<option>Gift Skin</option>
+<option>Gift Item Charisma</option>
+</select>
+<label>Harga</label>
+<input id="newPrice" type="number" min="1" placeholder="Harga rupiah">
+<label>Diskon produk (%)</label>
+<input id="newDiscount" type="number" min="0" max="90" value="0">
+<label>Stok</label>
+<input id="newStock" type="number" min="0" value="99">
+<button onclick="addProduct()">TAMBAH PRODUK</button>
+<hr>
+<div id="adminProducts"></div>
+</div>
 
- <div class="admin-page" id="adminOrders">
-  <div class="card">
-   <div class="admin-page-title"><h2>🧾 Pesanan Global</h2></div>
-   <p class="muted">Masukkan ADMIN_KEY Worker untuk memuat dan mengubah status pesanan. Daftar diperbarui otomatis saat admin sedang login.</p>
-   <button class="btn2" style="width:100%" onclick="loadGlobalOrders()">MUAT PESANAN GLOBAL</button>
-   <div id="globalOrders"></div>
-   <hr><button class="admin-back" onclick="exportCSV()">EKSPOR INVOICE CSV</button>
-  </div>
- </div>
+<div class="card">
+<h2>🎟️ Pengaturan Voucher</h2>
+<label>Kode voucher</label>
+<input id="voucherCode" placeholder="Contoh AMIR10">
+<label>Diskon voucher (%)</label>
+<input id="voucherPercent" type="number" min="0" max="90">
+<p class="muted">Batas penggunaan voucher per browser dapat diatur ulang jika data browser dihapus. Validasi utama voucher tetap harus dilakukan oleh Worker.</p>
+<button onclick="saveVoucher()">SIMPAN VOUCHER</button>
+</div>
 
- <div class="admin-page" id="adminProductsPage">
-  <div class="card">
-   <div class="admin-page-title"><h2>📦 Produk & Stok</h2></div>
-   <label>Nama produk</label><input id="newName" placeholder="Nama produk">
-   <label>Kategori</label>
-   <select id="newCategory"><option>BBC</option><option>Gift Card</option><option>Gift Skin</option><option>Gift Item Charisma</option></select>
-   <label>Harga</label><input id="newPrice" type="number" placeholder="Harga rupiah">
-   <label>Diskon produk (%)</label><input id="newDiscount" type="number" min="0" max="90" value="0">
-   <label>Stok</label><input id="newStock" type="number" value="99">
-   <label class="checkline"><input id="newBestSeller" type="checkbox"><span>Tandai sebagai BEST SELLER</span></label>
-   <button style="width:100%" onclick="addProduct()">TAMBAH PRODUK</button>
-  </div>
-  <div class="card"><h3>Daftar Produk</h3><div id="adminProducts"></div></div>
- </div>
+<div class="card">
+<h2>⭐ Moderasi Ulasan</h2>
+<p class="muted">Perubahan ulasan akan ikut dikirim saat data global disimpan.</p>
+<div id="adminReviews"></div>
+</div>
 
- <div class="admin-page" id="adminVoucher">
-  <div class="card">
-   <div class="admin-page-title"><h2>🎟️ Pengaturan Voucher</h2></div>
-   <label>Kode voucher</label><input id="voucherCode" placeholder="Contoh AMIRHEMAT">
-   <label>Jenis diskon</label>
-   <select id="voucherType"><option value="percent">Persentase (%)</option><option value="fixed">Potongan Rupiah (Rp)</option></select>
-   <label>Nilai diskon</label><input id="voucherValue" type="number" min="1" placeholder="Contoh: 10 atau 5000">
-   <label>Tanggal mulai berlaku</label><input id="voucherStartDate" type="date">
-   <label>Tanggal berakhir</label><input id="voucherEndDate" type="date">
-   <label>Minimal pembelian (Rp)</label><input id="voucherMinPurchase" type="number" min="0" value="0">
-   <label>Batas penggunaan (0 = tidak terbatas)</label><input id="voucherMaxUses" type="number" min="0" value="0">
-   <label>Status voucher</label>
-   <select id="voucherActive"><option value="true">Aktif</option><option value="false">Nonaktif</option></select>
-   <hr><b>Produk yang boleh memakai voucher</b>
-   <p class="muted">Centang produk yang boleh menggunakan voucher. Jika tidak ada yang dicentang, voucher berlaku untuk semua produk.</p>
-   <div id="voucherProductList"></div>
-   <p class="notice" id="voucherUsage">Voucher digunakan: 0 kali.</p>
-   <button style="width:100%" onclick="saveVoucher()">SIMPAN VOUCHER</button>
-  </div>
- </div>
+<div class="card">
+<h2>🏪 Pengaturan Toko</h2>
+<label>Pengumuman</label>
+<textarea id="settingAnnouncement"></textarea>
+<label>Nomor WhatsApp admin (format internasional)</label>
+<input id="settingWA">
+<label>Nomor DANA</label>
+<input id="settingDana">
+<label>Status toko</label>
+<select id="settingStatus">
+<option value="Buka">Buka</option>
+<option value="Tutup">Tutup</option>
+</select>
+<button onclick="saveSettings()">SIMPAN PENGATURAN</button>
+</div>
 
- <div class="admin-page" id="adminStore">
-  <div class="card">
-   <div class="admin-page-title"><h2>🖼️ Pengaturan Banner</h2></div>
-   <p class="muted">Masukkan alamat gambar banner. Setiap baris berisi satu alamat gambar. Gambar harus sudah diunggah ke GitHub atau layanan gambar publik.</p>
-   <label>Judul banner</label><input id="bannerSettingTitle">
-   <label>Teks banner</label><input id="bannerSettingSubtitle">
-   <label>Alamat gambar (satu URL setiap baris)</label><textarea id="bannerSettingImages" placeholder="https://alamat-gambar/banner1.png"></textarea>
-   <button style="width:100%" onclick="saveBannerSettings()">SIMPAN BANNER</button>
-  </div>
-  <div class="card">
-   <h2>🏪 Pengaturan Toko</h2>
-   <label>Pengumuman</label><textarea id="settingAnnouncement"></textarea>
-   <label>Nomor WhatsApp admin</label><input id="settingWA">
-   <label>Nomor DANA</label><input id="settingDana">
-   <label>Status toko</label>
-   <select id="settingStatus"><option value="Buka">Buka</option><option value="Tutup">Tutup</option></select>
-   <button style="width:100%" onclick="saveSettings()">SIMPAN PENGATURAN TOKO</button>
-  </div>
- </div>
+<div class="card">
+<h2>☁️ Sinkronisasi Global</h2>
+<p class="muted">Produk, stok, harga, diskon, voucher, ulasan, dan pengaturan toko disimpan melalui Cloudflare Worker ke GitHub.</p>
+<button onclick="saveCloud()">SIMPAN PERUBAHAN GLOBAL</button>
+<p class="muted">Jangan bagikan ADMIN_KEY kepada siapa pun.</p>
+</div>
 
- <div class="admin-page" id="adminMusic">
-  <div class="card">
-   <div class="admin-page-title"><h2>🎵 Pengaturan Musik</h2></div>
-   <p class="muted">Atur judul dan alamat file MP3 yang diputar di halaman toko.</p>
-   <label>Judul musik</label>
-   <input id="musicSettingTitle" placeholder="Contoh: Musik AMIR STORE">
-   <label>Alamat file MP3</label>
-   <input id="musicSettingUrl" placeholder="nevada.mp3 atau https://alamat-musik.mp3">
-   <p class="muted">Jika file berada satu folder dengan index.html, cukup tulis nama file, misalnya nevada.mp3.</p>
-   <label>Status musik</label>
-   <select id="musicSettingEnabled"><option value="true">Aktif</option><option value="false">Nonaktif</option></select>
-   <button style="width:100%" onclick="saveMusicSettings()">SIMPAN PENGATURAN MUSIK</button>
-   <hr>
-   <div class="notice">Perubahan akan disimpan terlebih dahulu di perangkat admin. Agar semua pengunjung menerima pengaturan baru, tekan tombol SIMPAN PERUBAHAN GLOBAL di menu Pengaturan.</div>
-  </div>
- </div>
+<div class="card">
+<h2>🧾 Pesanan & Status Global</h2>
+<p class="muted">Muat pesanan dari server dan ubah status. Penghapusan invoice memerlukan dukungan khusus pada Worker.</p>
+<button class="btn2" onclick="loadOrdersGlobal(true)">MUAT PESANAN GLOBAL</button>
+<div id="globalOrders" class="item"><p class="muted">Belum dimuat.</p></div>
+</div>
 
- <div class="admin-page" id="adminReviewsPage">
-  <div class="card">
-   <div class="admin-page-title"><h2>⭐ Moderasi Ulasan</h2></div>
-   <div id="adminReviews"></div>
-  </div>
- </div>
-
- <div class="admin-page" id="adminSettings">
-  <div class="card">
-   <div class="admin-page-title"><h2>☁️ Simpan Data Global</h2></div>
-   <p class="muted">Menyimpan produk, stok, voucher, ulasan, musik, banner, dan pengaturan toko ke GitHub melalui Worker.</p>
-   <button style="width:100%" onclick="saveCloud()">SIMPAN PERUBAHAN GLOBAL</button>
-  </div>
-  <div class="card">
-   <h2>💾 Backup dan Laporan</h2>
-   <button style="width:100%" onclick="backupData()">DOWNLOAD BACKUP JSON</button>
-   <label>Pulihkan backup JSON</label><input type="file" id="restoreFile" accept=".json">
-   <button style="width:100%" onclick="restoreData()">PULIHKAN BACKUP</button>
-   <hr>
-   <button class="btn2" style="width:100%" onclick="exportCSV()">EKSPOR INVOICE CSV</button>
-  </div>
-  <div class="card">
-   <h3>🔐 Informasi keamanan</h3>
-   <p class="muted">Jangan membagikan ADMIN_KEY Worker kepada siapa pun. Login admin di halaman HTML hanya pengunci tampilan lokal; keamanan penyimpanan global tetap bergantung pada Worker.</p>
-  </div>
- </div>
+<div class="card">
+<h2>💾 Backup dan Laporan</h2>
+<button onclick="backupData()">DOWNLOAD BACKUP JSON</button>
+<p class="muted">Simpan cadangan data toko pada perangkat ini.</p>
+<label>Pulihkan backup JSON</label>
+<input type="file" id="restoreFile" accept=".json">
+<button onclick="restoreData()">PULIHKAN BACKUP</button>
+<hr>
+<button class="btn2" onclick="exportCSV()">EKSPOR INVOICE CSV</button>
+<button class="danger" onclick="clearLocalData()">HAPUS SEMUA DATA LOKAL</button>
+</div>
 </section>
 </main>
 
 <nav>
- <button onclick="show('home')"><span>🏠</span>Beranda</button>
- <button onclick="show('cartSection')"><span>🛒</span>Keranjang</button>
- <button onclick="show('tracking')"><span>🔍</span>Lacak</button>
- <button onclick="show('reviews')"><span>⭐</span>Ulasan</button>
- <button onclick="show('history')"><span>🧾</span>Invoice</button>
- <button onclick="show('help')"><span>❓</span>Bantuan</button>
- <button onclick="openAdmin()"><span>⚙️</span>Admin</button>
+<button onclick="show('home')"><span>🏠</span>Beranda</button>
+<button onclick="show('cartSection')"><span>🛒</span>Keranjang</button>
+<button onclick="show('reviews')"><span>⭐</span>Ulasan</button>
+<button onclick="show('history')"><span>🧾</span>Invoice</button>
+<button onclick="show('help')"><span>❔</span>Bantuan</button>
+<button onclick="openAdmin()"><span>⚙️</span>Admin</button>
 </nav>
 
 <footer>© 2026 AMIR STORE • MLBB ADVANCE SERVER</footer>
 
 <script>
-const ADMIN_USER="amirstore",ADMIN_PASSWORD="amir123";
-const WORKER_URL="https://amir-store-api.amirmaulana603.workers.dev";
+"use strict";
+
 const DEFAULT_WA="6285882732334";
+const WORKER_URL="https://amir-store-api.amirmaulana603.workers.dev";
 
 const defaultProducts=[
 ["500 BBC","BBC",1250],["1.000 BBC","BBC",2500],
@@ -430,997 +297,506 @@ const defaultProducts=[
 ["Rename Card","Gift Card",2000],["Flag Card","Gift Card",2000],
 ["Elite","Gift Skin",2000],["Special / Summer / Valentine","Gift Skin",2500],
 ["Epic / Create","Gift Skin",5000],["Lightborn / PACE","Gift Skin",6000],
-["20 DM Bebas Pilih","Gift Item Charisma",150],["Paradise","Gift Item Charisma",2500],
-["Angel Ark","Gift Item Charisma",2500],["Goldmoon","Gift Item Charisma",3500],
-["500K Charisma","Gift Item Charisma",15000],["1JT Charisma","Gift Item Charisma",29000]
-].map((p,i)=>({id:i+1,name:p[0],category:p[1],price:p[2],stock:99,discountPercent:0,bestSeller:false}));
+["20 DM Bebas Pilih","Gift Item Charisma",150],
+["Paradise","Gift Item Charisma",2500],["Angel Ark","Gift Item Charisma",2500],
+["Goldmoon","Gift Item Charisma",3500],["500K Charisma","Gift Item Charisma",15000],
+["1JT Charisma","Gift Item Charisma",29000]
+].map((p,i)=>({
+id:i+1,name:p[0],category:p[1],price:p[2],stock:99,discountPercent:0
+}));
 
-function load(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}}
+function load(k,f){
+try{
+const v=JSON.parse(localStorage.getItem(k));
+return v===null?f:v;
+}catch(e){return f}
+}
 function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
-const money=n=>"Rp"+Number(n||0).toLocaleString("id-ID");
 const el=id=>document.getElementById(id);
-const escapeHTML=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>"Rp"+Number(n||0).toLocaleString("id-ID");
+
+const escapeHTML=s=>String(s??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;',"'" :"&#39;"
+}[c]));
 
 let products=load("amir_products",defaultProducts);
 let reviews=load("amir_reviews",[]);
 let orders=load("amir_orders",[]);
 let settings=load("amir_settings",{
- announcement:"Selamat berbelanja di AMIR STORE.",
- wa:DEFAULT_WA,dana:"085882732334",status:"Buka",
- bannerTitle:"AMIR STORE",
- bannerSubtitle:"Top Up MLBB & Gift • Harga Bersahabat",
- bannerSlides:["banner-amir-store.png"],
- musicTitle:"Musik AMIR STORE",
- musicUrl:"nevada.mp3",
- musicEnabled:true
+announcement:"Selamat berbelanja di AMIR STORE.",
+wa:DEFAULT_WA,dana:"085882732334",status:"Buka"
 });
 let cart=load("amir_cart",[]);
-let favorites=load("amir_favorites",[]);
-let voucherConfig=load("amir_voucher",{
- code:"",type:"percent",value:0,active:false,startDate:"",endDate:"",
- productIds:[],minPurchase:0,maxUses:0,usedCount:0
-});
-let discount=0,appliedVoucherCode="",adminLogged=false,adminKey="";
-let globalOrdersCache=[],showFavorites=false,bannerIndex=0;
-let bannerTimer=null,cloudBusy=false,ordersBusy=false;
-
-function normalizeVoucher(v){
- v=v&&typeof v==="object"?v:{};
- return {
-  code:String(v.code||""),type:v.type||"percent",
-  value:Number(v.value??v.percent??0),
-  active:v.active===undefined?!!v.code:!!v.active,
-  startDate:v.startDate||"",endDate:v.endDate||"",
-  productIds:Array.isArray(v.productIds)?v.productIds:[],
-  minPurchase:Number(v.minPurchase||0),
-  maxUses:Number(v.maxUses||0),usedCount:Number(v.usedCount||0)
- };
-}
-voucherConfig=normalizeVoucher(voucherConfig);
+let voucherConfig=load("amir_voucher",{code:"AMIR10",percent:10});
+let discount=0;
+let adminLogged=false;
+let voucherUsed=localStorage.getItem("amir_voucher_used")==="yes";
+let workerAdminKey="";
 
 function priceOf(p){
- return Math.round(Number(p.price)*(1-(Number(p.discountPercent)||0)/100));
+return Math.round(Number(p.price)*(1-(Number(p.discountPercent)||0)/100));
 }
-
 function persist(){
- save("amir_products",products);
- save("amir_reviews",reviews);
- save("amir_orders",orders);
- save("amir_settings",settings);
- save("amir_cart",cart);
- save("amir_voucher",voucherConfig);
- save("amir_favorites",favorites);
+save("amir_products",products);
+save("amir_reviews",reviews);
+save("amir_orders",orders);
+save("amir_settings",settings);
+save("amir_cart",cart);
+save("amir_voucher",voucherConfig);
 }
-
-/* MUSIK */
-const storeMusic=el("storeMusic");
-const musicButton=el("musicButton");
-const musicStatus=el("musicStatus");
-const musicVolume=el("musicVolume");
-
-storeMusic.loop=false;
-storeMusic.volume=Number(musicVolume.value);
-
-function applyMusicSettings(){
- const title=settings.musicTitle||"Musik AMIR STORE";
- const url=settings.musicUrl||"nevada.mp3";
- const enabled=settings.musicEnabled!==false;
- const playerCard=el("musicPlayerCard");
-
- if(playerCard)playerCard.classList.toggle("hidden",!enabled);
-
- if(storeMusic.getAttribute("src")!==url){
-  storeMusic.pause();
-  storeMusic.src=url;
-  storeMusic.load();
-  musicButton.textContent="▶ PUTAR";
-  musicStatus.textContent="Tekan putar untuk mendengarkan.";
- }
-
- el("musicTitleDisplay").textContent="🎵 "+title;
-
- if(!enabled){
-  storeMusic.pause();
-  musicButton.textContent="▶ PUTAR";
-  musicStatus.textContent="Musik sedang dinonaktifkan.";
- }
-}
-
-async function toggleMusic(){
- if(settings.musicEnabled===false)return;
- if(storeMusic.paused){
-  try{
-   if(storeMusic.ended)storeMusic.currentTime=0;
-   await storeMusic.play();
-   musicButton.textContent="⏸ JEDA";
-   musicStatus.textContent="Musik sedang diputar";
-  }catch(error){
-   musicStatus.textContent="Musik gagal diputar. Periksa alamat file MP3.";
-   alert("Musik belum bisa diputar. Periksa alamat file MP3 di pengaturan admin.");
-  }
- }else{
-  storeMusic.pause();
-  musicButton.textContent="▶ PUTAR";
-  musicStatus.textContent="Musik dijeda";
- }
-}
-
-musicVolume.addEventListener("input",()=>{storeMusic.volume=Number(musicVolume.value)});
-storeMusic.addEventListener("ended",()=>{
- musicButton.textContent="▶ PUTAR";
- musicStatus.textContent="Musik selesai diputar";
-});
-storeMusic.addEventListener("error",()=>{
- musicStatus.textContent="File musik tidak ditemukan. Periksa alamat MP3.";
-});
-
-/* NAVIGASI */
 function show(id){
- document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
- el(id).classList.remove("hidden");
- window.scrollTo(0,0);
- if(id==="adminPanel")renderAdmin();
- if(id==="history")renderHistory();
- if(id==="reviews")renderReviews();
+document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+el(id).classList.remove("hidden");
+window.scrollTo(0,0);
+if(id==="adminPanel")renderAdmin();
+if(id==="history")renderHistory();
+if(id==="reviews")renderReviews();
 }
-
-function showAdminTab(tab){
- const pages={
-  overview:"adminOverview",orders:"adminOrders",
-  products:"adminProductsPage",voucher:"adminVoucher",
-  store:"adminStore",music:"adminMusic",
-  reviews:"adminReviewsPage",settings:"adminSettings"
- };
- if(!pages[tab])tab="overview";
- Object.values(pages).forEach(id=>el(id).classList.remove("active"));
- document.querySelectorAll("[data-admin-tab]").forEach(b=>b.classList.remove("active"));
- el(pages[tab]).classList.add("active");
- const button=document.querySelector('[data-admin-tab="'+tab+'"]');
- if(button)button.classList.add("active");
- window.scrollTo(0,0);
-}
-
-/* PRODUK */
 function renderProducts(){
- let q=el("search").value.toLowerCase(),f=el("filter").value;
- let list=products.filter(p=>
-  String(p.name).toLowerCase().includes(q)&&
-  (f==="Semua"||p.category===f)&&
-  (!showFavorites||favorites.some(id=>String(id)===String(p.id)))
- );
- el("products").innerHTML=list.map(p=>`
- <div class="product">
-  <button class="favorite-btn ${favorites.some(id=>String(id)===String(p.id))?"active":""}" onclick="toggleFavorite(${JSON.stringify(p.id)})">${favorites.some(id=>String(id)===String(p.id))?"♥":"♡"}</button>
-  <span class="badge">${escapeHTML(p.category)}</span>
-  ${p.bestSeller?'<span class="badge best-badge">🏆 BEST SELLER</span>':""}
-  <h3>${escapeHTML(p.name)}</h3>
-  <div class="price">${money(priceOf(p))}</div>
-  ${p.discountPercent?`<p><del>${money(p.price)}</del> • Diskon ${p.discountPercent}%</p>`:""}
-  <p>Stok: ${Number(p.stock)||0}</p>
-  <div class="product-actions">
-   <button onclick="addCart(${JSON.stringify(p.id)})" ${p.stock<=0?"disabled":""}>TAMBAH</button>
-  </div>
- </div>`).join("")||"<p class='muted'>Produk tidak ditemukan.</p>";
+const q=el("search").value.toLowerCase();
+const f=el("filter").value;
+const list=products.filter(p=>
+String(p.name).toLowerCase().includes(q)&&(f==="Semua"||p.category===f)
+);
+el("products").innerHTML=list.map(p=>`
+<div class="product">
+<span class="badge">${escapeHTML(p.category)}</span>
+<h3>${escapeHTML(p.name)}</h3>
+<div class="price">${money(priceOf(p))}</div>
+${p.discountPercent?`<p><del>${money(p.price)}</del> • Diskon ${Number(p.discountPercent)}%</p>`:""}
+<p>Stok: ${Number(p.stock)||0}</p>
+<button style="width:100%" onclick="addCart('${String(p.id).replace(/'/g,"")}')" ${Number(p.stock)<=0||settings.status==="Tutup"?"disabled":""}>TAMBAH</button>
+</div>`).join("")||"<p class='muted'>Produk tidak ditemukan.</p>";
 }
-
-function toggleFavorite(id){
- if(favorites.some(x=>String(x)===String(id)))favorites=favorites.filter(x=>String(x)!==String(id));
- else favorites.push(id);
- persist();renderProducts();
-}
-
 function addCart(id){
- let p=products.find(x=>String(x.id)===String(id));
- if(!p||p.stock<=0)return alert("Stok tidak tersedia.");
- let c=cart.find(x=>String(x.id)===String(id));
- let qtyInCart=c?Number(c.qty):0;
- if(qtyInCart>=Number(p.stock))return alert("Jumlah melebihi stok tersedia.");
- if(c)c.qty++;else cart.push({id:p.id,qty:1});
- persist();renderCart();alert("Produk ditambahkan.");
+const p=products.find(x=>String(x.id)===String(id));
+if(!p||Number(p.stock)<=0)return alert("Stok tidak tersedia.");
+if(settings.status==="Tutup")return alert("Maaf, toko sedang tutup.");
+const c=cart.find(x=>String(x.id)===String(id));
+const currentQty=c?Number(c.qty):0;
+if(currentQty+1>Number(p.stock))return alert("Jumlah melebihi stok tersedia.");
+if(c)c.qty++;
+else cart.push({id:p.id,qty:1});
+persist();renderCart();alert("Produk ditambahkan.");
 }
-
 function changeQty(id,d){
- let c=cart.find(x=>String(x.id)===String(id));if(!c)return;
- let p=products.find(x=>String(x.id)===String(id));
- if(d>0&&p&&c.qty>=Number(p.stock))return alert("Stok tidak mencukupi.");
- c.qty+=d;
- if(c.qty<=0)cart=cart.filter(x=>String(x.id)!==String(id));
- persist();renderCart();
+const c=cart.find(x=>String(x.id)===String(id));
+const p=products.find(x=>String(x.id)===String(id));
+if(!c||!p)return;
+const next=Number(c.qty)+d;
+if(next>Number(p.stock))return alert("Jumlah melebihi stok tersedia.");
+c.qty=next;
+if(c.qty<=0)cart=cart.filter(x=>String(x.id)!==String(id));
+persist();renderCart();
 }
-
 function subtotal(){
- return cart.reduce((s,c)=>{
-  let p=products.find(x=>String(x.id)===String(c.id));
-  return s+(p?priceOf(p)*c.qty:0);
- },0);
+return cart.reduce((s,c)=>{
+const p=products.find(x=>String(x.id)===String(c.id));
+return s+(p?priceOf(p)*Number(c.qty):0);
+},0);
 }
-
-function eligibleSubtotal(v){
- return cart.reduce((sum,c)=>{
-  let p=products.find(x=>String(x.id)===String(c.id));
-  if(!p)return sum;
-  let ids=v.productIds||[];
-  if(ids.length&&!ids.some(id=>String(id)===String(p.id)))return sum;
-  return sum+priceOf(p)*c.qty;
- },0);
-}
-
-function jakartaDate(){
- return new Intl.DateTimeFormat("en-CA",{
-  timeZone:"Asia/Jakarta",year:"numeric",month:"2-digit",day:"2-digit"
- }).format(new Date());
-}
-
-function validateVoucher(code){
- let v=normalizeVoucher(voucherConfig);
- if(!v.code||code.toUpperCase()!==v.code.toUpperCase())throw Error("Kode voucher tidak valid.");
- if(!v.active)throw Error("Voucher sedang nonaktif.");
- let today=jakartaDate();
- if(v.startDate&&today<v.startDate)throw Error("Voucher belum mulai berlaku.");
- if(v.endDate&&today>v.endDate)throw Error("Masa berlaku voucher sudah berakhir.");
- if(v.maxUses>0&&v.usedCount>=v.maxUses)throw Error("Kuota voucher sudah habis.");
- if(subtotal()<v.minPurchase)throw Error("Minimal pembelian voucher adalah "+money(v.minPurchase)+".");
- let eligible=eligibleSubtotal(v);
- if(eligible<=0)throw Error("Voucher tidak berlaku untuk produk di keranjang.");
- let amount=v.type==="fixed"?Math.min(v.value,eligible):Math.floor(eligible*v.value/100);
- if(amount<=0)throw Error("Diskon voucher tidak dapat digunakan.");
- return {code:v.code,discount:amount};
-}
-
-function applyVoucher(){
- let code=el("voucher").value.trim().toUpperCase();
- if(!code){
-  discount=0;appliedVoucherCode="";
-  el("voucherMessage").textContent="Masukkan kode voucher.";
-  renderCart();return;
- }
- try{
-  let result=validateVoucher(code);
-  discount=result.discount;appliedVoucherCode=result.code;
-  el("voucherMessage").textContent="Voucher berhasil digunakan. Diskon "+money(discount)+".";
- }catch(e){
-  discount=0;appliedVoucherCode="";
-  el("voucherMessage").textContent=e.message;
- }
- renderCart();
-}
-
 function renderCart(){
- if(appliedVoucherCode){
-  try{discount=validateVoucher(appliedVoucherCode).discount}
-  catch(e){
-   discount=0;appliedVoucherCode="";
-   el("voucherMessage").textContent=e.message;
-  }
- }
- el("cart").innerHTML=cart.map(c=>{
-  let p=products.find(x=>String(x.id)===String(c.id));if(!p)return"";
-  return `<div class="item"><b>${escapeHTML(p.name)}</b><br>
-  <span class="price">${money(priceOf(p)*c.qty)}</span>
-  <div class="row">
-  <button class="small btn2" onclick="changeQty(${JSON.stringify(p.id)},-1)">−</button>
-  <span>${c.qty}</span>
-  <button class="small btn2" onclick="changeQty(${JSON.stringify(p.id)},1)">+</button>
-  <button class="small danger" onclick="changeQty(${JSON.stringify(p.id)},-${c.qty})">Hapus</button>
-  </div></div>`;
- }).join("")||"<p class='muted'>Keranjang masih kosong.</p>";
- el("cartSubtotal").textContent=money(subtotal());
- el("cartDiscount").textContent=money(discount);
- el("cartTotal").textContent=money(Math.max(0,subtotal()-discount));
+el("cart").innerHTML=cart.map(c=>{
+const p=products.find(x=>String(x.id)===String(c.id));
+if(!p)return"";
+return `<div class="item">
+<b>${escapeHTML(p.name)}</b><br>
+<span class="price">${money(priceOf(p)*c.qty)}</span>
+<div class="row">
+<button class="small btn2" onclick="changeQty('${String(c.id)}',-1)">−</button>
+<span>${Number(c.qty)}</span>
+<button class="small btn2" onclick="changeQty('${String(c.id)}',1)">+</button>
+<button class="small danger" onclick="changeQty('${String(c.id)}',-${Number(c.qty)})">Hapus</button>
+</div></div>`;
+}).join("")||"<p class='muted'>Keranjang masih kosong.</p>";
+el("cartTotal").textContent=money(Math.max(0,subtotal()-discount));
 }
-
+function applyVoucher(){
+const code=el("voucher").value.trim().toUpperCase();
+if(voucherUsed)return alert("Voucher sudah digunakan pada browser ini.");
+if(!voucherConfig.code||code!==String(voucherConfig.code).toUpperCase()){
+discount=0;el("voucherMessage").textContent="Kode voucher tidak valid.";renderCart();return;
+}
+const percent=Number(voucherConfig.percent);
+if(!Number.isFinite(percent)||percent<=0||percent>90)return alert("Pengaturan voucher tidak valid.");
+discount=Math.floor(subtotal()*percent/100);
+el("voucherMessage").textContent=`Voucher berhasil: diskon ${percent}%.`;
+renderCart();
+}
 function goCheckout(){
- if(!cart.length)return alert("Keranjang masih kosong.");
- show("checkout");
+if(!cart.length)return alert("Keranjang masih kosong.");
+if(settings.status==="Tutup")return alert("Maaf, toko sedang tutup.");
+show("checkout");
 }
-
 function paymentChanged(){
- let q=el("payment").value==="QRIS";
- el("qris").style.display=q?"block":"none";
- el("danaInfo").style.display=q?"none":"block";
+const q=el("payment").value==="QRIS";
+el("qris").style.display=q?"block":"none";
+el("danaInfo").style.display=q?"none":"block";
 }
-
-function copyDana(){
- let n=settings.dana;
- if(navigator.clipboard?.writeText){
-  navigator.clipboard.writeText(n).then(
-   ()=>alert("Nomor DANA disalin."),
-   ()=>alert("Salin nomor: "+n)
-  );
- }else alert("Nomor DANA: "+n);
+async function copyDana(){
+try{
+await navigator.clipboard.writeText(settings.dana);
+alert("Nomor DANA disalin.");
+}catch(e){alert("Silakan salin nomor DANA: "+settings.dana);}
 }
-
-/* KONEKSI WORKER */
-async function api(path,options={}){
- let r=await fetch(WORKER_URL+path,options);
- let d=await r.json().catch(()=>({error:"Balasan Worker bukan JSON."}));
- if(!r.ok)throw Error(d.error||d.message||"HTTP "+r.status);
- return d;
-}
-
-function authHeaders(){
- return {"Content-Type":"application/json","X-Admin-Key":adminKey};
-}
-
-/* PEMESANAN */
 async function submitOrder(){
- if(settings.status==="Tutup")return alert("Maaf, toko sedang tutup.");
- let user=el("userId").value.trim();
- let server=el("serverId").value.trim();
- let nick=el("nickname").value.trim();
- let buyer=el("buyer").value.trim();
- let phone=el("phone").value.trim();
+if(settings.status==="Tutup")return alert("Maaf, toko sedang tutup.");
+const user=el("userId").value.trim();
+const server=el("serverId").value.trim();
+const nick=el("nickname").value.trim();
+const buyer=el("buyer").value.trim();
+const phone=el("phone").value.trim();
+if(!user||!server||!nick||!buyer||!phone)return alert("Lengkapi semua data, termasuk Server ID MLBB.");
+if(!cart.length)return alert("Keranjang kosong.");
 
- if(!user||!server||!nick||!buyer||!phone)return alert("Lengkapi semua data, termasuk Server ID.");
- if(!cart.length)return alert("Keranjang kosong.");
+const selected=cart.map(c=>{
+const p=products.find(x=>String(x.id)===String(c.id));
+return p?{id:p.id,name:p.name,qty:Number(c.qty),price:priceOf(p),lineTotal:priceOf(p)*Number(c.qty)}:null;
+}).filter(Boolean);
+if(!selected.length)return alert("Produk keranjang tidak ditemukan.");
 
- for(let c of cart){
-  let p=products.find(x=>String(x.id)===String(c.id));
-  if(!p||Number(c.qty)>Number(p.stock))return alert("Stok produk "+(p?p.name:"")+" tidak mencukupi. Muat ulang data toko.");
- }
-
- let voucherCode=el("voucher").value.trim().toUpperCase();
- if(voucherCode){
-  try{
-   let result=validateVoucher(voucherCode);
-   discount=result.discount;appliedVoucherCode=result.code;
-  }catch(e){return alert("Voucher tidak dapat digunakan: "+e.message);}
- }else{discount=0;appliedVoucherCode="";}
-
- let invoice="AMR-"+Date.now().toString().slice(-10);
- let method=el("payment").value;
- let date=new Date().toLocaleString("id-ID");
- let items=cart.map(c=>({id:c.id,qty:Number(c.qty)}));
- let button=el("submitButton");
-
- button.disabled=true;
- button.textContent="MENGIRIM PESANAN...";
-
- try{
-  const result=await api("/api/orders",{
-   method:"POST",headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({invoice,date,buyer,phone,user,server,nick,items,voucherCode,method})
-  });
-
-  let o=result.order||result;
-  let finalTotal=Number(o.total??Math.max(0,subtotal()-discount));
-  let finalItems=Array.isArray(o.items)?o.items:items;
-  let data={
-   invoice:o.invoice||invoice,date:o.date||date,buyer,phone,user,server,nick,
-   items:finalItems,total:finalTotal,method,
-   status:o.status||"Menunggu konfirmasi pembayaran",
-   voucherCode:o.voucherCode||voucherCode,
-   voucherDiscount:Number(o.voucherDiscount||discount)
-  };
-
-  orders.unshift(data);
-  save("amir_orders",orders);
-
-  let lineNames=finalItems.map(item=>{
-   if(typeof item==="string")return item;
-   let p=products.find(x=>String(x.id)===String(item.id));
-   return (p?p.name:(item.name||"Produk"))+" x"+Number(item.qty||1);
-  });
-
-  let msg=`PESANAN AMIR STORE
-Invoice: ${data.invoice}
-Nama: ${buyer}
-WhatsApp: ${phone}
-User ID: ${user}
-Server ID: ${server}
-Nickname: ${nick}
-
-${lineNames.join("\n")}
-
-${data.voucherCode?"Voucher: "+data.voucherCode+"\nDiskon voucher: "+money(data.voucherDiscount)+"\n":""}Total: ${money(finalTotal)}
-Pembayaran: ${method}
-
-Mohon konfirmasi pesanan saya.`;
-
-  cart=[];discount=0;appliedVoucherCode="";
-  el("voucher").value="";
-  el("voucherMessage").textContent="Masukkan kode voucher dari admin.";
-  persist();renderCart();
-  el("trackInvoice").value=data.invoice;
-  show("history");
-
-  window.open("https://wa.me/"+(settings.wa||DEFAULT_WA)+"?text="+encodeURIComponent(msg),"_blank");
-  alert("Pesanan berhasil dibuat. Nomor invoice: "+data.invoice);
-  await loadCloud(false);
-
- }catch(e){
-  alert("Pesanan belum berhasil masuk ke server global.\n"+e.message+"\nJangan melakukan pembayaran sebelum pesanan berhasil.");
- }finally{
-  button.disabled=false;
-  button.textContent="BUAT PESANAN";
- }
+for(const item of selected){
+const p=products.find(x=>String(x.id)===String(item.id));
+if(!p||Number(p.stock)<item.qty)return alert("Stok "+item.name+" tidak mencukupi. Muat ulang produk terlebih dahulu.");
 }
-
-/* LACAK PESANAN */
-async function trackOrder(){
- let invoice=el("trackInvoice").value.trim();
- if(!invoice)return alert("Masukkan nomor invoice.");
- el("trackingResult").innerHTML="<p class='muted'>Memeriksa pesanan...</p>";
- try{
-  let d=await api("/api/orders?invoice="+encodeURIComponent(invoice));
-  let o=d.order;
-  el("trackingResult").innerHTML=`
-  <div class="notice">
-   <b>${escapeHTML(o.invoice)}</b>
-   <p>Status: <b>${escapeHTML(o.status)}</b></p>
-   <p>Total: ${money(o.total)}</p>
-   <p>Metode: ${escapeHTML(o.method)}</p>
-   ${o.voucherCode?`<p>Voucher: ${escapeHTML(o.voucherCode)}</p>`:""}
-   <p class="muted">${escapeHTML(o.date)}</p>
-  </div>`;
- }catch(e){
-  el("trackingResult").innerHTML="<p class='muted'>"+escapeHTML(e.message)+"</p>";
- }
+const lines=selected.map(x=>`${x.name} x${x.qty} = ${money(x.lineTotal)}`);
+const invoice="AMR-"+Date.now().toString(36).toUpperCase();
+const method=el("payment").value;
+const data={
+invoice,date:new Date().toISOString(),buyer,phone,user,server,nick,
+items:selected.map(x=>({id:x.id,qty:x.qty})),
+voucherCode:discount>0?voucherConfig.code:"",method
+};
+try{
+const response=await fetch(WORKER_URL+"/api/orders",{
+method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)
+});
+const result=await response.json();
+if(!response.ok||!result.success)throw Error(result.error||"Gagal menyimpan pesanan global.");
+const saved=result.order||data;
+orders.unshift({...saved,status:saved.status||"Menunggu konfirmasi pembayaran"});
+save("amir_orders",orders);
+const finalTotal=Number(saved.total??Math.max(0,subtotal()-discount));
+const wa=(settings.wa||DEFAULT_WA).replace(/\D/g,"");
+const msg=`PESANAN AMIR STORE\nInvoice: ${invoice}\nNama: ${buyer}\nWhatsApp: ${phone}\nUser ID: ${user}\nServer ID: ${server}\nNickname: ${nick}\n\n${lines.join("\n")}\n\nTotal: ${money(finalTotal)}\nPembayaran: ${method}\n\nMohon konfirmasi pesanan saya.`;
+window.open("https://wa.me/"+wa+"?text="+encodeURIComponent(msg),"_blank");
+if(discount>0){
+voucherUsed=true;
+localStorage.setItem("amir_voucher_used","yes");
 }
-
-/* ULASAN */
+cart=[];discount=0;el("voucher").value="";
+persist();renderCart();
+await loadCloud(false);
+show("history");
+alert("Pesanan berhasil disimpan. Stok akan mengikuti data server.");
+}catch(e){
+alert("Pesanan belum tersimpan: "+e.message+". Keranjang tidak dihapus.");
+}
+}
 async function addReview(){
- let name=el("reviewName").value.trim();
- let text=el("reviewText").value.trim();
- let rating=+el("reviewRating").value;
- if(!name||!text)return alert("Isi nama dan ulasan.");
- try{
-  await api("/api/reviews",{
-   method:"POST",headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({name,text,rating})
-  });
-  el("reviewName").value="";
-  el("reviewText").value="";
-  await loadCloud(false);
-  alert("Ulasan berhasil dikirim ke server global.");
- }catch(e){alert("Ulasan gagal dikirim: "+e.message);}
+const name=el("reviewName").value.trim();
+const text=el("reviewText").value.trim();
+const rating=Number(el("reviewRating").value);
+if(!name||!text)return alert("Isi nama dan ulasan.");
+const review={id:Date.now(),name,text,rating,date:new Date().toLocaleDateString("id-ID")};
+try{
+const r=await fetch(WORKER_URL+"/api/reviews",{
+method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(review)
+});
+const d=await r.json();
+if(!r.ok||d.success===false)throw Error(d.error||"Gagal mengirim ulasan.");
+if(Array.isArray(d.reviews))reviews=d.reviews;
+else reviews.unshift(d.review||review);
+persist();
+el("reviewName").value="";el("reviewText").value="";
+renderReviews();
+alert("Ulasan berhasil dikirim.");
+}catch(e){
+alert("Ulasan gagal dikirim ke server: "+e.message);
 }
-
+}
 function renderReviews(){
- el("reviewList").innerHTML=reviews.map(r=>`
- <div class="item">
-  <b>${escapeHTML(r.name)}</b>
-  <div class="stars">${"★".repeat(Number(r.rating)||5)}${"☆".repeat(5-(Number(r.rating)||5))}</div>
-  <p>${escapeHTML(r.text)}</p>
-  <span class="muted">${escapeHTML(r.date||"")}</span>
- </div>`).join("")||"<p class='muted'>Belum ada ulasan.</p>";
+el("reviewList").innerHTML=reviews.map(r=>`
+<div class="item">
+<b>${escapeHTML(r.name)}</b>
+<div class="stars">${"★".repeat(Math.max(0,Math.min(5,Number(r.rating)||0)))}${"☆".repeat(5-Math.max(0,Math.min(5,Number(r.rating)||0)))}</div>
+<p>${escapeHTML(r.text)}</p>
+<span class="muted">${escapeHTML(r.date)}</span>
+</div>`).join("")||"<p class='muted'>Belum ada ulasan.</p>";
 }
-
-/* RIWAYAT INVOICE */
-function renderHistory(){
- el("historyList").innerHTML=orders.map(o=>`
- <div class="item">
-  <b>${escapeHTML(o.invoice)}</b>
-  <p class="muted">${escapeHTML(o.date)}</p>
-  <p>${escapeHTML(o.buyer)} • ${money(o.total)}</p>
-  ${o.voucherCode?`<p class="muted">Voucher: ${escapeHTML(o.voucherCode)}</p>`:""}
-  <button class="small btn2" onclick="el('trackInvoice').value='${escapeHTML(o.invoice)}';show('tracking');trackOrder()">LACAK PESANAN</button>
- </div>`).join("")||"<p class='muted'>Belum ada invoice pada perangkat ini.</p>";
+async function renderHistory(){
+const rows=orders.slice();
+for(const o of rows){
+try{
+const r=await fetch(WORKER_URL+"/api/orders?invoice="+encodeURIComponent(o.invoice));
+if(r.ok){
+const d=await r.json();
+if(d.order)o.status=d.order.status;
 }
-
+}catch(e){}
+}
+save("amir_orders",orders);
+el("historyList").innerHTML=rows.map(o=>`
+<div class="item">
+<b>${escapeHTML(o.invoice)}</b>
+<p class="muted">${escapeHTML(o.date||"")}</p>
+<p>${escapeHTML(o.buyer||"Pelanggan")} • ${money(o.total)}</p>
+<p>Status: <b>${escapeHTML(o.status||"Menunggu konfirmasi pembayaran")}</b></p>
+<button class="small btn2" onclick="printInvoice('${escapeHTML(o.invoice)}')">CETAK INVOICE</button>
+</div>`).join("")||"<p class='muted'>Belum ada invoice pada perangkat ini.</p>";
+}
+function printInvoice(id){
+const o=orders.find(x=>x.invoice===id);
+if(!o)return;
+const w=window.open("","_blank");
+if(!w)return alert("Izinkan pop-up untuk mencetak invoice.");
+const itemText=Array.isArray(o.items)?o.items.map(x=>`${escapeHTML(x.name||x.id)} x${escapeHTML(x.qty)}`).join("<br>"):"";
+w.document.write(`<html><head><title>Invoice ${escapeHTML(o.invoice)}</title></head><body>
+<h2>AMIR STORE</h2><h3>${escapeHTML(o.invoice)}</h3>
+<p>${escapeHTML(o.date||"")}</p><p>${escapeHTML(o.buyer||"")}</p>
+<p>User ID: ${escapeHTML(o.user||"")}</p><p>Server ID: ${escapeHTML(o.server||"")}</p>
+<p>Nickname: ${escapeHTML(o.nick||"")}</p><p>${itemText}</p>
+<h3>Total: ${money(o.total)}</h3><p>${escapeHTML(o.method||"")}</p>
+<p>Status: ${escapeHTML(o.status||"")}</p></body></html>`);
+w.document.close();w.print();
+}
 function contactAdmin(){
- window.open("https://wa.me/"+(settings.wa||DEFAULT_WA),"_blank");
+const wa=(settings.wa||DEFAULT_WA).replace(/\D/g,"");
+window.open("https://wa.me/"+wa,"_blank");
 }
-
-/* ADMIN */
-function openAdmin(){
- show(adminLogged?"adminPanel":"adminLogin");
+function openAdmin(){show(adminLogged?"adminPanel":"adminLogin");}
+async function loginAdmin(){
+const key=prompt("Masukkan ADMIN_KEY Cloudflare Worker. Jangan bagikan kunci ini.");
+if(!key)return;
+try{
+const r=await fetch(WORKER_URL+"/api/orders",{headers:{"X-Admin-Key":key}});
+const d=await r.json();
+if(!r.ok)throw Error(d.error||"Kunci admin tidak valid.");
+workerAdminKey=key;
+adminLogged=true;
+if(Array.isArray(d.orders)){orders=d.orders;save("amir_orders",orders);}
+show("adminPanel");
+renderGlobalOrders();
+alert("Login admin berhasil.");
+}catch(e){
+workerAdminKey="";
+adminLogged=false;
+alert("Login gagal: "+e.message);
 }
-
-function loginAdmin(){
- if(el("adminUser").value===ADMIN_USER&&el("adminPass").value===ADMIN_PASSWORD){
-  adminLogged=true;
-  el("adminPass").value="";
-  show("adminPanel");
-  showAdminTab("overview");
-  loadGlobalOrders(true);
- }else alert("Username atau password salah.");
 }
-
 function logoutAdmin(){
- adminLogged=false;
- adminKey="";
- globalOrdersCache=[];
- show("home");
+adminLogged=false;workerAdminKey="";show("home");
 }
-
-function getAdminKey(){
- if(adminKey)return true;
- let k=prompt("Masukkan ADMIN_KEY Cloudflare Worker. Jangan bagikan kunci ini.");
- if(!k)return false;
- adminKey=k.trim();
- return !!adminKey;
-}
-
-/* DATA GLOBAL - PERBAIKAN SINKRONISASI */
-async function loadCloud(showMsg=false){
- if(cloudBusy)return;
-
- // Jangan timpa perubahan lokal ketika admin sedang mengedit.
- // Admin dapat mengambil data terbaru secara manual melalui tombol AMBIL DATA GLOBAL.
- if(adminLogged&&!showMsg)return;
-
- cloudBusy=true;
- try{
-  const d=await api("/api/data");
-
-  if(Array.isArray(d.products))products=d.products;
-  if(d.settings&&typeof d.settings==="object")settings={...settings,...d.settings};
-  if(Array.isArray(d.reviews))reviews=d.reviews;
-  if(d.voucher&&typeof d.voucher==="object")voucherConfig=normalizeVoucher(d.voucher);
-
-  persist();
-  applyMusicSettings();
-  renderAll();
-
-  el("syncStatus").textContent="Data toko global berhasil dimuat.";
-  if(showMsg)alert("Data global berhasil dimuat.");
- }catch(e){
-  el("syncStatus").textContent="Gagal memuat data global: "+e.message;
-  if(showMsg)alert("Gagal memuat data global: "+e.message);
- }finally{
-  cloudBusy=false;
- }
-}
-
-async function saveCloud(){
- if(!adminLogged)return alert("Login admin terlebih dahulu.");
- if(!getAdminKey())return;
- if(cloudBusy)return alert("Sinkronisasi sedang berlangsung. Coba lagi sebentar.");
-
- cloudBusy=true;
- const button=document.querySelector('#adminSettings button[onclick="saveCloud()"]');
-
- try{
-  if(button){
-   button.disabled=true;
-   button.textContent="MENYIMPAN...";
-  }
-
-  // Simpan salinan data yang sedang dikelola admin.
-  const payload={
-   products:JSON.parse(JSON.stringify(products)),
-   settings:JSON.parse(JSON.stringify(settings)),
-   reviews:JSON.parse(JSON.stringify(reviews)),
-   voucher:JSON.parse(JSON.stringify(voucherConfig))
-  };
-
-  await api("/api/data",{
-   method:"PUT",
-   headers:authHeaders(),
-   body:JSON.stringify(payload)
-  });
-
-  // Baca ulang data dari server untuk memastikan stok tersimpan.
-  const saved=await api("/api/data");
-
-  if(!Array.isArray(saved.products)){
-   throw Error("Server tidak mengembalikan data produk.");
-  }
-
-  const expected=payload.products
-   .map(p=>({id:String(p.id),stock:Number(p.stock)}))
-   .sort((a,b)=>a.id.localeCompare(b.id));
-
-  const actual=saved.products
-   .map(p=>({id:String(p.id),stock:Number(p.stock)}))
-   .sort((a,b)=>a.id.localeCompare(b.id));
-
-  if(JSON.stringify(expected)!==JSON.stringify(actual)){
-   throw Error("Stok di server berbeda dengan stok yang kamu simpan. Periksa kembali data global.");
-  }
-
-  el("syncStatus").textContent="Berhasil! Data dan stok sudah diperiksa di server global.";
-  alert("Berhasil! Data AMIR STORE dan stok sudah tersimpan di server global.");
-
- }catch(e){
-  if(String(e.message).includes("401"))adminKey="";
-  el("syncStatus").textContent="Gagal menyimpan: "+e.message;
-  alert("Gagal menyimpan data global:\n"+e.message);
- }finally{
-  cloudBusy=false;
-  if(button){
-   button.disabled=false;
-   button.textContent="SIMPAN PERUBAHAN GLOBAL";
-  }
- }
-}
-
-async function loadGlobalOrders(silent=false){
- if(!adminLogged)return;
- if(!getAdminKey())return;
- if(ordersBusy)return;
-
- ordersBusy=true;
- if(!silent)el("globalOrders").innerHTML="<p class='muted'>Memuat pesanan global...</p>";
-
- try{
-  const d=await api("/api/orders",{headers:authHeaders()});
-  globalOrdersCache=Array.isArray(d.orders)?d.orders:[];
-  renderGlobalOrders(globalOrdersCache);
-  renderSalesStats();
-  el("syncStatus").textContent="Pesanan global diperbarui: "+globalOrdersCache.length+" pesanan.";
- }catch(e){
-  if(e.message.includes("401"))adminKey="";
-  if(!silent)el("globalOrders").innerHTML="<p class='muted'>Gagal memuat pesanan: "+escapeHTML(e.message)+"</p>";
- }finally{
-  ordersBusy=false;
- }
-}
-
-function renderSalesStats(){
- let completed=globalOrdersCache.filter(o=>String(o.status||"").toLowerCase()==="selesai");
- let revenue=completed.reduce((sum,o)=>sum+Number(o.total||0),0);
- el("statGlobalOrders").textContent=globalOrdersCache.length;
- el("statCompleted").textContent=completed.length;
- el("statRevenue").textContent=money(revenue);
-}
-
-function renderGlobalOrders(list){
- const statuses=["Menunggu konfirmasi pembayaran","Pembayaran dikonfirmasi","Sedang diproses","Selesai","Dibatalkan"];
- if(!list.length){
-  el("globalOrders").innerHTML="<p class='muted'>Belum ada pesanan global yang tersimpan di Worker.</p>";
-  return;
- }
-
- el("globalOrders").innerHTML=list.map((o,i)=>{
-  let items=(o.items||[]).map(item=>{
-   if(typeof item==="string")return escapeHTML(item);
-   let p=products.find(x=>String(x.id)===String(item.id));
-   let name=item.name||(p?p.name:"Produk");
-   return escapeHTML(name)+" x"+Number(item.qty||1);
-  }).join("<br>");
-
-  let phoneDigits=String(o.phone||"").replace(/\D/g,"");
-
-  return `
-  <div class="item">
-   <b>🧾 ${escapeHTML(o.invoice)}</b>
-   <p class="muted">${escapeHTML(o.date||"")}</p>
-   <div class="notice">
-    <b>👤 DATA PEMBELI</b>
-    <p>Nama: <b>${escapeHTML(o.buyer||"-")}</b></p>
-    <p>WhatsApp: ${escapeHTML(o.phone||"-")}</p>
-    <p>User ID: ${escapeHTML(o.user||"-")}</p>
-    <p>Server ID: ${escapeHTML(o.server||"-")}</p>
-    <p>Nickname: ${escapeHTML(o.nick||"-")}</p>
-    ${phoneDigits?`<button class="small btn2" onclick="window.open('https://wa.me/${phoneDigits}','_blank')">HUBUNGI PEMBELI</button>`:""}
-   </div>
-   <p><b>Produk:</b><br>${items||"-"}</p>
-   <p>Subtotal: ${money(o.subtotal)}</p>
-   ${o.voucherCode?`<p>Voucher: ${escapeHTML(o.voucherCode)} • Diskon: ${money(o.voucherDiscount)}</p>`:""}
-   <p>Total: <b>${money(o.total)}</b></p>
-   <p>Metode: ${escapeHTML(o.method||"-")}</p>
-   <p>Status saat ini: <b>${escapeHTML(o.status||"Belum ada status")}</b></p>
-   <label>Status pesanan</label>
-   <select id="status_${i}">
-    ${statuses.map(s=>`<option ${s===o.status?"selected":""}>${s}</option>`).join("")}
-   </select>
-   <button class="small btn2" onclick="updateOrderStatus(${i})">SIMPAN STATUS</button>
-  </div>`;
- }).join("");
-}
-
-async function updateOrderStatus(index){
- if(!adminLogged)return alert("Login admin terlebih dahulu.");
- if(!getAdminKey())return;
-
- const order=globalOrdersCache[index];
- const select=el("status_"+index);
- if(!order||!select)return alert("Pesanan tidak ditemukan.");
-
- try{
-  const result=await api("/api/orders",{
-   method:"PUT",headers:authHeaders(),
-   body:JSON.stringify({invoice:order.invoice,status:select.value})
-  });
-  alert(result.message||"Status pesanan berhasil diperbarui.");
-  await loadGlobalOrders(true);
- }catch(e){
-  if(e.message.includes("401"))adminKey="";
-  alert("Gagal mengubah status pesanan: "+e.message);
- }
-}
-
-/* VOUCHER ADMIN */
-function renderVoucherProducts(){
- let selected=(voucherConfig.productIds||[]).map(String);
- el("voucherProductList").innerHTML=products.map(p=>`
- <label class="checkline">
-  <input type="checkbox" class="voucherProduct" value="${escapeHTML(p.id)}" ${selected.includes(String(p.id))?"checked":""}>
-  <span>${escapeHTML(p.name)} <small class="muted">(${escapeHTML(p.category)})</small></span>
- </label>`).join("")||"<p class='muted'>Belum ada produk.</p>";
-}
-
 function renderAdmin(){
- if(!adminLogged)return;
-
- el("statProducts").textContent=products.length;
- el("statReviews").textContent=reviews.length;
- el("statOrders").textContent=orders.length;
- renderSalesStats();
-
- el("adminProducts").innerHTML=products.map(p=>`
- <div class="item">
-  <b>${escapeHTML(p.name)}</b>
-  <p class="muted">${escapeHTML(p.category)} • ${money(p.price)} • Diskon ${p.discountPercent||0}% • Stok ${p.stock} ${p.bestSeller?" • BEST SELLER":""}</p>
-  <button class="small btn2" onclick="editProduct(${JSON.stringify(p.id)})">EDIT</button>
-  <button class="small danger" onclick="deleteProduct(${JSON.stringify(p.id)})">HAPUS</button>
- </div>`).join("");
-
- el("adminReviews").innerHTML=reviews.map(r=>`
- <div class="item">
-  <b>${escapeHTML(r.name)}</b><p>${escapeHTML(r.text)}</p>
-  <button class="small danger" onclick="deleteReview('${escapeHTML(r.id)}')">HAPUS ULASAN</button>
- </div>`).join("")||"<p class='muted'>Belum ada ulasan.</p>";
-
- el("settingAnnouncement").value=settings.announcement||"";
- el("settingWA").value=settings.wa||DEFAULT_WA;
- el("settingDana").value=settings.dana||"";
- el("settingStatus").value=settings.status||"Buka";
-
- el("bannerSettingTitle").value=settings.bannerTitle||"AMIR STORE";
- el("bannerSettingSubtitle").value=settings.bannerSubtitle||"Top Up MLBB & Gift";
- el("bannerSettingImages").value=(settings.bannerSlides||["banner-amir-store.png"]).join("\n");
-
- el("musicSettingTitle").value=settings.musicTitle||"Musik AMIR STORE";
- el("musicSettingUrl").value=settings.musicUrl||"nevada.mp3";
- el("musicSettingEnabled").value=String(settings.musicEnabled!==false);
-
- voucherConfig=normalizeVoucher(voucherConfig);
- el("voucherCode").value=voucherConfig.code;
- el("voucherType").value=voucherConfig.type;
- el("voucherValue").value=voucherConfig.value||"";
- el("voucherStartDate").value=voucherConfig.startDate;
- el("voucherEndDate").value=voucherConfig.endDate;
- el("voucherMinPurchase").value=voucherConfig.minPurchase;
- el("voucherMaxUses").value=voucherConfig.maxUses;
- el("voucherActive").value=String(voucherConfig.active);
- el("voucherUsage").textContent="Voucher digunakan: "+voucherConfig.usedCount+" kali.";
- renderVoucherProducts();
+if(!adminLogged)return;
+el("statProducts").textContent=products.length;
+el("statReviews").textContent=reviews.length;
+el("statOrders").textContent=orders.length;
+el("adminProducts").innerHTML=products.map(p=>`
+<div class="item"><b>${escapeHTML(p.name)}</b>
+<p class="muted">${escapeHTML(p.category)} • ${money(p.price)} • Diskon ${Number(p.discountPercent)||0}% • Stok ${Number(p.stock)||0}</p>
+<button class="small btn2" onclick="editProduct('${String(p.id)}')">EDIT</button>
+<button class="small danger" onclick="deleteProduct('${String(p.id)}')">HAPUS</button></div>`).join("");
+el("adminReviews").innerHTML=reviews.map(r=>`
+<div class="item"><b>${escapeHTML(r.name)}</b> • ${"★".repeat(Number(r.rating)||0)}
+<p>${escapeHTML(r.text)}</p>
+<button class="small danger" onclick="deleteReview('${String(r.id)}')">HAPUS ULASAN</button></div>`).join("")||"<p class='muted'>Belum ada ulasan.</p>";
+el("settingAnnouncement").value=settings.announcement||"";
+el("settingWA").value=settings.wa||DEFAULT_WA;
+el("settingDana").value=settings.dana||"";
+el("settingStatus").value=settings.status||"Buka";
+el("voucherCode").value=voucherConfig.code||"";
+el("voucherPercent").value=voucherConfig.percent||0;
 }
-
-/* KELOLA PRODUK */
 function addProduct(){
- let name=el("newName").value.trim();
- let price=+el("newPrice").value;
- let stock=+el("newStock").value;
- let discountPercent=+el("newDiscount").value;
-
- if(!name||price<=0||stock<0||discountPercent<0||discountPercent>90)return alert("Periksa data produk.");
-
- products.push({
-  id:Date.now(),name,category:el("newCategory").value,price,stock,discountPercent,
-  bestSeller:el("newBestSeller").checked
- });
-
- persist();renderProducts();renderAdmin();
- el("newName").value="";
- el("newPrice").value="";
- el("newBestSeller").checked=false;
+const name=el("newName").value.trim();
+const price=Number(el("newPrice").value);
+const stock=Number(el("newStock").value);
+const discountPercent=Number(el("newDiscount").value);
+if(!name||!Number.isFinite(price)||price<=0||!Number.isFinite(stock)||stock<0||!Number.isFinite(discountPercent)||discountPercent<0||discountPercent>90)return alert("Periksa data produk.");
+products.push({id:Date.now(),name,category:el("newCategory").value,price,stock,discountPercent});
+persist();renderProducts();renderAdmin();
+el("newName").value="";el("newPrice").value="";
 }
-
 function editProduct(id){
- let p=products.find(x=>String(x.id)===String(id));if(!p)return;
- let name=prompt("Nama produk:",p.name);if(name===null)return;
- let price=prompt("Harga:",p.price);if(price===null)return;
- let stock=prompt("Stok:",p.stock);if(stock===null)return;
- let disc=prompt("Diskon persen (0-90):",p.discountPercent||0);if(disc===null)return;
- let best=confirm("Jadikan produk ini BEST SELLER?\nOK = Ya, Batal = Tidak.");
-
- if(!name.trim()||+price<=0||+stock<0||+disc<0||+disc>90)return alert("Data tidak valid.");
-
- Object.assign(p,{name:name.trim(),price:+price,stock:+stock,discountPercent:+disc,bestSeller:best});
- persist();renderProducts();renderAdmin();
+const p=products.find(x=>String(x.id)===String(id));
+if(!p)return;
+const name=prompt("Nama produk:",p.name);if(name===null)return;
+const price=prompt("Harga:",p.price);if(price===null)return;
+const stock=prompt("Stok:",p.stock);if(stock===null)return;
+const disc=prompt("Diskon persen (0-90):",p.discountPercent||0);if(disc===null)return;
+if(!name.trim()||!Number.isFinite(+price)||+price<=0||!Number.isFinite(+stock)||+stock<0||!Number.isFinite(+disc)||+disc<0||+disc>90)return alert("Data tidak valid.");
+Object.assign(p,{name:name.trim(),price:+price,stock:+stock,discountPercent:+disc});
+persist();renderProducts();renderAdmin();
 }
-
 function deleteProduct(id){
- if(!confirm("Hapus produk ini?"))return;
- products=products.filter(p=>String(p.id)!==String(id));
- cart=cart.filter(c=>String(c.id)!==String(id));
- favorites=favorites.filter(x=>String(x)!==String(id));
- persist();renderProducts();renderCart();renderAdmin();
+if(!confirm("Hapus produk ini?"))return;
+products=products.filter(p=>String(p.id)!==String(id));
+cart=cart.filter(c=>String(c.id)!==String(id));
+persist();renderProducts();renderCart();renderAdmin();
 }
-
 function deleteReview(id){
- if(!confirm("Hapus ulasan ini?"))return;
- reviews=reviews.filter(r=>String(r.id)!==String(id));
- persist();renderReviews();renderAdmin();
+if(!confirm("Hapus ulasan ini?"))return;
+reviews=reviews.filter(r=>String(r.id)!==String(id));
+persist();renderReviews();renderAdmin();
 }
-
-/* SIMPAN VOUCHER */
 function saveVoucher(){
- let code=el("voucherCode").value.trim().toUpperCase();
- let type=el("voucherType").value;
- let value=Number(el("voucherValue").value);
- let startDate=el("voucherStartDate").value;
- let endDate=el("voucherEndDate").value;
- let minPurchase=Number(el("voucherMinPurchase").value||0);
- let maxUses=Number(el("voucherMaxUses").value||0);
- let active=el("voucherActive").value==="true";
- let productIds=[...document.querySelectorAll(".voucherProduct:checked")].map(x=>Number(x.value));
-
- if(!code)return alert("Kode voucher harus diisi.");
- if(!Number.isFinite(value)||value<=0)return alert("Nilai diskon harus lebih dari 0.");
- if(type==="percent"&&value>90)return alert("Diskon persen maksimal 90%.");
- if(startDate&&endDate&&endDate<startDate)return alert("Tanggal berakhir tidak boleh sebelum tanggal mulai.");
- if(minPurchase<0||maxUses<0)return alert("Minimal pembelian dan batas penggunaan tidak boleh negatif.");
-
- voucherConfig={code,type,value,active,startDate,endDate,productIds,minPurchase,maxUses,usedCount:Number(voucherConfig.usedCount||0)};
- persist();renderCart();renderAdmin();
- alert("Voucher disimpan. Tekan SIMPAN PERUBAHAN GLOBAL agar berlaku di semua perangkat.");
+const code=el("voucherCode").value.trim().toUpperCase();
+const percent=Number(el("voucherPercent").value);
+if(!code||!Number.isFinite(percent)||percent<1||percent>90)return alert("Isi kode dan diskon 1–90%.");
+voucherConfig={code,percent};persist();
+alert("Voucher disimpan lokal. Tekan SIMPAN PERUBAHAN GLOBAL agar berlaku di perangkat lain.");
+renderAdmin();
 }
-
-/* PENGATURAN TOKO */
 function saveSettings(){
- settings={
-  ...settings,
-  announcement:el("settingAnnouncement").value,
-  wa:el("settingWA").value.replace(/\D/g,""),
-  dana:el("settingDana").value.trim(),
-  status:el("settingStatus").value
- };
-
- if(!settings.wa||!settings.dana)return alert("Nomor tidak boleh kosong.");
-
- persist();updateStore();
- alert("Pengaturan lokal disimpan. Tekan SIMPAN PERUBAHAN GLOBAL.");
+const next={
+announcement:el("settingAnnouncement").value.trim(),
+wa:el("settingWA").value.replace(/\D/g,""),
+dana:el("settingDana").value.trim(),
+status:el("settingStatus").value
+};
+if(!next.wa||!next.dana)return alert("Nomor WhatsApp dan DANA tidak boleh kosong.");
+settings=next;persist();updateStore();renderProducts();
+alert("Pengaturan lokal disimpan. Tekan SIMPAN PERUBAHAN GLOBAL agar berlaku di perangkat lain.");
 }
-
-function saveBannerSettings(){
- let slides=el("bannerSettingImages").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
- if(!slides.length)return alert("Masukkan minimal satu alamat gambar banner.");
-
- settings.bannerTitle=el("bannerSettingTitle").value.trim()||"AMIR STORE";
- settings.bannerSubtitle=el("bannerSettingSubtitle").value.trim()||"Top Up MLBB & Gift";
- settings.bannerSlides=slides;
-
- bannerIndex=0;persist();renderBanner();
- alert("Pengaturan banner disimpan. Tekan SIMPAN PERUBAHAN GLOBAL agar tampil di perangkat pelanggan.");
-}
-
-function saveMusicSettings(){
- const title=el("musicSettingTitle").value.trim();
- const url=el("musicSettingUrl").value.trim();
- const enabled=el("musicSettingEnabled").value==="true";
-
- if(!title)return alert("Judul musik harus diisi.");
- if(enabled&&!url)return alert("Alamat file musik harus diisi.");
-
- if(url&&!/^https?:\/\//i.test(url)&&! /^[a-zA-Z0-9._/-]+$/.test(url)){
-  return alert("Alamat musik tidak valid. Gunakan nama file atau alamat URL.");
- }
-
- settings={
-  ...settings,
-  musicTitle:title,
-  musicUrl:url||"nevada.mp3",
-  musicEnabled:enabled
- };
-
- persist();
- applyMusicSettings();
- alert("Pengaturan musik disimpan di perangkat ini. Tekan SIMPAN PERUBAHAN GLOBAL agar berlaku untuk semua pengunjung.");
-}
-
 function updateStore(){
- el("announcement").textContent=settings.announcement||"";
- el("danaNumber").textContent=settings.dana||"";
- el("storeStatus").textContent="TOKO "+(settings.status||"Buka").toUpperCase();
- el("storeStatus").style.background=settings.status==="Tutup"?"#ffdede":"#d8f5df";
+el("announcement").textContent=settings.announcement||"";
+el("danaNumber").textContent=settings.dana||"";
+el("storeStatus").textContent="TOKO "+String(settings.status||"Buka").toUpperCase();
 }
-
-/* BANNER */
-function renderBanner(){
- let slides=Array.isArray(settings.bannerSlides)&&settings.bannerSlides.length?settings.bannerSlides:["banner-amir-store.png"];
- if(bannerIndex>=slides.length)bannerIndex=0;
-
- el("bannerImage").src=slides[bannerIndex];
- el("bannerImage").onerror=()=>{
-  el("bannerImage").alt="Banner tidak ditemukan. Periksa nama file gambar di GitHub.";
- };
-
- el("bannerTitle").textContent=settings.bannerTitle||"AMIR STORE";
- el("bannerSubtitle").textContent=settings.bannerSubtitle||"Top Up MLBB & Gift";
- el("bannerCounter").textContent=(bannerIndex+1)+"/"+slides.length;
-
- el("bannerDots").innerHTML=slides.map((s,i)=>`
-  <button class="banner-dot ${i===bannerIndex?"active":""}" onclick="setBanner(${i})"></button>
- `).join("");
+async function loadCloud(showMsg=false){
+try{
+const r=await fetch(WORKER_URL+"/api/data");
+if(!r.ok)throw Error("HTTP "+r.status);
+const d=await r.json();
+if(Array.isArray(d.products))products=d.products;
+if(Array.isArray(d.reviews))reviews=d.reviews;
+if(d.settings&&typeof d.settings==="object")settings={...settings,...d.settings};
+if(d.voucher&&typeof d.voucher==="object")voucherConfig=d.voucher;
+persist();renderAll();
+if(adminLogged)renderAdmin();
+el("syncStatus").textContent="Data global berhasil dimuat.";
+if(showMsg)alert("Data global berhasil dimuat.");
+}catch(e){
+el("syncStatus").textContent="Belum dapat mengambil data global: "+e.message;
+if(showMsg)alert("Gagal mengambil data global. Periksa Worker dan file store-data.json.");
 }
-
-function setBanner(i){bannerIndex=i;renderBanner();}
-
-function changeBanner(d){
- let slides=settings.bannerSlides||["banner-amir-store.png"];
- bannerIndex=(bannerIndex+d+slides.length)%slides.length;
- renderBanner();
 }
-
-function startBannerTimer(){
- if(bannerTimer)clearInterval(bannerTimer);
- bannerTimer=setInterval(()=>{
-  let slides=settings.bannerSlides||["banner-amir-store.png"];
-  if(slides.length>1)changeBanner(1);
- },5000);
+async function saveCloud(){
+if(!adminLogged||!workerAdminKey)return alert("Login admin terlebih dahulu.");
+try{
+const r=await fetch(WORKER_URL+"/api/data",{
+method:"PUT",
+headers:{"Content-Type":"application/json","X-Admin-Key":workerAdminKey},
+body:JSON.stringify({products,reviews,settings,voucher:voucherConfig})
+});
+const d=await r.json();
+if(!r.ok)throw Error(d.error||d.message||"HTTP "+r.status);
+el("syncStatus").textContent="Berhasil disimpan ke GitHub melalui Cloudflare Worker.";
+await loadCloud(false);
+alert("Data global berhasil disimpan dan dimuat ulang.");
+}catch(e){alert("Gagal menyimpan data global: "+e.message);}
 }
-
-function renderAll(){
- renderProducts();
- renderCart();
- renderReviews();
- renderHistory();
- updateStore();
- renderBanner();
+async function loadOrdersGlobal(showMsg=true){
+if(!adminLogged||!workerAdminKey)return alert("Login admin terlebih dahulu.");
+try{
+const r=await fetch(WORKER_URL+"/api/orders",{headers:{"X-Admin-Key":workerAdminKey}});
+const d=await r.json();
+if(!r.ok)throw Error(d.error||"HTTP "+r.status);
+orders=Array.isArray(d.orders)?d.orders:[];
+save("amir_orders",orders);
+renderGlobalOrders();renderHistory();renderAdmin();
+if(showMsg)alert("Pesanan global berhasil dimuat: "+orders.length+" pesanan.");
+}catch(e){
+if(showMsg)alert("Gagal memuat pesanan global: "+e.message);
 }
-
-/* BACKUP DAN LAPORAN */
+}
+function renderGlobalOrders(){
+const box=el("globalOrders");
+if(!box)return;
+if(!orders.length){box.innerHTML="<p class='muted'>Belum ada pesanan global.</p>";return;}
+const allowed=["Menunggu konfirmasi pembayaran","Pembayaran dikonfirmasi","Sedang diproses","Selesai","Dibatalkan"];
+box.innerHTML=orders.map(o=>`
+<div class="item"><b>${escapeHTML(o.invoice)}</b>
+<p>${escapeHTML(o.buyer||"Pelanggan")} • ${money(o.total)}</p>
+<p class="muted">${escapeHTML(o.date||"")}</p>
+<label>Status pesanan</label>
+<select id="status-${escapeHTML(o.invoice)}">
+${allowed.map(x=>`<option ${x===(o.status||allowed[0])?"selected":""}>${x}</option>`).join("")}
+</select>
+<button class="small btn2" onclick="updateGlobalOrderStatus('${escapeHTML(o.invoice)}')">SIMPAN STATUS</button>
+</div>`).join("");
+}
+async function updateGlobalOrderStatus(invoice){
+if(!adminLogged||!workerAdminKey)return alert("Login admin terlebih dahulu.");
+const statusEl=el("status-"+invoice);
+if(!statusEl)return;
+try{
+const r=await fetch(WORKER_URL+"/api/orders",{
+method:"PUT",
+headers:{"Content-Type":"application/json","X-Admin-Key":workerAdminKey},
+body:JSON.stringify({invoice,status:statusEl.value})
+});
+const d=await r.json();
+if(!r.ok||!d.success)throw Error(d.error||"Gagal menyimpan status.");
+const i=orders.findIndex(x=>x.invoice===invoice);
+if(i>=0)orders[i]=d.order;
+save("amir_orders",orders);renderGlobalOrders();renderHistory();
+alert("Status invoice berhasil diperbarui secara global.");
+}catch(e){alert("Status gagal disimpan: "+e.message);}
+}
 function backupData(){
- download("amir-store-backup.json",JSON.stringify({products,reviews,orders,settings,cart,voucherConfig,favorites},null,2),"application/json");
+download("amir-store-backup.json",JSON.stringify({products,reviews,orders,settings,cart,voucherConfig},null,2),"application/json");
 }
-
 function restoreData(){
- let file=el("restoreFile").files[0];
- if(!file)return alert("Pilih file backup JSON.");
-
- let reader=new FileReader();
- reader.onload=()=>{
-  try{
-   let d=JSON.parse(reader.result);
-   if(!Array.isArray(d.products)||!Array.isArray(d.reviews))throw Error();
-   if(!confirm("Pulihkan backup dan ganti data lokal?"))return;
-
-   products=d.products;
-   reviews=d.reviews;
-   orders=d.orders||[];
-   settings=d.settings||settings;
-   cart=d.cart||[];
-   favorites=d.favorites||[];
-   voucherConfig=normalizeVoucher(d.voucherConfig||voucherConfig);
-
-   persist();applyMusicSettings();renderAll();renderAdmin();
-   alert("Backup berhasil dipulihkan.");
-  }catch(e){alert("File backup tidak valid.");}
- };
- reader.readAsText(file);
+const file=el("restoreFile").files[0];
+if(!file)return alert("Pilih file backup JSON.");
+const reader=new FileReader();
+reader.onload=()=>{
+try{
+const d=JSON.parse(reader.result);
+if(!Array.isArray(d.products)||!Array.isArray(d.reviews))throw Error();
+if(!confirm("Pulihkan backup dan ganti data lokal?"))return;
+products=d.products;reviews=d.reviews;orders=d.orders||[];
+settings=d.settings||settings;cart=d.cart||[];
+voucherConfig=d.voucherConfig||voucherConfig;
+persist();renderAll();renderAdmin();
+alert("Backup berhasil dipulihkan.");
+}catch(e){alert("File backup tidak valid.");}
+};
+reader.readAsText(file);
 }
-
 function exportCSV(){
- let rows=[["Invoice","Tanggal","Nama","Total","Pembayaran"]];
- orders.forEach(o=>rows.push([o.invoice,o.date,o.buyer,o.total,o.method]));
-
- globalOrdersCache.forEach(o=>{
-  if(!orders.some(x=>x.invoice===o.invoice))rows.push([o.invoice,o.date,o.buyer,o.total,o.method]);
- });
-
- download("amir-store-invoice.csv","\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n"),"text/csv");
+const rows=[["Invoice","Tanggal","Nama","Total","Pembayaran"]];
+orders.forEach(o=>rows.push([o.invoice,o.date,o.buyer,o.total,o.method]));
+download("amir-store-invoice.csv","\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n"),"text/csv");
 }
-
 function download(name,data,type){
- let blob=new Blob([data],{type});
- let url=URL.createObjectURL(blob);
- let a=document.createElement("a");
- a.href=url;
- a.download=name;
- a.click();
- setTimeout(()=>URL.revokeObjectURL(url),1000);
+const blob=new Blob([data],{type});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;a.download=name;
+document.body.appendChild(a);a.click();a.remove();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function clearLocalData(){
+if(!confirm("Hapus semua data toko lokal di browser ini?"))return;
+if(!confirm("Tindakan ini tidak dapat dibatalkan tanpa backup. Lanjutkan?"))return;
+["amir_products","amir_reviews","amir_orders","amir_settings","amir_cart","amir_voucher","amir_voucher_used"].forEach(k=>localStorage.removeItem(k));
+location.reload();
 }
 
-/* EVENT */
 el("search").addEventListener("input",renderProducts);
 el("filter").addEventListener("change",renderProducts);
 
-/* MULAI WEBSITE */
 renderAll();
-applyMusicSettings();
 show("home");
-paymentChanged();
-startBannerTimer();
 loadCloud(false);
 
-/* AUTO REFRESH */
-setInterval(()=>{loadCloud(false);},20000);
-setInterval(()=>{if(adminLogged&&adminKey)loadGlobalOrders(true);},15000);
+setInterval(()=>loadCloud(false),20000);
+setInterval(()=>{
+if(adminLogged&&workerAdminKey)loadOrdersGlobal(false);
+},15000);
 </script>
 </body>
 </html>
