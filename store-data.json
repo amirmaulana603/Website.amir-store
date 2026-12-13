@@ -69,16 +69,18 @@
       "category": "Gift Card",
       "name": "Starlight Basic",
       "price": 2000,
-      "stock": 33,
-      "discountPercent": 0
+      "stock": 32,
+      "discountPercent": 0,
+      "bestSeller": false
     },
     {
       "id": 10,
       "category": "Gift Card",
       "name": "Starlight Premium",
-      "price": 4000,
+      "price": 4001,
       "stock": 30,
-      "discountPercent": 0
+      "discountPercent": 0,
+      "bestSeller": false
     },
     {
       "id": 11,
@@ -183,6 +185,15 @@
       "price": 1500,
       "stock": 999,
       "discountPercent": 0
+    },
+    {
+      "id": 1797192312871,
+      "name": "Testing",
+      "category": "BBC",
+      "price": 999999999999,
+      "stock": 9999999999,
+      "discountPercent": 0,
+      "bestSeller": false
     }
   ],
   "settings": {
