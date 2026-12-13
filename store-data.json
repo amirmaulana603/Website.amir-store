@@ -264,7 +264,7 @@
       "voucherDiscount": 0,
       "total": 2000,
       "method": "QRIS",
-      "status": "Menunggu konfirmasi pembayaran"
+      "status": "Dibatalkan"
     }
   ]
 }
