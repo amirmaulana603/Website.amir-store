@@ -108,7 +108,7 @@
       "id": 14,
       "category": "Gift Skin",
       "name": "Special / Summer / Valentine",
-      "price": 2500,
+      "price": 3000,
       "stock": 2,
       "discountPercent": 0
     },
@@ -116,7 +116,7 @@
       "id": 15,
       "category": "Gift Skin",
       "name": "Epic / Create",
-      "price": 6000,
+      "price": 5000,
       "stock": 2,
       "discountPercent": 0
     },
@@ -124,7 +124,7 @@
       "id": 16,
       "category": "Gift Skin",
       "name": "Lightborn / PACE",
-      "price": 7000,
+      "price": 6000,
       "stock": 2,
       "discountPercent": 0
     },
