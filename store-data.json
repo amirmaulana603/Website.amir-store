@@ -194,7 +194,10 @@
     "bannerSubtitle": "Top Up MLBB & Gift",
     "bannerSlides": [
       "file_0000000068ec8211a5289c6687af8dc9.png"
-    ]
+    ],
+    "musicTitle": "Musik AMIR STORE",
+    "musicUrl": "https://youtu.be/ue8LChnwHQM?si=CC4rrgYf1VUNbwME",
+    "musicEnabled": true
   },
   "voucher": {
     "code": "AMIR1",
