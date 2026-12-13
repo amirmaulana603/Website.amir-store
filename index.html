@@ -70,8 +70,6 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 .music-card{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .music-info{flex:1;min-width:130px}
 .music-volume{width:120px;max-width:100%;margin:0}
-
-/* ADMIN DASHBOARD */
 .admin-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .admin-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:15px}
 .admin-tabs button{min-height:65px;background:#e8f7ec;color:#17683a;border:1px solid var(--border);font-size:12px;padding:9px 5px}
@@ -110,7 +108,6 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
  <span class="badge">EMERALD EDITION</span>
 </header>
 
-<!-- PEMUTAR MUSIK -->
 <div class="container">
  <div class="card music-card" id="musicPlayerCard">
   <div class="music-info">
@@ -251,7 +248,6 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
  </div>
 </section>
 
-<!-- ADMIN DENGAN MENU TAB -->
 <section id="adminPanel" class="hidden">
  <div class="card">
   <div class="admin-heading">
@@ -271,7 +267,6 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
   </div>
  </div>
 
- <!-- DASHBOARD -->
  <div class="admin-page active" id="adminOverview">
   <div class="card">
    <div class="admin-page-title"><h2>📊 Dashboard</h2></div>
@@ -297,7 +292,6 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
   </div>
  </div>
 
- <!-- PESANAN -->
  <div class="admin-page" id="adminOrders">
   <div class="card">
    <div class="admin-page-title"><h2>🧾 Pesanan Global</h2></div>
@@ -308,7 +302,6 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
   </div>
  </div>
 
- <!-- PRODUK DAN STOK -->
  <div class="admin-page" id="adminProductsPage">
   <div class="card">
    <div class="admin-page-title"><h2>📦 Produk & Stok</h2></div>
@@ -324,7 +317,6 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
   <div class="card"><h3>Daftar Produk</h3><div id="adminProducts"></div></div>
  </div>
 
- <!-- VOUCHER -->
  <div class="admin-page" id="adminVoucher">
   <div class="card">
    <div class="admin-page-title"><h2>🎟️ Pengaturan Voucher</h2></div>
@@ -346,7 +338,6 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
   </div>
  </div>
 
- <!-- TAMPILAN TOKO -->
  <div class="admin-page" id="adminStore">
   <div class="card">
    <div class="admin-page-title"><h2>🖼️ Pengaturan Banner</h2></div>
@@ -367,7 +358,6 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
   </div>
  </div>
 
- <!-- MUSIK -->
  <div class="admin-page" id="adminMusic">
   <div class="card">
    <div class="admin-page-title"><h2>🎵 Pengaturan Musik</h2></div>
@@ -378,17 +368,13 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
    <input id="musicSettingUrl" placeholder="nevada.mp3 atau https://alamat-musik.mp3">
    <p class="muted">Jika file berada satu folder dengan index.html, cukup tulis nama file, misalnya nevada.mp3.</p>
    <label>Status musik</label>
-   <select id="musicSettingEnabled">
-    <option value="true">Aktif</option>
-    <option value="false">Nonaktif</option>
-   </select>
+   <select id="musicSettingEnabled"><option value="true">Aktif</option><option value="false">Nonaktif</option></select>
    <button style="width:100%" onclick="saveMusicSettings()">SIMPAN PENGATURAN MUSIK</button>
    <hr>
    <div class="notice">Perubahan akan disimpan terlebih dahulu di perangkat admin. Agar semua pengunjung menerima pengaturan baru, tekan tombol SIMPAN PERUBAHAN GLOBAL di menu Pengaturan.</div>
   </div>
  </div>
 
- <!-- ULASAN -->
  <div class="admin-page" id="adminReviewsPage">
   <div class="card">
    <div class="admin-page-title"><h2>⭐ Moderasi Ulasan</h2></div>
@@ -396,7 +382,6 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
   </div>
  </div>
 
- <!-- PENGATURAN -->
  <div class="admin-page" id="adminSettings">
   <div class="card">
    <div class="admin-page-title"><h2>☁️ Simpan Data Global</h2></div>
@@ -507,7 +492,7 @@ function persist(){
  save("amir_favorites",favorites);
 }
 
-/* MUSIK AMIR STORE */
+/* MUSIK */
 const storeMusic=el("storeMusic");
 const musicButton=el("musicButton");
 const musicStatus=el("musicStatus");
@@ -543,7 +528,6 @@ function applyMusicSettings(){
 
 async function toggleMusic(){
  if(settings.musicEnabled===false)return;
-
  if(storeMusic.paused){
   try{
    if(storeMusic.ended)storeMusic.currentTime=0;
@@ -561,9 +545,7 @@ async function toggleMusic(){
  }
 }
 
-musicVolume.addEventListener("input",()=>{
- storeMusic.volume=Number(musicVolume.value);
-});
+musicVolume.addEventListener("input",()=>{storeMusic.volume=Number(musicVolume.value)});
 storeMusic.addEventListener("ended",()=>{
  musicButton.textContent="▶ PUTAR";
  musicStatus.textContent="Musik selesai diputar";
@@ -584,24 +566,17 @@ function show(id){
 
 function showAdminTab(tab){
  const pages={
-  overview:"adminOverview",
-  orders:"adminOrders",
-  products:"adminProductsPage",
-  voucher:"adminVoucher",
-  store:"adminStore",
-  music:"adminMusic",
-  reviews:"adminReviewsPage",
-  settings:"adminSettings"
+  overview:"adminOverview",orders:"adminOrders",
+  products:"adminProductsPage",voucher:"adminVoucher",
+  store:"adminStore",music:"adminMusic",
+  reviews:"adminReviewsPage",settings:"adminSettings"
  };
  if(!pages[tab])tab="overview";
-
  Object.values(pages).forEach(id=>el(id).classList.remove("active"));
- document.querySelectorAll("[data-admin-tab]").forEach(button=>button.classList.remove("active"));
-
+ document.querySelectorAll("[data-admin-tab]").forEach(b=>b.classList.remove("active"));
  el(pages[tab]).classList.add("active");
  const button=document.querySelector('[data-admin-tab="'+tab+'"]');
  if(button)button.classList.add("active");
-
  window.scrollTo(0,0);
 }
 
@@ -613,12 +588,9 @@ function renderProducts(){
   (f==="Semua"||p.category===f)&&
   (!showFavorites||favorites.some(id=>String(id)===String(p.id)))
  );
-
  el("products").innerHTML=list.map(p=>`
  <div class="product">
-  <button class="favorite-btn ${favorites.some(id=>String(id)===String(p.id))?"active":""}" onclick="toggleFavorite(${JSON.stringify(p.id)})">
-   ${favorites.some(id=>String(id)===String(p.id))?"♥":"♡"}
-  </button>
+  <button class="favorite-btn ${favorites.some(id=>String(id)===String(p.id))?"active":""}" onclick="toggleFavorite(${JSON.stringify(p.id)})">${favorites.some(id=>String(id)===String(p.id))?"♥":"♡"}</button>
   <span class="badge">${escapeHTML(p.category)}</span>
   ${p.bestSeller?'<span class="badge best-badge">🏆 BEST SELLER</span>':""}
   <h3>${escapeHTML(p.name)}</h3>
@@ -732,7 +704,6 @@ function renderCart(){
   <button class="small danger" onclick="changeQty(${JSON.stringify(p.id)},-${c.qty})">Hapus</button>
   </div></div>`;
  }).join("")||"<p class='muted'>Keranjang masih kosong.</p>";
-
  el("cartSubtotal").textContent=money(subtotal());
  el("cartDiscount").textContent=money(discount);
  el("cartTotal").textContent=money(Math.max(0,subtotal()-discount));
@@ -774,7 +745,6 @@ function authHeaders(){
 /* PEMESANAN */
 async function submitOrder(){
  if(settings.status==="Tutup")return alert("Maaf, toko sedang tutup.");
-
  let user=el("userId").value.trim();
  let server=el("serverId").value.trim();
  let nick=el("nickname").value.trim();
@@ -962,12 +932,18 @@ function getAdminKey(){
  return !!adminKey;
 }
 
-/* DATA GLOBAL */
+/* DATA GLOBAL - PERBAIKAN SINKRONISASI */
 async function loadCloud(showMsg=false){
  if(cloudBusy)return;
+
+ // Jangan timpa perubahan lokal ketika admin sedang mengedit.
+ // Admin dapat mengambil data terbaru secara manual melalui tombol AMBIL DATA GLOBAL.
+ if(adminLogged&&!showMsg)return;
+
  cloudBusy=true;
  try{
-  let d=await api("/api/data");
+  const d=await api("/api/data");
+
   if(Array.isArray(d.products))products=d.products;
   if(d.settings&&typeof d.settings==="object")settings={...settings,...d.settings};
   if(Array.isArray(d.reviews))reviews=d.reviews;
@@ -976,27 +952,77 @@ async function loadCloud(showMsg=false){
   persist();
   applyMusicSettings();
   renderAll();
+
   el("syncStatus").textContent="Data toko global berhasil dimuat.";
   if(showMsg)alert("Data global berhasil dimuat.");
  }catch(e){
   el("syncStatus").textContent="Gagal memuat data global: "+e.message;
   if(showMsg)alert("Gagal memuat data global: "+e.message);
- }finally{cloudBusy=false;}
+ }finally{
+  cloudBusy=false;
+ }
 }
 
 async function saveCloud(){
  if(!adminLogged)return alert("Login admin terlebih dahulu.");
  if(!getAdminKey())return;
+ if(cloudBusy)return alert("Sinkronisasi sedang berlangsung. Coba lagi sebentar.");
+
+ cloudBusy=true;
+ const button=document.querySelector('#adminSettings button[onclick="saveCloud()"]');
+
  try{
+  if(button){
+   button.disabled=true;
+   button.textContent="MENYIMPAN...";
+  }
+
+  // Simpan salinan data yang sedang dikelola admin.
+  const payload={
+   products:JSON.parse(JSON.stringify(products)),
+   settings:JSON.parse(JSON.stringify(settings)),
+   reviews:JSON.parse(JSON.stringify(reviews)),
+   voucher:JSON.parse(JSON.stringify(voucherConfig))
+  };
+
   await api("/api/data",{
-   method:"PUT",headers:authHeaders(),
-   body:JSON.stringify({products,settings,reviews,voucher:voucherConfig})
+   method:"PUT",
+   headers:authHeaders(),
+   body:JSON.stringify(payload)
   });
-  el("syncStatus").textContent="Data global berhasil disimpan.";
-  alert("Data toko berhasil disimpan ke server global.");
+
+  // Baca ulang data dari server untuk memastikan stok tersimpan.
+  const saved=await api("/api/data");
+
+  if(!Array.isArray(saved.products)){
+   throw Error("Server tidak mengembalikan data produk.");
+  }
+
+  const expected=payload.products
+   .map(p=>({id:String(p.id),stock:Number(p.stock)}))
+   .sort((a,b)=>a.id.localeCompare(b.id));
+
+  const actual=saved.products
+   .map(p=>({id:String(p.id),stock:Number(p.stock)}))
+   .sort((a,b)=>a.id.localeCompare(b.id));
+
+  if(JSON.stringify(expected)!==JSON.stringify(actual)){
+   throw Error("Stok di server berbeda dengan stok yang kamu simpan. Periksa kembali data global.");
+  }
+
+  el("syncStatus").textContent="Berhasil! Data dan stok sudah diperiksa di server global.";
+  alert("Berhasil! Data AMIR STORE dan stok sudah tersimpan di server global.");
+
  }catch(e){
-  if(e.message.includes("401"))adminKey="";
-  alert("Gagal menyimpan data: "+e.message);
+  if(String(e.message).includes("401"))adminKey="";
+  el("syncStatus").textContent="Gagal menyimpan: "+e.message;
+  alert("Gagal menyimpan data global:\n"+e.message);
+ }finally{
+  cloudBusy=false;
+  if(button){
+   button.disabled=false;
+   button.textContent="SIMPAN PERUBAHAN GLOBAL";
+  }
  }
 }
 
@@ -1004,8 +1030,10 @@ async function loadGlobalOrders(silent=false){
  if(!adminLogged)return;
  if(!getAdminKey())return;
  if(ordersBusy)return;
+
  ordersBusy=true;
  if(!silent)el("globalOrders").innerHTML="<p class='muted'>Memuat pesanan global...</p>";
+
  try{
   const d=await api("/api/orders",{headers:authHeaders()});
   globalOrdersCache=Array.isArray(d.orders)?d.orders:[];
@@ -1015,7 +1043,9 @@ async function loadGlobalOrders(silent=false){
  }catch(e){
   if(e.message.includes("401"))adminKey="";
   if(!silent)el("globalOrders").innerHTML="<p class='muted'>Gagal memuat pesanan: "+escapeHTML(e.message)+"</p>";
- }finally{ordersBusy=false;}
+ }finally{
+  ordersBusy=false;
+ }
 }
 
 function renderSalesStats(){
@@ -1026,13 +1056,13 @@ function renderSalesStats(){
  el("statRevenue").textContent=money(revenue);
 }
 
-/* TAMPILAN PESANAN ADMIN DENGAN DATA PEMBELI */
 function renderGlobalOrders(list){
  const statuses=["Menunggu konfirmasi pembayaran","Pembayaran dikonfirmasi","Sedang diproses","Selesai","Dibatalkan"];
  if(!list.length){
   el("globalOrders").innerHTML="<p class='muted'>Belum ada pesanan global yang tersimpan di Worker.</p>";
   return;
  }
+
  el("globalOrders").innerHTML=list.map((o,i)=>{
   let items=(o.items||[]).map(item=>{
    if(typeof item==="string")return escapeHTML(item);
@@ -1040,7 +1070,9 @@ function renderGlobalOrders(list){
    let name=item.name||(p?p.name:"Produk");
    return escapeHTML(name)+" x"+Number(item.qty||1);
   }).join("<br>");
+
   let phoneDigits=String(o.phone||"").replace(/\D/g,"");
+
   return `
   <div class="item">
    <b>🧾 ${escapeHTML(o.invoice)}</b>
@@ -1072,9 +1104,11 @@ function renderGlobalOrders(list){
 async function updateOrderStatus(index){
  if(!adminLogged)return alert("Login admin terlebih dahulu.");
  if(!getAdminKey())return;
+
  const order=globalOrdersCache[index];
  const select=el("status_"+index);
  if(!order||!select)return alert("Pesanan tidak ditemukan.");
+
  try{
   const result=await api("/api/orders",{
    method:"PUT",headers:authHeaders(),
@@ -1100,6 +1134,7 @@ function renderVoucherProducts(){
 
 function renderAdmin(){
  if(!adminLogged)return;
+
  el("statProducts").textContent=products.length;
  el("statReviews").textContent=reviews.length;
  el("statOrders").textContent=orders.length;
@@ -1151,13 +1186,18 @@ function addProduct(){
  let price=+el("newPrice").value;
  let stock=+el("newStock").value;
  let discountPercent=+el("newDiscount").value;
+
  if(!name||price<=0||stock<0||discountPercent<0||discountPercent>90)return alert("Periksa data produk.");
+
  products.push({
   id:Date.now(),name,category:el("newCategory").value,price,stock,discountPercent,
   bestSeller:el("newBestSeller").checked
  });
+
  persist();renderProducts();renderAdmin();
- el("newName").value="";el("newPrice").value="";el("newBestSeller").checked=false;
+ el("newName").value="";
+ el("newPrice").value="";
+ el("newBestSeller").checked=false;
 }
 
 function editProduct(id){
@@ -1167,7 +1207,9 @@ function editProduct(id){
  let stock=prompt("Stok:",p.stock);if(stock===null)return;
  let disc=prompt("Diskon persen (0-90):",p.discountPercent||0);if(disc===null)return;
  let best=confirm("Jadikan produk ini BEST SELLER?\nOK = Ya, Batal = Tidak.");
+
  if(!name.trim()||+price<=0||+stock<0||+disc<0||+disc>90)return alert("Data tidak valid.");
+
  Object.assign(p,{name:name.trim(),price:+price,stock:+stock,discountPercent:+disc,bestSeller:best});
  persist();renderProducts();renderAdmin();
 }
@@ -1218,7 +1260,9 @@ function saveSettings(){
   dana:el("settingDana").value.trim(),
   status:el("settingStatus").value
  };
+
  if(!settings.wa||!settings.dana)return alert("Nomor tidak boleh kosong.");
+
  persist();updateStore();
  alert("Pengaturan lokal disimpan. Tekan SIMPAN PERUBAHAN GLOBAL.");
 }
@@ -1226,14 +1270,15 @@ function saveSettings(){
 function saveBannerSettings(){
  let slides=el("bannerSettingImages").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
  if(!slides.length)return alert("Masukkan minimal satu alamat gambar banner.");
+
  settings.bannerTitle=el("bannerSettingTitle").value.trim()||"AMIR STORE";
  settings.bannerSubtitle=el("bannerSettingSubtitle").value.trim()||"Top Up MLBB & Gift";
  settings.bannerSlides=slides;
+
  bannerIndex=0;persist();renderBanner();
  alert("Pengaturan banner disimpan. Tekan SIMPAN PERUBAHAN GLOBAL agar tampil di perangkat pelanggan.");
 }
 
-/* PENGATURAN MUSIK ADMIN */
 function saveMusicSettings(){
  const title=el("musicSettingTitle").value.trim();
  const url=el("musicSettingUrl").value.trim();
@@ -1269,19 +1314,23 @@ function updateStore(){
 function renderBanner(){
  let slides=Array.isArray(settings.bannerSlides)&&settings.bannerSlides.length?settings.bannerSlides:["banner-amir-store.png"];
  if(bannerIndex>=slides.length)bannerIndex=0;
+
  el("bannerImage").src=slides[bannerIndex];
  el("bannerImage").onerror=()=>{
   el("bannerImage").alt="Banner tidak ditemukan. Periksa nama file gambar di GitHub.";
  };
+
  el("bannerTitle").textContent=settings.bannerTitle||"AMIR STORE";
  el("bannerSubtitle").textContent=settings.bannerSubtitle||"Top Up MLBB & Gift";
  el("bannerCounter").textContent=(bannerIndex+1)+"/"+slides.length;
+
  el("bannerDots").innerHTML=slides.map((s,i)=>`
   <button class="banner-dot ${i===bannerIndex?"active":""}" onclick="setBanner(${i})"></button>
  `).join("");
 }
 
 function setBanner(i){bannerIndex=i;renderBanner();}
+
 function changeBanner(d){
  let slides=settings.bannerSlides||["banner-amir-store.png"];
  bannerIndex=(bannerIndex+d+slides.length)%slides.length;
@@ -1297,7 +1346,12 @@ function startBannerTimer(){
 }
 
 function renderAll(){
- renderProducts();renderCart();renderReviews();renderHistory();updateStore();renderBanner();
+ renderProducts();
+ renderCart();
+ renderReviews();
+ renderHistory();
+ updateStore();
+ renderBanner();
 }
 
 /* BACKUP DAN LAPORAN */
@@ -1308,15 +1362,22 @@ function backupData(){
 function restoreData(){
  let file=el("restoreFile").files[0];
  if(!file)return alert("Pilih file backup JSON.");
+
  let reader=new FileReader();
  reader.onload=()=>{
   try{
    let d=JSON.parse(reader.result);
    if(!Array.isArray(d.products)||!Array.isArray(d.reviews))throw Error();
    if(!confirm("Pulihkan backup dan ganti data lokal?"))return;
-   products=d.products;reviews=d.reviews;orders=d.orders||[];
-   settings=d.settings||settings;cart=d.cart||[];favorites=d.favorites||[];
+
+   products=d.products;
+   reviews=d.reviews;
+   orders=d.orders||[];
+   settings=d.settings||settings;
+   cart=d.cart||[];
+   favorites=d.favorites||[];
    voucherConfig=normalizeVoucher(d.voucherConfig||voucherConfig);
+
    persist();applyMusicSettings();renderAll();renderAdmin();
    alert("Backup berhasil dipulihkan.");
   }catch(e){alert("File backup tidak valid.");}
@@ -1327,9 +1388,11 @@ function restoreData(){
 function exportCSV(){
  let rows=[["Invoice","Tanggal","Nama","Total","Pembayaran"]];
  orders.forEach(o=>rows.push([o.invoice,o.date,o.buyer,o.total,o.method]));
+
  globalOrdersCache.forEach(o=>{
   if(!orders.some(x=>x.invoice===o.invoice))rows.push([o.invoice,o.date,o.buyer,o.total,o.method]);
  });
+
  download("amir-store-invoice.csv","\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n"),"text/csv");
 }
 
@@ -1337,7 +1400,9 @@ function download(name,data,type){
  let blob=new Blob([data],{type});
  let url=URL.createObjectURL(blob);
  let a=document.createElement("a");
- a.href=url;a.download=name;a.click();
+ a.href=url;
+ a.download=name;
+ a.click();
  setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
