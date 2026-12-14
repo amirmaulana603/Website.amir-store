@@ -254,7 +254,7 @@
       "voucherDiscount": 0,
       "total": 29000,
       "method": "QRIS",
-      "status": "Menunggu konfirmasi pembayaran"
+      "status": "Pembayaran dikonfirmasi"
     },
     {
       "invoice": "AMR-7176214385",
