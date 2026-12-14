@@ -1265,16 +1265,44 @@ async function deleteGlobalOrder(invoice){
  if(!getAdminKey())return;
  const target=String(invoice||"").trim();
  if(!target)return alert("Nomor invoice tidak valid.");
- if(!confirm("Hapus pesanan dengan invoice "+target+" dari data global?\n\nPesanan lain tidak akan ikut terhapus."))return;
+ if(!confirm("Hapus pesanan dengan invoice "+target+" dari data global?\n\nHanya pesanan ini yang akan dihapus."))return;
+ const button=Array.from(document.querySelectorAll('#globalOrders button')).find(b=>b.getAttribute('onclick')===`deleteGlobalOrder(${JSON.stringify(target)})`);
+ if(button){button.disabled=true;button.textContent="MENGHAPUS...";}
+ let deleteError=null;
  try{
-  const result=await api("/api/orders?invoice="+encodeURIComponent(target),{
-   method:"DELETE",headers:authHeaders()
-  });
-  alert(result.message||("Pesanan "+target+" berhasil dihapus."));
-  await loadGlobalOrders(true);
+  // Coba endpoint DELETE terlebih dahulu.
+  try{
+   await api("/api/orders?invoice="+encodeURIComponent(target),{
+    method:"DELETE",headers:authHeaders()
+   });
+  }catch(e){deleteError=e;}
+
+  // Verifikasi langsung ke server agar tidak hanya mengandalkan pesan sukses.
+  let check=await api("/api/orders",{headers:authHeaders()});
+  let remaining=Array.isArray(check.orders)&&check.orders.some(o=>String(o.invoice||"")===target);
+
+  // Kompatibilitas untuk Worker versi lama yang memakai POST action=delete.
+  if(remaining){
+   const fallback=await api("/api/orders",{
+    method:"POST",headers:authHeaders(),
+    body:JSON.stringify({action:"delete",invoice:target})
+   });
+   check=await api("/api/orders",{headers:authHeaders()});
+   remaining=Array.isArray(check.orders)&&check.orders.some(o=>String(o.invoice||"")===target);
+   if(remaining)throw Error((fallback.error||fallback.message||"Server belum menghapus pesanan.")+" Invoice masih tercatat di server.");
+  }
+
+  globalOrdersCache=Array.isArray(check.orders)?check.orders:[];
+  renderGlobalOrders(globalOrdersCache);
+  renderSalesStats();
+  el("syncStatus").textContent="Pesanan global diperbarui: "+globalOrdersCache.length+" pesanan.";
+  alert("Berhasil! Pesanan "+target+" sudah dihapus dari server global.");
  }catch(e){
-  if(e.message.includes("401"))adminKey="";
-  alert("Gagal menghapus pesanan "+target+": "+e.message);
+  if(String(e.message).includes("401"))adminKey="";
+  alert("Pesanan belum terhapus. "+(deleteError?"DELETE: "+deleteError.message+" | ":"")+e.message+"\n\nPeriksa apakah Worker sudah mendukung penghapusan pesanan.");
+  await loadGlobalOrders(true);
+ }finally{
+  if(button){button.disabled=false;button.textContent="HAPUS PESANAN";}
  }
 }
 
