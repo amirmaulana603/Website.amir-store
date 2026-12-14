@@ -333,7 +333,7 @@
       "voucherDiscount": 0,
       "total": 999999999999,
       "method": "DANA",
-      "status": "Menunggu konfirmasi pembayaran"
+      "status": "Dibatalkan"
     },
     {
       "invoice": "AMR-7259882610",
