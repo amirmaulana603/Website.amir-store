@@ -224,6 +224,13 @@
   },
   "reviews": [
     {
+      "id": "1797262734545-kuby9e",
+      "name": "Sjjsjsj",
+      "text": "Shdhsjnxnxnxn",
+      "rating": 5,
+      "date": "14/12/2026"
+    },
+    {
       "id": "fc0b6718-8d59-4a06-8d6b-07046535e92c",
       "name": "Al",
       "text": "Amanah kurang ramah",
@@ -328,5 +335,10 @@
       "method": "QRIS",
       "status": "Dibatalkan"
     }
-  ]
+  ],
+  "reviewIpLimits": {
+    "efdf6e3b83149a7a15f37b8eefff6fc40917f07ee65bacddacd3ea6700baaa09": {
+      "time": 1797262734545
+    }
+  }
 }
