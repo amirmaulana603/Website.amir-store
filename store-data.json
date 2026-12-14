@@ -2,72 +2,80 @@
   "products": [
     {
       "id": 1,
-      "category": "BBC",
       "name": "500 BBC",
+      "category": "BBC",
       "price": 1250,
       "stock": 0,
-      "discountPercent": 2
+      "discountPercent": 2,
+      "bestSeller": false
     },
     {
       "id": 2,
-      "category": "BBC",
       "name": "1.000 BBC",
+      "category": "BBC",
       "price": 2500,
       "stock": 0,
-      "discountPercent": 1
+      "discountPercent": 1,
+      "bestSeller": false
     },
     {
       "id": 3,
-      "category": "BBC",
       "name": "5.000 BBC",
+      "category": "BBC",
       "price": 12500,
       "stock": 0,
-      "discountPercent": 1
+      "discountPercent": 1,
+      "bestSeller": false
     },
     {
       "id": 4,
-      "category": "BBC",
       "name": "10.000 BBC",
+      "category": "BBC",
       "price": 25000,
       "stock": 0,
-      "discountPercent": 2
+      "discountPercent": 2,
+      "bestSeller": false
     },
     {
       "id": 5,
-      "category": "BBC",
       "name": "20.000 BBC",
+      "category": "BBC",
       "price": 50000,
       "stock": 0,
-      "discountPercent": 0
+      "discountPercent": 0,
+      "bestSeller": false
     },
     {
       "id": 6,
-      "category": "BBC",
       "name": "30.000 BBC",
+      "category": "BBC",
       "price": 75000,
       "stock": 0,
-      "discountPercent": 0
+      "discountPercent": 0,
+      "bestSeller": false
     },
     {
       "id": 7,
-      "category": "BBC",
       "name": "40.000 BBC",
+      "category": "BBC",
       "price": 100000,
       "stock": 0,
-      "discountPercent": 0
+      "discountPercent": 0,
+      "bestSeller": false
     },
     {
       "id": 8,
-      "category": "BBC",
       "name": "50.000 BBC",
+      "category": "BBC",
       "price": 120000,
       "stock": 0,
-      "discountPercent": 0
+      "discountPercent": 0,
+      "bestSeller": false
     },
     {
       "id": 9,
-      "category": "Gift Card",
       "name": "Starlight Basic",
+      "category": "Gift Card",
       "price": 2000,
       "stock": 31,
       "discountPercent": 0,
@@ -75,8 +83,8 @@
     },
     {
       "id": 10,
-      "category": "Gift Card",
       "name": "Starlight Premium",
+      "category": "Gift Card",
       "price": 4001,
       "stock": 30,
       "discountPercent": 0,
@@ -84,115 +92,128 @@
     },
     {
       "id": 11,
-      "category": "Gift Card",
       "name": "Rename Card",
+      "category": "Gift Card",
       "price": 2000,
       "stock": 50,
-      "discountPercent": 0
+      "discountPercent": 0,
+      "bestSeller": false
     },
     {
       "id": 12,
-      "category": "Gift Card",
       "name": "Flag Card",
+      "category": "Gift Card",
       "price": 2000,
       "stock": 50,
-      "discountPercent": 0
+      "discountPercent": 0,
+      "bestSeller": false
     },
     {
       "id": 13,
-      "category": "Gift Skin",
       "name": "Elite",
+      "category": "Gift Skin",
       "price": 2000,
       "stock": 9,
-      "discountPercent": 0
+      "discountPercent": 0,
+      "bestSeller": false
     },
     {
       "id": 14,
-      "category": "Gift Skin",
       "name": "Special / Summer / Valentine",
+      "category": "Gift Skin",
       "price": 3000,
       "stock": 2,
-      "discountPercent": 0
+      "discountPercent": 0,
+      "bestSeller": false
     },
     {
       "id": 15,
-      "category": "Gift Skin",
       "name": "Epic / Create",
+      "category": "Gift Skin",
       "price": 5000,
       "stock": 2,
-      "discountPercent": 0
+      "discountPercent": 0,
+      "bestSeller": false
     },
     {
       "id": 16,
-      "category": "Gift Skin",
       "name": "Lightborn / PACE",
+      "category": "Gift Skin",
       "price": 6000,
       "stock": 2,
-      "discountPercent": 0
+      "discountPercent": 0,
+      "bestSeller": false
     },
     {
       "id": 17,
-      "category": "Gift Item Charisma",
       "name": "20 DM Bebas Pilih",
+      "category": "Gift Item Charisma",
       "price": 150,
       "stock": 999,
-      "discountPercent": 0
+      "discountPercent": 0,
+      "bestSeller": false
     },
     {
       "id": 18,
-      "category": "Gift Item Charisma",
       "name": "Paradise",
+      "category": "Gift Item Charisma",
       "price": 2500,
       "stock": 60,
-      "discountPercent": 0
+      "discountPercent": 0,
+      "bestSeller": false
     },
     {
       "id": 19,
-      "category": "Gift Item Charisma",
       "name": "Angel Ark",
+      "category": "Gift Item Charisma",
       "price": 2500,
       "stock": 60,
-      "discountPercent": 0
+      "discountPercent": 0,
+      "bestSeller": false
     },
     {
       "id": 20,
-      "category": "Gift Item Charisma",
       "name": "Goldmoon",
+      "category": "Gift Item Charisma",
       "price": 3500,
       "stock": 30,
-      "discountPercent": 0
+      "discountPercent": 0,
+      "bestSeller": false
     },
     {
       "id": 21,
-      "category": "Gift Item Charisma",
       "name": "500K Charisma",
+      "category": "Gift Item Charisma",
       "price": 15000,
       "stock": 25,
-      "discountPercent": 0
+      "discountPercent": 0,
+      "bestSeller": false
     },
     {
       "id": 22,
-      "category": "Gift Item Charisma",
       "name": "1JT Charisma",
+      "category": "Gift Item Charisma",
       "price": 29000,
       "stock": 8,
-      "discountPercent": 0
+      "discountPercent": 0,
+      "bestSeller": false
     },
     {
       "id": 1797066442238,
       "name": "Akun 2s",
       "category": "Gift Skin",
-      "price": 1500,
+      "price": 2000,
       "stock": 999,
-      "discountPercent": 0
+      "discountPercent": 0,
+      "bestSeller": false
     },
     {
-      "id": 1797192312871,
-      "name": "Testing",
-      "category": "BBC",
-      "price": 999999999999,
-      "stock": 9999999996,
-      "discountPercent": 0,
+      "id": 1797276614511,
+      "name": "AKUN 5S",
+      "category": "Gift Skin",
+      "price": 5000,
+      "stock": 999,
+      "discountPercent": 20,
       "bestSeller": false
     }
   ],
