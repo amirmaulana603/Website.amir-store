@@ -175,7 +175,7 @@
       "category": "Gift Item Charisma",
       "name": "1JT Charisma",
       "price": 29000,
-      "stock": 9,
+      "stock": 8,
       "discountPercent": 0
     },
     {
@@ -232,6 +232,30 @@
     }
   ],
   "orders": [
+    {
+      "invoice": "AMR-7259882610",
+      "date": "14/12/2026, 21.51.22",
+      "buyer": "Ciyaaa",
+      "phone": "085728322508",
+      "user": "2040303146",
+      "server": "57056",
+      "nick": "Peri Qing",
+      "items": [
+        {
+          "id": 22,
+          "name": "1JT Charisma",
+          "qty": 1,
+          "price": 29000,
+          "lineTotal": 29000
+        }
+      ],
+      "subtotal": 29000,
+      "voucherCode": "",
+      "voucherDiscount": 0,
+      "total": 29000,
+      "method": "QRIS",
+      "status": "Menunggu konfirmasi pembayaran"
+    },
     {
       "invoice": "AMR-7176214385",
       "date": "13/12/2026, 22.36.54",
