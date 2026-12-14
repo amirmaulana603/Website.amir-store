@@ -191,7 +191,7 @@
       "name": "Testing",
       "category": "BBC",
       "price": 999999999999,
-      "stock": 9999999998,
+      "stock": 9999999997,
       "discountPercent": 0,
       "bestSeller": false
     }
@@ -239,6 +239,30 @@
     }
   ],
   "orders": [
+    {
+      "invoice": "AMR-MXNL6TT5HFD4",
+      "date": "15/12/2026, 01.08.59",
+      "buyer": "jfjfjjfhcjc",
+      "phone": "5653343534",
+      "user": "Ndndjdjjxjc",
+      "server": "jfjfkcnjfjcjf",
+      "nick": "Fjjcjcjfjfj",
+      "items": [
+        {
+          "id": 1797192312871,
+          "name": "Testing",
+          "qty": 1,
+          "price": 999999999999,
+          "lineTotal": 999999999999
+        }
+      ],
+      "subtotal": 999999999999,
+      "voucherCode": "",
+      "voucherDiscount": 0,
+      "total": 999999999999,
+      "method": "DANA",
+      "status": "Menunggu konfirmasi pembayaran"
+    },
     {
       "invoice": "AMR-MXNKP2QQZQHI",
       "date": "15/12/2026, 00.55.11",
