@@ -830,9 +830,21 @@ Mohon konfirmasi pesanan saya.`;
   el("trackInvoice").value=data.invoice;  
   show("history");  
   
-  const waUrl="https://wa.me/"+(settings.wa||DEFAULT_WA)+"?text="+encodeURIComponent(msg);  
-  window.open(waUrl,"_blank");  
-  alert("Pesanan berhasil dibuat. Nomor invoice: "+data.invoice);  
+  // Normalisasi nomor WhatsApp admin agar format wa.me selalu valid.
+  let adminNumber=String(settings.wa||DEFAULT_WA).replace(/\D/g,"");
+  if(adminNumber.startsWith("0")){
+   adminNumber="62"+adminNumber.slice(1);
+  }else if(adminNumber.startsWith("8")){
+   adminNumber="62"+adminNumber;
+  }
+  if(!adminNumber||adminNumber.length<10){
+   alert("Pesanan berhasil dibuat, tetapi nomor WhatsApp admin tidak valid. Silakan hubungi admin melalui menu Kontak.");
+  }else{
+   const waUrl="https://wa.me/"+adminNumber+"?text="+encodeURIComponent(msg);
+   alert("Pesanan berhasil dibuat. Nomor invoice: "+data.invoice+"\nWhatsApp admin akan dibuka untuk mengirim detail pesanan.");
+   // Jangan gunakan window.open: popup sering diblokir oleh Android WebView.
+   window.location.href=waUrl;
+  }
   await loadCloud(false);  
   
  }catch(e){  
