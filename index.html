@@ -1234,7 +1234,7 @@ function renderGlobalOrders(list){
    </select>  
    <div class="row" style="margin-top:8px">
     <button class="small btn2" onclick="updateOrderStatus(${i})">SIMPAN STATUS</button>
-    <button class="small danger" onclick="deleteGlobalOrder(${JSON.stringify(String(o.invoice||""))})">HAPUS PESANAN</button>
+    <button class="small danger" onclick="window.deleteGlobalOrder(${JSON.stringify(String(o.invoice||""))})">HAPUS PESANAN</button>
    </div>
   </div>`;  
  }).join("");  
@@ -1305,6 +1305,7 @@ async function deleteGlobalOrder(invoice){
   if(button){button.disabled=false;button.textContent="HAPUS PESANAN";}
  }
 }
+window.deleteGlobalOrder=deleteGlobalOrder;
 
 /* VOUCHER ADMIN */  
 function renderVoucherProducts(){  
