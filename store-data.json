@@ -245,6 +245,13 @@
   },
   "reviews": [
     {
+      "id": "1797396658652-52jpse",
+      "name": "anakaianansms",
+      "text": "bagus, memuaskan",
+      "rating": 5,
+      "date": "16/12/2026"
+    },
+    {
       "id": "1797262734545-kuby9e",
       "name": "Sjjsjsj",
       "text": "Shdhsjnxnxnxn",
@@ -432,6 +439,9 @@
   "reviewIpLimits": {
     "efdf6e3b83149a7a15f37b8eefff6fc40917f07ee65bacddacd3ea6700baaa09": {
       "time": 1797262734545
+    },
+    "ad2263560ca83d25b7316e0ac24aad804a2c0a3b20d6da0f59ec0f68fd993afb": {
+      "time": 1797396658652
     }
   }
 }
