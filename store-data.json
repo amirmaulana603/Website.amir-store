@@ -185,7 +185,7 @@
       "name": "500K Charisma",
       "category": "Gift Item Charisma",
       "price": 15000,
-      "stock": 25,
+      "stock": 24,
       "discountPercent": 0,
       "bestSeller": false
     },
@@ -285,6 +285,30 @@
     }
   ],
   "orders": [
+    {
+      "invoice": "AMR-MXT746W0M0VE",
+      "date": "18/12/2026, 23.21.39",
+      "buyer": "P",
+      "phone": "-",
+      "user": "P",
+      "server": "P",
+      "nick": "P",
+      "items": [
+        {
+          "id": 21,
+          "name": "500K Charisma",
+          "qty": 1,
+          "price": 15000,
+          "lineTotal": 15000
+        }
+      ],
+      "subtotal": 15000,
+      "voucherCode": "",
+      "voucherDiscount": 0,
+      "total": 15000,
+      "method": "DANA",
+      "status": "Menunggu konfirmasi pembayaran"
+    },
     {
       "invoice": "AMR-MXT3K9RCW77Q",
       "date": "18/12/2026, 21.42.10",
