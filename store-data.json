@@ -86,7 +86,7 @@
       "name": "Starlight Premium",
       "category": "Gift Card",
       "price": 4001,
-      "stock": 30,
+      "stock": 29,
       "discountPercent": 0,
       "bestSeller": false
     },
@@ -260,6 +260,30 @@
     }
   ],
   "orders": [
+    {
+      "invoice": "AMR-MXT3K9RCW77Q",
+      "date": "18/12/2026, 21.42.10",
+      "buyer": "Hdbdhfhhdhch",
+      "phone": "5656566566",
+      "user": "Bshshshdhh",
+      "server": "hdhdhududud",
+      "nick": "hdhhdjdjdjjfmhfhfh",
+      "items": [
+        {
+          "id": 10,
+          "name": "Starlight Premium",
+          "qty": 1,
+          "price": 4001,
+          "lineTotal": 4001
+        }
+      ],
+      "subtotal": 4001,
+      "voucherCode": "",
+      "voucherDiscount": 0,
+      "total": 4001,
+      "method": "DANA",
+      "status": "Menunggu konfirmasi pembayaran"
+    },
     {
       "invoice": "AMR-MXT3FWBY05F4",
       "date": "18/12/2026, 21.38.46",
