@@ -1055,27 +1055,51 @@ function contactAdmin(){
 function openAdmin(){  
  show(adminLogged?"adminPanel":"adminLogin");  
 }  
-function loginAdmin(){  
- if(el("adminUser").value===ADMIN_USER&&el("adminPass").value===ADMIN_PASSWORD){  
+async function loginAdmin(){  
+ if(el("adminUser").value.trim()!==ADMIN_USER||el("adminPass").value!==ADMIN_PASSWORD){  
+  alert("Username atau password salah.");  
+  return;  
+ }  
+
+ // ADMIN_KEY wajib diverifikasi ke Worker sebelum panel admin dibuka.  
+ const entered=prompt("Masukkan ADMIN_KEY Cloudflare Worker. Kunci tidak akan disimpan di perangkat.");  
+ if(entered===null)return;  
+ const candidate=entered.trim();  
+ if(!candidate){  
+  alert("ADMIN_KEY wajib diisi. Panel admin tidak dapat dibuka tanpa kunci.");  
+  return;  
+ }  
+
+ const loginButton=document.querySelector('#adminLogin button[onclick="loginAdmin()"]');  
+ if(loginButton){loginButton.disabled=true;loginButton.textContent="MEMERIKSA KUNCI...";}  
+ try{  
+  // GET pesanan adalah endpoint admin yang dilindungi X-Admin-Key pada Worker.  
+  await api("/api/orders",{headers:{"X-Admin-Key":candidate}});  
+  adminKey=candidate;  
   adminLogged=true;  
   el("adminPass").value="";  
   show("adminPanel");  
   showAdminTab("overview");  
-  loadGlobalOrders(true);  
- }else alert("Username atau password salah.");  
+  await loadGlobalOrders(true);  
+ }catch(error){  
+  adminKey="";  
+  adminLogged=false;  
+  alert("ADMIN_KEY salah atau Worker tidak dapat memverifikasi kunci. Panel admin tetap terkunci.\\n"+error.message);  
+ }finally{  
+  if(loginButton){loginButton.disabled=false;loginButton.textContent="MASUK ADMIN";}  
+ }  
 }  
 function logoutAdmin(){  
  adminLogged=false;  
  adminKey="";  
  globalOrdersCache=[];  
+ ordersBusy=false;  
  show("home");  
 }  
 function getAdminKey(){  
- if(adminKey)return true;  
- const k=prompt("Masukkan ADMIN_KEY Cloudflare Worker. Jangan bagikan kunci ini.");  
- if(!k)return false;  
- adminKey=k.trim();  
- return !!adminKey;  
+ if(adminLogged&&adminKey)return true;  
+ alert("Sesi admin atau ADMIN_KEY tidak valid. Silakan logout lalu login kembali dengan ADMIN_KEY yang benar.");  
+ return false;  
 }  
   
 /* DATA GLOBAL */  
@@ -1180,7 +1204,13 @@ async function loadGlobalOrders(silent=false){
   renderSalesStats();  
   el("syncStatus").textContent="Pesanan global diperbarui: "+globalOrdersCache.length+" pesanan.";  
  }catch(e){  
-  if(e.message.includes("401"))adminKey="";  
+  if(/401|403|kunci admin|admin key/i.test(e.message)){  
+   adminKey="";  
+   adminLogged=false;  
+   globalOrdersCache=[];  
+   alert("Akses admin ditolak oleh Worker. Silakan login kembali dengan ADMIN_KEY yang benar.");  
+   show("adminLogin");  
+  }  
   if(!silent)el("globalOrders").innerHTML="<p class='muted'>Gagal memuat pesanan: "+escapeHTML(e.message)+"</p>";  
  }finally{  
   ordersBusy=false;  
