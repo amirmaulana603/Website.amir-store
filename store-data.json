@@ -77,7 +77,7 @@
       "name": "Starlight Basic",
       "category": "Gift Card",
       "price": 2000,
-      "stock": 30,
+      "stock": 29,
       "discountPercent": 0,
       "bestSeller": false
     },
@@ -260,6 +260,30 @@
     }
   ],
   "orders": [
+    {
+      "invoice": "AMR-MXT3FWBY05F4",
+      "date": "18/12/2026, 21.38.46",
+      "buyer": "jdudhhfhf",
+      "phone": "656868686686",
+      "user": "8$838383",
+      "server": "Eieieijdjdnd",
+      "nick": "jdjjfjdjduf",
+      "items": [
+        {
+          "id": 9,
+          "name": "Starlight Basic",
+          "qty": 1,
+          "price": 2000,
+          "lineTotal": 2000
+        }
+      ],
+      "subtotal": 2000,
+      "voucherCode": "",
+      "voucherDiscount": 0,
+      "total": 2000,
+      "method": "QRIS",
+      "status": "Menunggu konfirmasi pembayaran"
+    },
     {
       "invoice": "AMR-MXT3CTG5AX1C",
       "date": "18/12/2026, 21.36.23",
