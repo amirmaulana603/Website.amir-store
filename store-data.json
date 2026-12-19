@@ -2,25 +2,25 @@
   "products": [
     {
       "id": 1,
-      "name": "500 BBC",
+      "name": "500 BBC PO⏳",
       "category": "BBC",
       "price": 1250,
-      "stock": 0,
-      "discountPercent": 2,
+      "stock": 30,
+      "discountPercent": 0,
       "bestSeller": false
     },
     {
       "id": 2,
-      "name": "1.000 BBC",
+      "name": "1.000 BBC PO⏳",
       "category": "BBC",
       "price": 2500,
-      "stock": 0,
-      "discountPercent": 1,
+      "stock": 10,
+      "discountPercent": 0,
       "bestSeller": false
     },
     {
       "id": 3,
-      "name": "5.000 BBC",
+      "name": "5.000 BBC PO⏳",
       "category": "BBC",
       "price": 12500,
       "stock": 0,
@@ -29,52 +29,25 @@
     },
     {
       "id": 4,
-      "name": "10.000 BBC",
+      "name": "10.000 BBC PO⏳",
       "category": "BBC",
       "price": 25000,
-      "stock": 0,
-      "discountPercent": 2,
+      "stock": 10,
+      "discountPercent": 1,
       "bestSeller": false
     },
     {
       "id": 5,
-      "name": "20.000 BBC",
+      "name": "20.000 BBC PO⏳",
       "category": "BBC",
       "price": 50000,
-      "stock": 0,
-      "discountPercent": 0,
-      "bestSeller": false
-    },
-    {
-      "id": 6,
-      "name": "30.000 BBC",
-      "category": "BBC",
-      "price": 75000,
-      "stock": 0,
-      "discountPercent": 0,
-      "bestSeller": false
-    },
-    {
-      "id": 7,
-      "name": "40.000 BBC",
-      "category": "BBC",
-      "price": 100000,
-      "stock": 0,
-      "discountPercent": 0,
-      "bestSeller": false
-    },
-    {
-      "id": 8,
-      "name": "50.000 BBC",
-      "category": "BBC",
-      "price": 120000,
-      "stock": 0,
-      "discountPercent": 0,
+      "stock": 5,
+      "discountPercent": 1,
       "bestSeller": false
     },
     {
       "id": 9,
-      "name": "Starlight Basic",
+      "name": "Starlight Basic 8h⏳",
       "category": "Gift Card",
       "price": 2000,
       "stock": 29,
@@ -83,52 +56,43 @@
     },
     {
       "id": 10,
-      "name": "Starlight Premium",
+      "name": "Starlight Premium 8h⏳",
       "category": "Gift Card",
-      "price": 4001,
+      "price": 4000,
       "stock": 29,
       "discountPercent": 0,
       "bestSeller": false
     },
     {
       "id": 11,
-      "name": "Rename Card",
+      "name": "Rename Card 8h⏳",
       "category": "Gift Card",
       "price": 2000,
-      "stock": 50,
+      "stock": 17,
       "discountPercent": 0,
       "bestSeller": false
     },
     {
       "id": 12,
-      "name": "Flag Card",
+      "name": "Flag Card 8h⏳",
       "category": "Gift Card",
       "price": 2000,
-      "stock": 50,
+      "stock": 23,
       "discountPercent": 0,
       "bestSeller": false
     },
     {
       "id": 13,
-      "name": "Elite",
+      "name": "Elite 8h⏳",
       "category": "Gift Skin",
       "price": 2000,
-      "stock": 9,
-      "discountPercent": 0,
-      "bestSeller": false
-    },
-    {
-      "id": 14,
-      "name": "Special / Summer / Valentine",
-      "category": "Gift Skin",
-      "price": 3000,
-      "stock": 2,
+      "stock": 6,
       "discountPercent": 0,
       "bestSeller": false
     },
     {
       "id": 15,
-      "name": "Epic / Create",
+      "name": "Epic / Create 8h⏳",
       "category": "Gift Skin",
       "price": 5000,
       "stock": 2,
@@ -137,7 +101,7 @@
     },
     {
       "id": 16,
-      "name": "Lightborn / PACE",
+      "name": "Lightborn / PACE 8h⏳",
       "category": "Gift Skin",
       "price": 6000,
       "stock": 2,
@@ -202,7 +166,7 @@
       "id": 1797066442238,
       "name": "Akun 2s",
       "category": "Gift Skin",
-      "price": 2000,
+      "price": 1500,
       "stock": 999,
       "discountPercent": 0,
       "bestSeller": false
@@ -211,7 +175,7 @@
       "id": 1797276614511,
       "name": "AKUN 5S",
       "category": "Gift Skin",
-      "price": 5000,
+      "price": 4000,
       "stock": 999,
       "discountPercent": 20,
       "bestSeller": false
