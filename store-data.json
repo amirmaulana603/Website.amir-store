@@ -5,7 +5,7 @@
       "name": "500 BBC PO⏳",
       "category": "BBC",
       "price": 1250,
-      "stock": 30,
+      "stock": 29,
       "discountPercent": 0,
       "bestSeller": false
     },
@@ -249,6 +249,30 @@
     }
   ],
   "orders": [
+    {
+      "invoice": "AMR-MXUKYDC85QO8",
+      "date": "19/12/2026, 22.36.48",
+      "buyer": "A",
+      "phone": "4",
+      "user": "A",
+      "server": "A",
+      "nick": "A",
+      "items": [
+        {
+          "id": 1,
+          "name": "500 BBC PO⏳",
+          "qty": 1,
+          "price": 1250,
+          "lineTotal": 1250
+        }
+      ],
+      "subtotal": 1250,
+      "voucherCode": "",
+      "voucherDiscount": 0,
+      "total": 1250,
+      "method": "QRIS",
+      "status": "Menunggu konfirmasi pembayaran"
+    },
     {
       "invoice": "AMR-MXT746W0M0VE",
       "date": "18/12/2026, 23.21.39",
