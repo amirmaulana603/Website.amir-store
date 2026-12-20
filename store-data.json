@@ -95,7 +95,7 @@
       "name": "Epic / Create 8h⏳",
       "category": "Gift Skin",
       "price": 5000,
-      "stock": 2,
+      "stock": 1,
       "discountPercent": 0,
       "bestSeller": false
     },
@@ -104,7 +104,7 @@
       "name": "Lightborn / PACE 8h⏳",
       "category": "Gift Skin",
       "price": 6000,
-      "stock": 4,
+      "stock": 1,
       "discountPercent": 0,
       "bestSeller": false
     },
@@ -226,7 +226,7 @@
     ],
     "minPurchase": 2500,
     "maxUses": 2,
-    "usedCount": 0
+    "usedCount": 1
   },
   "reviews": [
     {
@@ -245,6 +245,37 @@
     }
   ],
   "orders": [
+    {
+      "invoice": "AMR-MXV6VSNGBDY0",
+      "date": "20/12/2026, 08.50.39",
+      "buyer": "Nepaaan",
+      "phone": "831-7904-9042",
+      "user": "1964429951",
+      "server": "57102",
+      "nick": "ell`elynn",
+      "items": [
+        {
+          "id": 16,
+          "name": "Lightborn / PACE 8h⏳",
+          "qty": 3,
+          "price": 6000,
+          "lineTotal": 18000
+        },
+        {
+          "id": 15,
+          "name": "Epic / Create 8h⏳",
+          "qty": 1,
+          "price": 5000,
+          "lineTotal": 5000
+        }
+      ],
+      "subtotal": 23000,
+      "voucherCode": "AMIRSTORE",
+      "voucherDiscount": 2070,
+      "total": 20930,
+      "method": "QRIS",
+      "status": "Menunggu konfirmasi pembayaran"
+    },
     {
       "invoice": "AMR-MXUKYDC85QO8",
       "date": "19/12/2026, 22.36.48",
