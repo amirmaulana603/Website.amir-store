@@ -5,7 +5,7 @@
       "name": "500 BBC PO⏳",
       "category": "BBC",
       "price": 1250,
-      "stock": 29,
+      "stock": 28,
       "discountPercent": 0,
       "bestSeller": false
     },
@@ -104,7 +104,7 @@
       "name": "Lightborn / PACE 8h⏳",
       "category": "Gift Skin",
       "price": 6000,
-      "stock": 1,
+      "stock": 0,
       "discountPercent": 0,
       "bestSeller": false
     },
@@ -245,6 +245,37 @@
     }
   ],
   "orders": [
+    {
+      "invoice": "AMR-MXWOZEDYMRO4",
+      "date": "21/12/2026, 10.05.07",
+      "buyer": "Hahahw",
+      "phone": "048497678480",
+      "user": "71728262627",
+      "server": "52728282",
+      "nick": "Bshajaj",
+      "items": [
+        {
+          "id": 16,
+          "name": "Lightborn / PACE 8h⏳",
+          "qty": 1,
+          "price": 6000,
+          "lineTotal": 6000
+        },
+        {
+          "id": 1,
+          "name": "500 BBC PO⏳",
+          "qty": 1,
+          "price": 1250,
+          "lineTotal": 1250
+        }
+      ],
+      "subtotal": 7250,
+      "voucherCode": "",
+      "voucherDiscount": 0,
+      "total": 7250,
+      "method": "DANA",
+      "status": "Menunggu konfirmasi pembayaran"
+    },
     {
       "invoice": "AMR-MXV6VSNGBDY0",
       "date": "20/12/2026, 08.50.39",
